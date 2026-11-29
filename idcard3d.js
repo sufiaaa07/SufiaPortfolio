@@ -29,11 +29,12 @@ async function start(){
 
   // ── renderer / scene ──
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
+  renderer.shadowMap.autoUpdate = false; // the shadow is redrawn only while the card moves (see frame)
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
   canvas.className = 'idc-canvas';
@@ -48,10 +49,10 @@ async function start(){
   scene.add(new THREE.AmbientLight(0xfff6e8, 0.25));
   const key = new THREE.DirectionalLight(0xfff3e0, 1.25);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   key.shadow.bias = -0.0004;
   key.shadow.radius = 14;
-  key.shadow.blurSamples = 20;
+  key.shadow.blurSamples = 10;
   scene.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xdfe8ff, 0.6);
   scene.add(rim);
@@ -159,8 +160,9 @@ async function start(){
   const W = (x, y, z = 0) => new THREE.Vector3(x - cw / 2, ch / 2 - y, z);
 
   // ── animation ──
-  let yaw = 0, yawV = 0, last = performance.now(), visible = true;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+  let yaw = 0, yawV = 0, last = performance.now(), visible = true, lastDraw = 0, settleFrames = 6;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; settleFrames = 6; }, { threshold: 0 }).observe(hero);
+  addEventListener('resize', () => { settleFrames = 6; });
   wrap.classList.add('is-3d');
 
   const tmp = new THREE.Vector3(), up = new THREE.Vector3(), q = new THREE.Quaternion();
@@ -170,6 +172,12 @@ async function start(){
     if (!visible) return;
     const s = api.get();
     const k = s.k;
+    // full speed while the card moves; when it is at rest only the slow ribbon twist and aura
+    // are animating, so redraw at about 20 fps to save the GPU
+    const moving = s.energy > 0.02 || Math.abs(yawV) > 0.01 || Math.abs((s.flipped ? Math.PI : 0) - yaw) > 0.01;
+    if (!moving && now - lastDraw < 50) return;
+    lastDraw = now;
+    if (moving || settleFrames > 0){ renderer.shadowMap.needsUpdate = true; settleFrames = moving ? 6 : settleFrames - 1; }
 
     // card transform from the 2D physics
     const pivot = W(s.left + s.px, s.top + s.py + s.clipH);
