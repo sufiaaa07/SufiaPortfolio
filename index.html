@@ -473,7 +473,6 @@ header.scrolled .logo span { max-width:80px; opacity:1; margin-left:10px; transf
   padding: 52px 48px;
   color: var(--ink);
   box-shadow: 0 4px 40px rgba(26,23,20,.12);
-  backdrop-filter: blur(20px);
 }
 .f-overlay-2 .ov-card { background: rgba(255,255,255,.88); }
 
@@ -2029,7 +2028,11 @@ document.addEventListener('mousemove',e=>{
   mx=e.clientX;my=e.clientY;
   c1.style.left=mx+'px';c1.style.top=my+'px';
 });
-(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;c2.style.left=rx+'px';c2.style.top=ry+'px';requestAnimationFrame(loop);})();
+// the trailing ring only animates while it is catching up with the pointer
+let ringRaf=0;
+function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;c2.style.left=rx+'px';c2.style.top=ry+'px';
+  ringRaf=(Math.abs(mx-rx)+Math.abs(my-ry)>0.3)?requestAnimationFrame(loop):0;}
+document.addEventListener('mousemove',()=>{if(!ringRaf)ringRaf=requestAnimationFrame(loop);});
 
 const hdr = document.querySelector('header');
 hdr.style.transition = 'opacity 0.3s ease';
@@ -2207,6 +2210,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     paths[1].setAttribute('stroke-width', sw - 3);
     paths[2].setAttribute('stroke-width', sw - 5);
     paths[3].setAttribute('stroke-width', sw - 5);
+    // cache the card's position so the 3D renderer doesn't force a layout every frame
+    posL = wrap.offsetLeft; posT = wrap.offsetTop;
   }
 
   function pivot(){
@@ -2219,6 +2224,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     const ang = theta + phi;
     const rot = ang * 180 / Math.PI;
     card.style.transform = `translate(${p.x - W / 2}px, ${p.y}px) rotate(${-rot}deg)`;
+    // when the 3D card is drawn, the 2D strap, shadow and face are hidden: skip updating them
+    if (is3d) return;
     // slight 3D turn while swinging so it reads as a card, not a sticker
     const ty = Math.max(-26, Math.min(26, omega * 8));
     tilt.style.transform = `rotateY(${ty}deg)`;
@@ -2258,7 +2265,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     phi += phiV * dt;
     const e = Math.min(2, Math.abs(omega) * 0.55 + Math.abs(lenV) * 0.004);
     energy += (e - energy) * Math.min(1, dt * 8);
-    render();
+    if (heroVisible) render();
     requestAnimationFrame(step);
   }
 
@@ -2326,6 +2333,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
   card.addEventListener('pointerenter', () => { if (ring){ ring.style.width = '46px'; ring.style.height = '46px'; } });
   card.addEventListener('pointerleave', () => { if (ring){ ring.style.width = ''; ring.style.height = ''; } });
 
+  let posL = 0, posT = 0, heroVisible = true;
+  const is3dObs = new MutationObserver(() => { is3d = wrap.classList.contains('is-3d'); });
+  let is3d = false; is3dObs.observe(wrap, { attributes: true, attributeFilter: ['class'] });
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
   layout();
   addEventListener('resize', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
@@ -2339,7 +2350,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       const p = pivot();
       return { theta, phi, omega, len, lenV, energy, px: p.x, py: p.y, W, k, L, AY, clipH, cardH,
         pinned: wrap.classList.contains('pinned'), flipped: card.classList.contains('flipped'),
-        left: wrap.offsetLeft, top: wrap.offsetTop };
+        left: posL, top: posT };
     }
   };
 })();
