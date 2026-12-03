@@ -2072,14 +2072,45 @@ const observer = new IntersectionObserver((entries) => {
 
 observer.observe(sentinel);
 
-function open_folder(n) {
+// Each folder gets its own history entry (#experience, #about…), so the browser
+// Back button closes the folder instead of leaving the site.
+const FOLDER_HASH = {1:'experience', 2:'projects', 3:'skills', 4:'about', 5:'contact'};
+function show_folder(n) {
+  document.querySelectorAll('.f-overlay.active').forEach(o => { if (o.id !== 'ov'+n) o.classList.remove('active'); });
   document.getElementById('ov'+n).classList.add('active');
   document.body.style.overflow = 'hidden';
 }
-function close_folder() {
+function hide_folders() {
   document.querySelectorAll('.f-overlay.active').forEach(o => o.classList.remove('active'));
   document.body.style.overflow = '';
 }
+function open_folder(n) {
+  const el = document.getElementById('ov'+n);
+  if (el.classList.contains('active')) return;
+  const url = location.pathname + location.search + '#' + FOLDER_HASH[n];
+  if (history.state && history.state.folder) history.replaceState({folder:n}, '', url);
+  else history.pushState({folder:n}, '', url);
+  show_folder(n);
+}
+function close_folder() {
+  if (history.state && history.state.folder) history.back();
+  else {
+    hide_folders();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+window.addEventListener('popstate', e => {
+  if (e.state && e.state.folder) show_folder(e.state.folder);
+  else hide_folders();
+});
+// A shared link like /#about opens that folder, with Back going to the home view
+(function(){
+  const h = location.hash.slice(1);
+  const n = Object.keys(FOLDER_HASH).find(k => FOLDER_HASH[k] === h);
+  if (!n) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  open_folder(+n);
+})();
 document.querySelectorAll('.f-overlay').forEach(ov => {
   ov.addEventListener('click', close_folder);
 });
