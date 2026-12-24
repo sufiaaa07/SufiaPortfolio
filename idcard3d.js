@@ -16,11 +16,11 @@ async function start(){
 
   // fonts + photo must be ready before the card faces are painted
   await Promise.all([
-    document.fonts.load('400 80px "Instrument Serif"'),
-    document.fonts.load('italic 400 80px "Instrument Serif"'),
-    document.fonts.load('600 40px "Manrope"'),
-    document.fonts.load('400 40px "Manrope"'),
-    document.fonts.load('500 30px "Manrope"'),
+    document.fonts.load('900 80px "Playfair Display"'),
+    document.fonts.load('italic 400 80px "Playfair Display"'),
+    document.fonts.load('500 40px "DM Sans"'),
+    document.fonts.load('300 40px "DM Sans"'),
+    document.fonts.load('400 30px "DM Mono"'),
   ]).catch(() => {});
   const photo = await loadImage('sufia-id.webp').catch(() => null);
 
@@ -308,7 +308,7 @@ async function start(){
       x.fillStyle = CARD; x.fillRect(0, 0, BW, BH);
       // meta row
       x.fillStyle = OLIVE; x.beginPath(); x.arc(pad + 2.6, 30.4, 2.6, 0, Math.PI * 2); x.fill();
-      x.fillStyle = 'rgba(26,23,20,.55)'; x.font = '500 7.2px "Manrope"';
+      x.fillStyle = 'rgba(26,23,20,.55)'; x.font = '400 7.2px "DM Mono"';
       spaced(x, 'PORTFOLIO', pad + 9, 33, 1.5);
       spaced(x, 'NO. 001', BW - pad, 33, 1.5, 'right');
       // photo box with halftone dots
@@ -324,14 +324,14 @@ async function start(){
       }
       x.restore();
       // name + role
-      x.fillStyle = INK; x.font = '400 39px "Instrument Serif"'; x.textAlign = 'left';
+      x.fillStyle = INK; x.font = '900 33px "Playfair Display"'; x.textAlign = 'left';
       x.fillText('Sufia', pad, 286);
       const nw = x.measureText('Sufia').width;
-      x.fillStyle = OLIVE; x.font = 'italic 400 39px "Instrument Serif"'; x.fillText('.', pad + nw + 1, 286);
-      x.fillStyle = '#3d3833'; x.font = '600 12.4px "Manrope"'; x.fillText('Product Manager', pad, 304);
+      x.fillStyle = OLIVE; x.font = 'italic 400 33px "Playfair Display"'; x.fillText('.', pad + nw + 1, 286);
+      x.fillStyle = '#3d3833'; x.font = '500 12.4px "DM Sans"'; x.fillText('Product Manager', pad, 304);
       // footer
       x.fillStyle = 'rgba(26,23,20,.1)'; x.fillRect(pad, 315, BW - pad * 2, 1);
-      x.fillStyle = 'rgba(26,23,20,.6)'; x.font = '500 7px "Manrope"';
+      x.fillStyle = 'rgba(26,23,20,.6)'; x.font = '400 7px "DM Mono"';
       spaced(x, 'HYDERABAD · IN', pad, 333, 1.3);
       barcode(x, BW - pad - 64, 322, 64, 13);
     } else {
@@ -340,7 +340,7 @@ async function start(){
       x.fillStyle = 'rgba(255,255,255,.035)'; for (let i = 0; i < BW; i += 3) x.fillRect(i, 0, 1, BH);
       x.fillStyle = 'rgba(0,0,0,.035)'; for (let i = 0; i < BH; i += 3) x.fillRect(0, i, BW, 1);
       x.fillStyle = CREAM; x.beginPath(); x.arc(pad + 2.6, 30.4, 2.6, 0, Math.PI * 2); x.fill();
-      x.fillStyle = 'rgba(240,234,214,.65)'; x.font = '500 7.2px "Manrope"';
+      x.fillStyle = 'rgba(240,234,214,.65)'; x.font = '400 7.2px "DM Mono"';
       spaced(x, 'SUFIA', pad + 9, 33, 1.5);
       spaced(x, 'NO. 001', BW - pad, 33, 1.5, 'right');
       // halftone glow
@@ -350,17 +350,17 @@ async function start(){
         x.fillStyle = `rgba(240,234,214,${0.65 * (1 - d)})`;
         x.beginPath(); x.arc(xx, yy, 1.5, 0, Math.PI * 2); x.fill();
       }
-      x.fillStyle = CREAM; x.font = '400 41px "Instrument Serif"'; x.textAlign = 'left';
+      x.fillStyle = CREAM; x.font = '900 35px "Playfair Display"'; x.textAlign = 'left';
       x.fillText('Product,', pad, 232);
       x.fillText('Tech', pad, 266);
       const tw = x.measureText('Tech ').width;
-      x.font = 'italic 400 41px "Instrument Serif"'; x.fillText('&', pad + tw, 266);
+      x.font = 'italic 400 35px "Playfair Display"'; x.fillText('&', pad + tw, 266);
       const aw = x.measureText('& ').width;
-      x.font = '400 41px "Instrument Serif"'; x.fillText('AI', pad + tw + aw, 266);
-      x.fillStyle = 'rgba(240,234,214,.85)'; x.font = '400 11px "Manrope"';
+      x.font = '900 35px "Playfair Display"'; x.fillText('AI', pad + tw + aw, 266);
+      x.fillStyle = 'rgba(240,234,214,.85)'; x.font = '300 11px "DM Sans"';
       x.fillText('Building things from nothing.', pad, 294);
       x.fillStyle = 'rgba(240,234,214,.22)'; x.fillRect(pad, 315, BW - pad * 2, 1);
-      x.fillStyle = 'rgba(240,234,214,.65)'; x.font = '500 7px "Manrope"';
+      x.fillStyle = 'rgba(240,234,214,.65)'; x.font = '400 7px "DM Mono"';
       spaced(x, 'ACCESS · ALL AREAS', pad, 333, 1.3);
       barcode(x, BW - pad - 64, 322, 64, 13);
     }
@@ -384,7 +384,7 @@ async function start(){
     x.fillStyle = 'rgba(240,234,214,.6)';
     for (let i = 0; i < c.width; i += 14){ x.fillRect(i, 9, 8, 2); x.fillRect(i, c.height - 11, 8, 2); }
     // text
-    x.fillStyle = CREAM; x.font = '500 26px "Manrope"'; x.textBaseline = 'middle';
+    x.fillStyle = CREAM; x.font = '400 26px "DM Mono"'; x.textBaseline = 'middle';
     const words = ['SUFIA', '✦', 'PORTFOLIO', '✦'];
     let cx = 20, i = 0;
     while (cx < c.width - 20){ const w = words[i % 4]; spaced(x, w, cx, c.height / 2 + 1, 6); cx += x.measureText(w).width + w.length * 6 + 26; i++; }
