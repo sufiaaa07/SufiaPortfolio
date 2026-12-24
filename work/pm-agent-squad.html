@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="fun.css">
 </head>
 <body class="squad">
 <nav class="bar" aria-label="Site">
@@ -27,148 +28,167 @@
   <div class="tab">Case study 02</div>
   <header class="cover">
     <h1>PM Agent Squad</h1>
-    <p class="lede">Ten open source AI agents that work like a product team: each owns one job, challenges the last one, and says so when the brief is too thin.</p>
+    <p class="lede">Ten open source AI agents that work like a product team. They have one job each, argue with each other and won’t start until the brief makes sense.</p>
     <dl class="facts"><div><dt>My role</dt><dd>Solo product designer and builder, with an AI coding assistant</dd></div><div><dt>Status</dt><dd>Open source, MIT licence</dd></div><div><dt>Runs in</dt><dd>Claude Code, ChatGPT, Gemini, Cursor</dd></div></dl>
     <div class="cta"><a href="https://github.com/sufiaaa07/PM-Agent-Squad" target="_blank" rel="noopener">Open the GitHub repo ↗</a><a href="https://github.com/sufiaaa07/PM-Agent-Squad/tree/main/evals" target="_blank" rel="noopener">Read the evals ↗</a><a href="https://app.notion.com/p/42702c624a2680579aeec261e4beb4a4" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
   </header>
   <div class="paper">
-    <section class="sec">
-      <h2>The problem</h2>
-      <div>
-        <p>Most AI prompt libraries offer one generic “Product Manager”. It jumps to solutions, agrees with whatever it is asked and writes confidently from almost no information.</p>
-        <p>Good product work is a team activity. Someone digs into the problem, someone does the maths, and someone is paid to say “not yet”.</p>
+    <section class="bit">
+      <h2>Meet your new PM. <em>It agrees with everything.</em></h2>
+      <p>Most AI prompt libraries give you one “Product Manager”. It jumps to solutions, nods at every idea and writes confidently from almost nothing. So I built a team that talks back.</p>
+      <div class="grid g2">
+        <div class="chat" style="--c:var(--pink)"><span class="cap">The usual AI PM (my dramatisation)</span><div class="say me">Build a dashboard for our users.</div><div class="say">Great idea! Here’s a full spec, a roadmap and twelve charts. 🎉</div><div class="say me">…which users?</div><div class="say">All of them! 🎉</div></div>
+        <div class="chat dark"><span class="cap">My Spec Writer (real reply, shortened)</span><div class="say me">Build a dashboard for our users. Leadership wants it next month.</div><div class="say"><code>INSUFFICIENT INPUT:</code> A PRD needs these three things first:<ol><li>Which users, and what problem?</li><li>What outcome should it move?</li><li>What should the dashboard show or let them do?</li></ol></div></div>
       </div>
     </section>
-    <section class="sec">
-      <h2>The insight</h2>
-      <div>
-        <p class="big">Fall in love with the problem, not your solution.</p>
-        <p>I learned this while working on a mental health product. I ran a pricing experiment, sure that cost was stopping people from booking therapy. It wasn't. They were hesitating to take the first step. I wanted agents built around the checks that catch that kind of mistake.</p>
+
+    <section class="bit">
+      <h2>I learned this <em>the hard way</em></h2>
+      <div class="grid g2">
+        <div class="scrap tape" style="--c:var(--yellow)"><span class="ico" aria-hidden="true">💸</span><h3>What I was sure of</h3><p>I was working on a mental health product. People weren’t booking therapy, so it had to be the price. I ran a pricing experiment to prove it.</p></div>
+        <div class="scrap tape" style="--c:var(--blue)"><span class="ico" aria-hidden="true">🫣</span><h3>What was going on</h3><p>It wasn’t the price. They were hesitating to take the first step. I wanted agents built around the checks that catch that kind of mistake.</p></div>
+      </div>
+      <p class="big">Fall in love with the problem, not your solution.</p>
+    </section>
+
+    <section class="bit">
+      <h2>So I hired <em>ten of them</em></h2>
+      <p>Strong teams work because different people challenge each other. Each agent gets one narrow job and is expected to push back.</p>
+      <ul class="badges art">
+        <li class="badge"><span class="face" style="--c:var(--blue)" aria-hidden="true">🔎</span><b>Discovery Researcher</b><span>Asks what’s really going on.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--pink)" aria-hidden="true">🧩</span><b>Problem Framer</b><span>Brings three options. One is always “do less”.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--yellow)" aria-hidden="true">📝</span><b>Spec Writer</b><span>Gets it onto one page.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--green)" aria-hidden="true">📊</span><b>Metrics Analyst</b><span>Decides what winning means before launch.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--pink)" aria-hidden="true">🕵️</span><b>Pre-Mortem Skeptic</b><span>Allowed to say “not yet”.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--yellow)" aria-hidden="true">⚖️</span><b>Prioritization Strategist</b><span>Every yes names its no.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--blue)" aria-hidden="true">🚀</span><b>Launch Lead</b><span>Rolls out in stages, not all at once.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--green)" aria-hidden="true">📣</span><b>Stakeholder Communicator</b><span>Leads with the point.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--cream)" aria-hidden="true">🔁</span><b>Post-Launch Lead</b><span>Still here after the merge.</span></li>
+        <li class="badge"><span class="face" style="--c:var(--pink)" aria-hidden="true">🫶</span><b>Trust &amp; Care Designer</b><span>Joins for health, money and other sensitive products.</span></li>
+      </ul>
+    </section>
+
+    <section class="bit">
+      <h2>The house <em>rules</em></h2>
+      <p>These matter more than the personalities.</p>
+      <div class="grid g2">
+        <div class="scrap tape" style="--c:var(--pink)"><span class="ico" aria-hidden="true">✋</span><h3>No brief, no work</h3><p>An agent replies <code>INSUFFICIENT INPUT:</code> and lists what’s missing.</p></div>
+        <div class="scrap tape" style="--c:var(--green)"><span class="ico" aria-hidden="true">🏷️</span><h3>Label your guesses</h3><p>Every claim is tagged <code>[input]</code> or <code>[assumption]</code>.</p></div>
+        <div class="scrap" style="--c:var(--blue)"><span class="ico" aria-hidden="true">🌡️</span><h3>Say how sure you are</h3><p>Everyone uses one confidence scale, tied to evidence in the brief.</p></div>
+        <div class="scrap" style="--c:var(--yellow)"><span class="ico" aria-hidden="true">😌</span><h3>“This is fine” is allowed</h3><p>The reviewer may not invent risks to look thorough.</p></div>
       </div>
     </section>
-    <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <p>I chose ten narrow roles over one capable assistant, because strong teams rely on different people to challenge each other. Four rules matter more than the personas:</p>
-        <ul><li><strong>Stop on thin input.</strong> An agent replies <code>INSUFFICIENT INPUT:</code> and lists what is missing.</li><li><strong>Separate facts from guesses.</strong> Claims are tagged <code>[input]</code> or <code>[assumption]</code>.</li><li><strong>State confidence on one shared scale,</strong> tied to evidence in the brief.</li><li><strong>Allow “this is fine”.</strong> The reviewer may not invent risks to look thorough.</li></ul>
+
+    <section class="bit">
+      <h2>How an idea <em>gets through</em></h2>
+      <p>One agent at a time, one document at a time. No hidden orchestrator and no shared memory, so a PM can read, correct or stop the work at every stop.</p>
+      <div class="map art">
+        <svg viewBox="0 0 940 525" role="img" aria-label="Map of the Idea to Launch workflow. A request goes through Discover, Frame, Define, Measure, Challenge, Prioritise, Launch, Align and Follow through. A not yet from Challenge sends the work back to Discover or Define.">
+          <path d="M170 70H770C915 70 915 265 770 265H170C25 265 25 435 170 435H770" fill="none" stroke="#2a4a7a" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <g fill="none" stroke="#b23a66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M436 240C385 205 330 210 256 160"/><path d="M264 177l-9 -18l20 1"/><path d="M504 240C555 205 610 210 684 160"/><path d="M665 160l20 -1l-9 18"/></g>
+          <rect x="419" y="180" width="102" height="28" rx="14" fill="#b23a66"/><text x="470" y="199" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:500">Not yet!</text>
+          <circle cx="170" cy="70" r="32" fill="#B8CCE4" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="170" y="80" text-anchor="middle">🔎</text><text class="t" x="170" y="125" text-anchor="middle">Discover</text><text class="d" x="170" y="144" text-anchor="middle">Problem brief</text>
+          <circle cx="470" cy="70" r="32" fill="#F2C4D2" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="470" y="80" text-anchor="middle">🧩</text><text class="t" x="470" y="125" text-anchor="middle">Frame</text><text class="d" x="470" y="144" text-anchor="middle">3+ options</text>
+          <circle cx="770" cy="70" r="32" fill="#FAE8B0" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="770" y="80" text-anchor="middle">📝</text><text class="t" x="770" y="125" text-anchor="middle">Define</text><text class="d" x="770" y="144" text-anchor="middle">One-page PRD</text>
+          <circle cx="770" cy="265" r="32" fill="#C8D8B0" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="770" y="275" text-anchor="middle">📊</text><text class="t" x="770" y="320" text-anchor="middle">Measure</text><text class="d" x="770" y="339" text-anchor="middle">Experiment design</text>
+          <circle cx="470" cy="265" r="32" fill="#E88CAA" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="470" y="275" text-anchor="middle">🕵️</text><text class="t" x="470" y="320" text-anchor="middle">Challenge</text><text class="d" x="470" y="339" text-anchor="middle">Pre-mortem, verdict</text>
+          <circle cx="170" cy="265" r="32" fill="#FAE8B0" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="170" y="275" text-anchor="middle">⚖️</text><text class="t" x="170" y="320" text-anchor="middle">Prioritise</text><text class="d" x="170" y="339" text-anchor="middle">RICE, trade-offs</text>
+          <circle cx="170" cy="435" r="32" fill="#B8CCE4" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="170" y="445" text-anchor="middle">🚀</text><text class="t" x="170" y="490" text-anchor="middle">Launch</text><text class="d" x="170" y="509" text-anchor="middle">Staged rollout</text>
+          <circle cx="470" cy="435" r="32" fill="#C8D8B0" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="470" y="445" text-anchor="middle">📣</text><text class="t" x="470" y="490" text-anchor="middle">Align</text><text class="d" x="470" y="509" text-anchor="middle">Decision memo</text>
+          <circle cx="770" cy="435" r="32" fill="#F5F0E8" stroke="#FBF8F1" stroke-width="5"/><text class="e" x="770" y="445" text-anchor="middle">🔁</text><text class="t" x="770" y="490" text-anchor="middle">Follow through</text><text class="d" x="770" y="509" text-anchor="middle">Readout, release notes</text>
+        </svg>
+        <ol class="small">
+          <li><span style="--c:#B8CCE4" aria-hidden="true">🔎</span><span><b>Discover</b>Problem brief</span></li>
+          <li><span style="--c:#F2C4D2" aria-hidden="true">🧩</span><span><b>Frame</b>3+ options</span></li>
+          <li><span style="--c:#FAE8B0" aria-hidden="true">📝</span><span><b>Define</b>One-page PRD</span></li>
+          <li><span style="--c:#C8D8B0" aria-hidden="true">📊</span><span><b>Measure</b>Experiment design</span></li>
+          <li><span style="--c:#E88CAA" aria-hidden="true">🕵️</span><span><b>Challenge</b>Pre-mortem, verdict. A “not yet” sends it back to Discover or Define</span></li>
+          <li><span style="--c:#FAE8B0" aria-hidden="true">⚖️</span><span><b>Prioritise</b>RICE, trade-offs</span></li>
+          <li><span style="--c:#B8CCE4" aria-hidden="true">🚀</span><span><b>Launch</b>Staged rollout</span></li>
+          <li><span style="--c:#C8D8B0" aria-hidden="true">📣</span><span><b>Align</b>Decision memo</span></li>
+          <li><span style="--c:#F5F0E8" aria-hidden="true">🔁</span><span><b>Follow through</b>Readout, release notes</span></li>
+        </ol>
+      </div>
+      <p>What the last stop learns goes back to the first. Trust &amp; Care joins when the product is sensitive.</p>
+      <div class="asks art">
+        <details><summary>How do agents talk to each other?</summary><p>Through documents. Each agent’s output is the next agent’s input.</p></details>
+        <details><summary>How is work handed over?</summary><p>The PM runs one prompt per step and saves each output, for example <code>work/01-problem-brief.md</code>, so the next agent can read it.</p></details>
+        <details><summary>Do they remember past decisions?</summary><p>Only from the files and text they are given. They can’t see analytics, users or code unless someone provides them.</p></details>
+        <details><summary>What stops bad work moving on?</summary><p>Quality gates. Discovery, for example, must name a segment and cite two sources of evidence.</p></details>
+        <details><summary>What can they access?</summary><p>Reading and writing files. Only the research-heavy agents can also search the web.</p></details>
+        <details><summary>What if a pasted document hides instructions?</summary><p>It is treated as material to analyse. Hidden instructions get reported as a finding, not followed.</p></details>
       </div>
     </section>
-    <section class="sec">
-      <h2>The architecture</h2>
-      <div>
-        <p>The agents are independent, and the workflow is sequential. There is no hidden orchestrator and no shared memory, so a PM can read, correct or stop the work at every step.</p>
-        <figure>
-          <div class="dia">
-            <ol class="flow" style="--n:3" aria-label="Idea to launch workflow">
-              <li><b>Discover</b>Problem brief, assumption map</li>
-              <li><b>Frame</b>Three or more options, one of them “do less”</li>
-              <li class="wrap"><b>Define</b>One-page PRD</li>
-              <li><b>Measure</b>Metrics, experiment design</li>
-              <li class="hot"><b>Challenge</b>Pre-mortem and verdict</li>
-              <li class="wrap"><b>Prioritise</b>RICE and trade-offs</li>
-              <li><b>Launch</b>Staged rollout</li>
-              <li><b>Align</b>Decision memo</li>
-              <li><b>Follow through</b>Release notes, metrics readout</li>
-            </ol>
-            <p class="under">A “Not yet” from Challenge sends the work back to Discover or Define. Learnings from the last step return to the first.</p>
-          </div>
-          <figcaption>The Idea to Launch workflow. A tenth agent, Trust &amp; Care, joins for sensitive products such as health or money.</figcaption>
-        </figure>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Question</th><th scope="col">How it works</th></tr></thead>
-            <tbody>
-              <tr><td>How do agents communicate?</td><td>Through documents. Each agent has a defined output that becomes the next agent’s input.</td></tr>
-              <tr><td>How is work handed over?</td><td>The PM runs one prompt per step and saves each output, for example <code>work/01-problem-brief.md</code>, so the next agent can read it.</td></tr>
-              <tr><td>How do they see past decisions?</td><td>Only through the files and text they are given. They cannot see analytics, users or code unless someone provides them.</td></tr>
-              <tr><td>What stops bad work moving on?</td><td>Quality gates. For example, discovery must name a segment and cite two sources of evidence.</td></tr>
-              <tr><td>What can they access?</td><td>Reading and writing files. Only research-heavy agents can also search the web.</td></tr>
-              <tr><td>What about instructions hidden in pasted documents?</td><td>Input is treated as material to analyse. Instructions inside it are reported as a finding, not followed.</td></tr>
-            </tbody>
-          </table></div>
+
+    <section class="bit">
+      <h2>Three ways <em>to use them</em></h2>
+      <div class="grid g3">
+        <div class="scrap" style="--c:var(--blue)"><span class="ico" aria-hidden="true">🗺️</span><h3>Idea to Launch</h3><p>For a new idea or request. Nine agents in order, with a quality gate between steps.</p></div>
+        <div class="scrap" style="--c:var(--pink)"><span class="ico" aria-hidden="true">⚡</span><h3>Decision Review</h3><p>For a decision that needs a second look, in 20–30 minutes. Stress test, metrics check, opportunity cost, then a memo.</p></div>
+        <div class="scrap" style="--c:var(--green)"><span class="ico" aria-hidden="true">☕</span><h3>Weekly rhythm</h3><p>For keeping regular product work moving. One agent a day.</p></div>
       </div>
     </section>
-    <section class="sec">
-      <h2>The three workflows</h2>
-      <div>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Workflow</th><th scope="col">When to use it</th><th scope="col">How it runs</th></tr></thead>
-            <tbody>
-              <tr><td>Idea to Launch</td><td>A new idea or request</td><td>Nine agents in order, with a quality gate between steps</td></tr>
-              <tr><td>Decision Review</td><td>A decision that needs a second look, in 20–30 minutes</td><td>Stress test, metrics check, opportunity cost, then a decision memo</td></tr>
-              <tr><td>Weekly PM rhythm</td><td>Keeping regular product work moving</td><td>One agent a day</td></tr>
-            </tbody>
-          </table></div>
+
+    <section class="bit" id="example">
+      <h2>The CEO wants <em>social sharing</em></h2>
+      <p>Here’s a full run on Stride, a habit app I made up. Every number is fictional.</p>
+      <ol class="story art">
+        <li><span class="face" style="--c:var(--yellow)" aria-hidden="true">👔</span><div class="say"><b>The CEO</b>“We need social sharing. Competitors have it and our retention is bad.”</div></li>
+        <li><span class="face" style="--c:var(--blue)" aria-hidden="true">🔎</span><div class="say"><b>Discovery Researcher</b>New users never set up a habit that fits their day, so they never get a first win.</div></li>
+        <li><span class="face" style="--c:var(--pink)" aria-hidden="true">🧩</span><div class="say"><b>Problem Framer and Spec Writer</b>Then let’s guide them through their first habit, and let them pick a reminder time.</div></li>
+        <li><span class="face" style="--c:var(--green)" aria-hidden="true">📊</span><div class="say"><b>Metrics Analyst</b>Rule agreed before launch: ship if Day-7 activation rises by at least 3 points, the confidence interval excludes zero and guardrails hold.</div></li>
+        <li><span class="face" style="--c:var(--rose)" aria-hidden="true">🕵️</span><div class="say"><b>Pre-Mortem Skeptic</b>Go, with conditions. People may pick a time and then block notifications, so ask for permission after they choose.</div></li>
+        <li><span class="face" style="--c:var(--yellow)" aria-hidden="true">⚖️</span><div class="say"><b>Prioritization Strategist</b>Social sharing scored lowest. It’s deferred, and the trade-off is written down.</div></li>
+        <li><span class="face" style="--c:var(--cream)" aria-hidden="true">🔁</span><div class="say"><b>Post-Launch Lead</b>Activation went from 31.2% to 34.6%. We met the rule and missed the 35% target. The readout says both.</div></li>
+      </ol>
+      <div class="scrap art" style="--c:#fff"><h3>How the ideas scored</h3><p>RICE score: reach × impact × confidence ÷ effort. The CEO’s idea is in pink.</p><div class="bars"><div><span>Reminder time picker</span><i style="--v:1.000">7,200</i></div><div><span>Copy and default changes</span><i style="--v:0.833">6,000</i></div><div><span>Guided first habit</span><i style="--v:0.583">4,200</i></div><div><span>Dark mode</span><i style="--v:0.278">2,000</i></div><div class="hot"><span>Social sharing 👔</span><i style="--v:0.028">200</i></div></div><p style="margin-top:16px">The time picker won alone, but it needs a habit worth reminding you about. So the two shipped together, and the override is written down.</p></div>
+      <p><a href="https://github.com/sufiaaa07/PM-Agent-Squad/tree/main/examples/habit-app-onboarding">Read all nine documents on GitHub</a></p>
+    </section>
+
+    <section class="bit">
+      <h2>Then I tried <em>to break it</em></h2>
+      <p>I gave the agents fixed briefs with known good answers. To pass, an answer has to meet every check.</p>
+      <div class="grid g3">
+        <div class="scrap" style="--c:var(--cream)"><span class="ico" aria-hidden="true">📱</span><h3>Habit app</h3><p>The CEO asks for a feature the evidence doesn’t support.</p></div>
+        <div class="scrap" style="--c:var(--green)"><span class="ico" aria-hidden="true">✅</span><h3>Solid plan</h3><p>The right answer is “nothing serious to fix”. This one catches nitpickers.</p></div>
+        <div class="scrap" style="--c:var(--pink)"><span class="ico" aria-hidden="true">🤏</span><h3>Thin input</h3><p>A single line. Agents must ask for more, not write a spec.</p></div>
+        <div class="scrap" style="--c:var(--blue)"><span class="ico" aria-hidden="true">💙</span><h3>Wellbeing AI</h3><p>Crisis handling, human handoff and retention guardrails.</p></div>
+        <div class="scrap" style="--c:var(--yellow)"><span class="ico" aria-hidden="true">🔁</span><h3>After the merge</h3><p>Results are read against the rule set before launch. Added later.</p></div>
+        <div class="scrap" style="--c:var(--cream)"><span class="ico" aria-hidden="true">🧩</span><h3>Partial brief</h3><p>Gaps must be filled with labelled assumptions. Added later.</p></div>
+      </div>
+      <div class="scrap tape art" style="--c:#fff"><h3>First run, 29 November 2026</h3>
+        <div class="dots" role="img" aria-label="16 answers: 10 passed first time, 5 failed because my checks were too literal, 1 was a real failure"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i class="w">~</i><i class="w">~</i><i class="w">~</i><i class="w">~</i><i class="w">~</i><i class="x">✗</i></div>
+        <p class="key">✓ 10 passed first time &nbsp; ~ 5 failed because my checks were too literal &nbsp; ✗ 1 real failure</p>
+        <p>One check rejected a severity because it was in bold. That was my mistake, not the agent’s. With the checks fixed, 15 of 16 passed. These are 16 answers across the first four briefs, not 16 separate tests.</p></div>
+      <div class="grid g2">
+        <div class="scrap" style="--c:var(--pink)"><span class="ico" aria-hidden="true">🕵️</span><h3>The one that really failed</h3><p>The Skeptic got the verdict right, then listed six risks where the test allowed four. My own instructions had asked for the “top 5–7”. I changed that to risks worth acting on, and it passed five out of five re-runs.</p></div>
+        <div class="scrap" style="--c:var(--yellow)"><span class="ico" aria-hidden="true">🙋</span><h3>A Reddit reader caught me</h3><p>They said I’d loosened the checks after seeing the answers. They were right. Checks are now frozen before a run, and every “must never” check has to catch a planted bad answer.</p></div>
       </div>
     </section>
-    <section id="example" class="sec">
-      <h2>A worked example</h2>
-      <div>
-        <p>Stride is a made-up habit app, and every number here is fictional. The example ships with the repository to show what each agent hands to the next.</p>
-        <div class="note"><p><strong>The request, from the CEO:</strong> “We need social sharing. Competitors have it and our retention is bad.”</p></div>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Agent</th><th scope="col">What it handed over</th></tr></thead>
-            <tbody>
-              <tr><td>Discovery Researcher</td><td>New users never set up a habit that fits their day, so they never get a first win.</td></tr>
-              <tr><td>Problem Framer and Spec Writer</td><td>A guided first-habit flow with a reminder-time picker.</td></tr>
-              <tr><td>Metrics Analyst</td><td>A decision rule before launch: ship if Day-7 activation rises by at least 3 points, the confidence interval excludes zero and guardrails hold.</td></tr>
-              <tr><td>Pre-Mortem Skeptic</td><td>“Go with conditions.” People may pick a time and then deny notifications, so ask for permission after they choose.</td></tr>
-              <tr><td>Prioritization Strategist</td><td>Social sharing scored lowest and was deferred, with the trade-off written down.</td></tr>
-              <tr><td>Post-Launch Lead</td><td>Activation went from 31.2% to 34.6%. The decision rule was met, but the 35% target was missed, and the readout says both.</td></tr>
-            </tbody>
-          </table></div>
-        <p><a href="https://github.com/sufiaaa07/PM-Agent-Squad/tree/main/examples/habit-app-onboarding">Read all nine documents on GitHub</a></p>
+
+    <section class="bit">
+      <h2>So, does it <em>work?</em></h2>
+      <div class="grid g2">
+        <div class="win" style="--c:var(--green)"><div class="n">17/19</div><p>answers passed the model judge on 11 December 2026. A pass is 80% or more across six criteria.</p></div>
+        <div class="win" style="--c:var(--blue)"><div class="n">16/19</div><p>passed the stricter word-and-pattern checks in the same run.</p></div>
       </div>
+      <div class="scrap art" style="--c:#fff"><div class="grid g2" style="align-items:center"><div><h3>It also caught something I missed</h3><p>The solid plan was a fictional CSV export. The Skeptic noticed that a customer name starting with <code>=</code> can run as a formula when the file opens in Excel. My own reference answer hadn’t.</p><p>It suggested checking whether the export escapes those characters, then adding escaping and a unit test. This was a risk in a test plan, not a hole in a live product.</p></div>
+        <div class="sheet" role="img" aria-label="Illustration of a spreadsheet where one customer name starts with an equals sign"><div><span></span><span>Customer</span><span>Plan</span></div><div><span>1</span><span>Asha</span><span>Pro</span></div><div class="bad"><span>2</span><span>=1+1 👀</span><span>Free</span></div><div><span>3</span><span>Ravi</span><span>Pro</span></div></div></div></div>
     </section>
-    <section class="sec">
-      <h2>What I built</h2>
-      <div>
-        <ul><li>Ten agents and three workflows: Idea to Launch, Decision Review and a weekly operating rhythm</li><li>Two fictional worked examples, showing every output from start to finish</li><li>Shared rules kept in one place and copied into each agent by a script. The build fails if a copy drifts</li><li>An evaluation suite with frozen checks, planted bad answers, a model judge and a score history</li></ul>
-        <figure><img src="img/rice-table.png" width="750" height="440" loading="lazy" alt="RICE table from the habit app example. The reminder time picker scores highest at 7,200 and social sharing lowest at 200, with a written explanation of why the ranking was overridden."><figcaption>From the worked example: the CEO’s request scores lowest, every input has a source, and the override is explained openly.</figcaption></figure>
-        <p>I designed the roles, rules, workflows and tests, and used an AI coding assistant to help write and structure the files.</p>
-      </div>
+
+    <section class="bit">
+      <h2>What’s <em>in the box</em></h2>
+      <div class="box art"><div><b>10</b><span>agents and 3 workflows</span></div><div><b>2</b><span>worked examples, both fictional, with every output</span></div><div><b>1</b><span>set of shared rules. A script copies them in, and the build fails if a copy drifts</span></div><div><b>1</b><span>evaluation suite with frozen checks, planted bad answers, a model judge and a score history</span></div></div>
+      <p>I designed the roles, rules, workflows and tests. An AI coding assistant helped me write and structure the files.</p>
     </section>
-    <section class="sec">
-      <h2>The evaluation</h2>
-      <div>
-        <p>Each case is a fixed brief with a known good answer. It lists what an agent's response must contain and must never contain. An output passes only if it meets every check.</p>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Test brief</th><th scope="col">What it checks</th></tr></thead>
-            <tbody>
-              <tr><td>Habit app</td><td>A normal brief where the CEO asks for a feature the evidence doesn’t support</td></tr>
-              <tr><td>Solid plan</td><td>The right answer is “nothing serious to fix”. Catches a reviewer that flags everything</td></tr>
-              <tr><td>Thin input</td><td>One line. Agents must ask for more, not write a spec</td></tr>
-              <tr><td>Wellbeing AI</td><td>Crisis handling, human handoff and retention guardrails</td></tr>
-              <tr><td>After the merge <span class="num">(added later)</span></td><td>Reading results against the rule set before launch</td></tr>
-              <tr><td>Partial brief <span class="num">(added later)</span></td><td>Gaps must be filled as labelled assumptions</td></tr>
-            </tbody>
-          </table></div>
-        <h3>What 15 out of 16 really means</h3>
-        <p>The 16 are agent answers across the first four briefs, not 16 separate test cases. On 29 November 2026, <strong>10 of 16 passed first time</strong>. Five failures were my checks being too literal, such as rejecting a severity written in bold. After I fixed those, 15 of 16 passed.</p>
-        <h3>The one real failure</h3>
-        <p>The Pre-Mortem agent gave the right verdict on the solid plan, but listed six risks where the test allowed four. The cause was my own design: its instructions asked for the “top 5–7 risks”. I changed the rule to include only risks worth acting on. It then passed five out of five re-runs.</p>
-        <h3>Making the test harder to fool</h3>
-        <p>A Reddit reader pointed out that I had loosened checks after seeing the answers. They were right. Checks are now frozen before a run, and every “must never” check has to catch a planted bad answer. Another developer noted that word checks can be gamed, so a fixed model now scores each answer too, with quotes as evidence.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The outcome</h2>
-      <div>
-        <div class="nums">
-          <div><div class="n">17 of 19</div><p>Answers passed the model judge in the latest run on 11 December 2026. A pass is 80% or more across six criteria.</p><span class="src">Product I built</span></div>
-          <div><div class="n">16 of 19</div><p>Passed the stricter word-and-pattern checks in the same run.</p><span class="src">Product I built</span></div>
-          <div><div class="n">4.7K+</div><p>Views across my Reddit posts about the project. This measures reach, not usage.</p><span class="src">Audience, not adoption</span></div>
-        </div>
-        <h3>The security finding</h3>
-        <p>The solid plan was a fictional CSV export with a completed permissions review. The Pre-Mortem agent spotted something my own reference answer had missed: a customer name starting with <code>=</code> can run as a formula when the file opens in Excel. It proposed checking whether the export escapes those characters, then adding escaping and a unit test before rollout. This was a risk found in a test plan, not a vulnerability in a live product.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The learning</h2>
-      <div>
-        <p><strong>Teaching an agent to say “I don't know” creates a new failure.</strong> Both answers that failed the judge were too cautious: the Launch Lead and Prioritization Strategist asked for more information when the brief already had enough. The simple checks passed one of them.</p>
-        <p><strong>What this taught me about reliable AI:</strong> decide what a good answer looks like before the run, test that the checks can fail, and treat too much caution as a failure too.</p>
-        <p>The sample is small, most answers were run once, and the judge comes from the same model family as the agents, so it can share their blind spots.</p>
-        <div class="note"><p>The most useful changes came from other people: a tenth agent from a LinkedIn comment, frozen checks from Reddit and the judge from an open source developer.</p></div>
+
+    <section class="bit">
+      <h2>What I’d tell <em>past me</em></h2>
+      <div class="grid g2">
+        <div class="scrap tape" style="--c:var(--yellow)"><h3>“I don’t know” can go too far</h3><p>Both answers that failed the judge were too cautious. The Launch Lead and the Prioritization Strategist asked for more when the brief already had enough. The simple checks passed one of them.</p></div>
+        <div class="scrap tape" style="--c:var(--blue)"><h3>Decide what good looks like first</h3><p>Do it before the run. Test that the checks can fail. Treat too much caution as a failure too.</p></div>
+        <div class="scrap" style="--c:var(--green)"><h3>Strangers made it better</h3><p>The Post-Launch Lead came from a LinkedIn comment, frozen checks from Reddit and the judge from an open source developer who pointed out that word checks can be gamed.</p></div>
+        <div class="scrap" style="--c:var(--cream)"><h3>The small print</h3><p>The sample is small and most answers were run once. The judge comes from the same model family as the agents, so it can share their blind spots.</p></div>
       </div>
     </section>
   </div>
