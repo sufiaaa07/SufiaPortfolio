@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humann Matching System · Case study by Sufia</title>
+<meta name="description" content="A guided intake that matches Indians living abroad with a therapist who fits their culture, language, communication style and budget.">
+<link rel="canonical" href="https://portfolio-sufia3.vercel.app/work/humann-matching.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#EDE5D4">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Humann Matching System · Case study by Sufia">
+<meta property="og:description" content="A guided intake that matches Indians living abroad with a therapist who fits their culture, language, communication style and budget.">
+<meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/humann-matching.html">
+<meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="match">
+<nav class="bar" aria-label="Site">
+  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
+  <a href="../index.html#projects">← All projects</a>
+</nav>
+<main class="folder">
+  <div class="tab">Case study 01</div>
+  <header class="cover">
+    <h1>Humann Matching System</h1>
+    <p class="lede">A guided intake that matches Indians living abroad with a therapist who fits their culture, language, communication style and budget.</p>
+    <dl class="facts"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Status</dt><dd>Live</dd></div><div><dt>Built with</dt><dd>Lovable, GA4, Microsoft Clarity</dd></div></dl>
+    <div class="cta"><a href="https://match.humannworld.com" target="_blank" rel="noopener">Open the live product ↗</a><a href="https://app.notion.com/p/Matching-system-37102c624a2680b29a0ae8d223878849?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+  </header>
+  <div class="paper">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div>
+        <p>Clients at Humann were stopping after their first or second session. The therapy usually wasn't the issue. The fit was.</p>
+        <p>People chose a therapist by scrolling profiles, sorting by price and reading a three-line bio. That shows who is available. It doesn't show who will understand immigration guilt, family obligation or being the only brown person at your company.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The insight</h2>
+      <div>
+        <p class="big">“I needed someone who gets the guilt of not moving back. It's not something I wanted to explain from scratch.”</p>
+        <p>In interviews, people weren't asking for more profiles. They were trying to predict what the relationship would feel like before paying for a session. Cultural understanding and communication style mattered alongside credentials, so both had to become inputs to the match.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The product decision</h2>
+      <div>
+        <p>I replaced browsing with a recommendation. Browsing still exists, but as a way out and not the starting point. Three decisions shaped the product:</p>
+        <h3>Show three price points, not the top three scores</h3>
+        <p>Therapist supply was limited, and showing only the highest scorers could have implied that a higher price meant a better therapist. Each person sees the strongest match in a higher, middle and lower price band, with prices set for their country.</p>
+        <h3>Keep the intake to 8–10 questions</h3>
+        <p>Fewer gave too little signal and more risked drop-off. Personal questions come before scheduling ones, one per screen, because most people open this on a phone. I designed the question set with Humann's lead psychologist, who owned the clinical framing.</p>
+        <h3>Explain every match</h3>
+        <p>Each recommendation says why this therapist fits this person. It cost little to build and mattered at the moment people hesitate.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The architecture</h2>
+      <div>
+        <figure>
+          <div class="dia">
+            <ol class="flow" style="--n:3" aria-label="Matching flow">
+              <li><b>Intake</b>8–10 questions, one per screen</li>
+              <li><b>Hard filters</b>Language, time zone, session format, stated gender preference</li>
+              <li class="hot wrap"><b>Weighted scoring</b>Fit across the remaining dimensions</li>
+              <li><b>Price bands</b>Best match in each of three bands</li>
+              <li><b>Result</b>Up to three therapists, each with a reason</li>
+              <li><b>Booking</b>Straight from the match card</li>
+            </ol>
+            <p class="under">If the match does not feel right or confidence is low, a person on the Humann team takes over.</p>
+          </div>
+          <figcaption>From intake to booking. Filters remove therapists who cannot work for this person before anything is scored.</figcaption>
+        </figure>
+        <div class="scroll"><table>
+            <thead><tr><th scope="col">Signal</th><th scope="col">Role in the match</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><td>Cultural competency</td><td>High weight</td><td>Experience with diaspora clients and South Asian family dynamics</td></tr>
+              <tr><td>Clinical specialisation</td><td>High weight</td><td>Expertise in the concern the person describes</td></tr>
+              <tr><td>Communication style</td><td>High weight</td><td>Direct, exploratory or warm and structured</td></tr>
+              <tr><td>Therapy approach</td><td>Medium to high</td><td>Comfort with CBT, DBT, psychodynamic or integrative work</td></tr>
+              <tr><td>Experience level, demographics</td><td>Medium</td><td>First-timers lean towards approachable therapists</td></tr>
+              <tr><td>Language, time zone, format, gender</td><td>Hard filter</td><td>A strong score cannot make up for these</td></tr>
+            </tbody>
+          </table></div>
+        <p>Exact weights stay internal to Humann.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>What I built</h2>
+      <div>
+        <ul><li>The matching logic, intake flow, PRD and success metrics</li><li>The product itself in Lovable, working with the development team on implementation, testing and bug triage</li><li>An admin dashboard for intakes, matches, crisis flags and calls that need a person. Every crisis flag triggers a manual review</li><li>GA4 for the funnel and Clarity for where people hesitate</li><li>The launch plan, starting with personal networks and no ad spend</li></ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The evaluation</h2>
+      <div>
+        <p>The launch tested two questions: would people use a guided match, and would any of them become clients? I tracked the path from landing page to intake, match, discovery call and client.</p>
+        <p>What I can't claim yet is that a better match score causes better retention. That needs session outcomes linked back to matching signals, and the volume is still small.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The outcome</h2>
+      <div>
+        <div class="nums">
+          <div><div class="n">130+</div><p>Visitors on Day 1, from personal and professional networks with zero paid spend.</p><span class="src">Product I built</span></div>
+          <div><div class="n">402</div><p>Therapist recommendations generated by the engine. Each person can receive several. This counts what the engine generated, not what people accepted.</p><span class="src">Product I built</span></div>
+          <div><div class="n">217</div><p>Contacts recorded in the dashboard, including 187 individual and 8 couples intakes.</p><span class="src">Product I built</span></div>
+          <div><div class="n">2 clients</div><p>From 10+ discovery calls in a 45-day paid pilot, or about 20%. An early signal from a small sample.</p><span class="src">I influenced this: a performance marketer ran the ads</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The learning</h2>
+      <div>
+        <p><strong>I designed the way in better than the way back.</strong> Intake to booking was clear. What happens when someone says “this isn't right” was not. We added a human-assisted fallback, and I would build re-matching from the start next time.</p>
+        <p>I would also collect structured feedback on why a match felt wrong, then test which signals actually relate to conversion.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<nav class="next" aria-label="More case studies">
+  <a href="../index.html#projects">← All projects</a>
+  <a href="pm-agent-squad.html">Next: PM Agent Squad →</a>
+</nav>
+</body>
+</html>

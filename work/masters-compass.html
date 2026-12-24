@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master's Compass · Case study by Sufia</title>
+<meta name="description" content="A web app for master&#x27;s applicants that turns a pile of deadlines into the next three things to do.">
+<link rel="canonical" href="https://portfolio-sufia3.vercel.app/work/masters-compass.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#EDE5D4">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Master's Compass · Case study by Sufia">
+<meta property="og:description" content="A web app for master&#x27;s applicants that turns a pile of deadlines into the next three things to do.">
+<meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/masters-compass.html">
+<meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="compass">
+<nav class="bar" aria-label="Site">
+  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
+  <a href="../index.html#projects">← All projects</a>
+</nav>
+<main class="folder">
+  <div class="tab">Case study 04</div>
+  <header class="cover">
+    <h1>Master's Compass</h1>
+    <p class="lede">A web app for master’s applicants that turns a pile of deadlines into the next three things to do.</p>
+    <dl class="facts"><div><dt>My role</dt><dd>Solo: research, design, code and testing</dd></div><div><dt>Status</dt><dd>Live beta, features frozen</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Firebase, Microsoft Clarity</dd></div></dl>
+    <div class="cta"><a href="https://masters-compass.vercel.app" target="_blank" rel="noopener">Open the live product ↗</a><a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+  </header>
+  <div class="paper">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div>
+        <p>While planning my own master's applications, I had deadlines, essays, recommendation letters, tests, scholarships and visas spread across websites, spreadsheets and notes. Each was easy to track. Keeping them connected was not.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The insight</h2>
+      <div>
+        <p class="big">A spreadsheet could tell me the deadline was 22 January. It couldn't tell me what to do today because of it.</p>
+        <p>I first assumed I needed a better tracker. But a perfect dashboard would still leave someone looking at 27 tasks and asking where to start. This was a coordination problem, not an information problem.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The product decision</h2>
+      <div>
+        <h3>Three priorities, not thirty tasks</h3>
+        <p>Showing everything would organise the work and recreate the overwhelm. The home screen shows about three actions. The full plan sits deeper.</p>
+        <h3>Link documents, don’t store them</h3>
+        <p>People already use Google Drive. The app tracks the status and link.</p>
+        <h3>Show uncertainty</h3>
+        <p>Admissions details change, so key information shows its source and when it was last checked.</p>
+        <h3>No AI chatbot in version one</h3>
+        <p>It would have been easy to justify. It wouldn't have answered my first question: do applicants value being told what to do next?</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The architecture</h2>
+      <div>
+        <figure>
+          <div class="dia">
+            <ol class="flow" style="--n:4" aria-label="Core product loop">
+              <li><b>Context</b>Intake, countries, stage, tests, funding</li>
+              <li><b>Programmes</b>Requirements and deadlines for each</li>
+              <li class="hot"><b>Backwards plan</b>Submit ← final review ← essay ← first draft</li>
+              <li><b>Next three</b>What deserves attention now</li>
+            </ol>
+          </div>
+          <figcaption>The core loop. Finishing an action updates the plan, and the next three change.</figcaption>
+        </figure>
+        <p>The first version was one web page that saved data in the browser. That was enough to test the idea. When real users needed their plan on more than one device, I added Google sign-in and a Firebase database.</p>
+        <p>Access rules live in the database itself, because rules in the app can be bypassed. Each person can read and change only their own data, and automated emulator tests check this.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>What I built</h2>
+      <div>
+        <ul><li>The onboarding, shortlist, programme pages, planner and home screen</li><li>Google sign-in and cloud data that follows the person across devices</li><li>Firestore security rules and their tests</li><li>12 activation and retention events, plus heatmaps and anonymous recordings, with no names, emails or typed text</li></ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The evaluation</h2>
+      <div>
+        <p>A sign-up doesn't prove the product works. I set out the steps that would:</p>
+        <figure>
+          <div class="dia">
+            <ol class="flow" style="--n:5" aria-label="Validation funnel">
+              <li><b>Set up</b>Completes onboarding</li>
+              <li><b>Commit</b>Adds a real programme</li>
+              <li><b>Get value</b>Sees a useful next action</li>
+              <li><b>Act</b>Completes a priority</li>
+              <li class="hot"><b>Return</b>Comes back within 7 days</li>
+            </ol>
+          </div>
+          <figcaption>The validation funnel. The last step is the one that matters most.</figcaption>
+        </figure>
+        <p>With a group this small, I chose Clarity over Google Analytics. Watching where one person hesitates tells me more than a chart of a few sessions.</p>
+        <p>I also wrote down what would weaken the idea: people ignoring the home screen, not returning after setup, or being happy with their spreadsheet.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The outcome</h2>
+      <div>
+        <div class="nums">
+          <div><div class="n">12 users</div><p>Tested the product and added 20+ universities between them.</p><span class="src">Product I built</span></div>
+          <div><div class="n">18</div><p>Documented iterations, moving from organiser to tracker to planner to prioritisation tool.</p><span class="src">Product I built</span></div>
+        </div>
+        <p>The product works, but it isn't validated. Seven-day return is still being evaluated, so I'm not claiming retention.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The learning</h2>
+      <div>
+        <p><strong>A working product is not the same as a validated one.</strong> I could have kept adding features. I froze them instead, because none would have answered whether anyone comes back.</p>
+        <p>If they don't, the answer may be to change the product, not extend it.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<nav class="next" aria-label="More case studies">
+  <a href="../index.html#projects">← All projects</a>
+  <a href="humann-crm.html">Next: Humann CRM →</a>
+</nav>
+</body>
+</html>
