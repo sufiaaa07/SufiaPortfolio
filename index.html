@@ -1134,14 +1134,14 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .lanyard.is-3d .idc-tilt { visibility:hidden; }
 .lanyard.is-3d .idc:focus-visible { outline:2px solid var(--f1); outline-offset:6px; border-radius:14px; }
 
-/* project images, each on a dark panel in its card colour */
+/* project images, each with a thin rounded border in its card colour */
 .pj-cols { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
 .pj-cols > div { flex:1; min-width:260px; }
-.pj-pic { flex:0 1 460px; display:flex; flex-direction:column; gap:12px; background:var(--panel); border:1px solid rgba(240,234,214,.18); border-radius:12px; padding:16px 18px 18px; text-decoration:none; transition:transform .2s ease, border-color .2s; }
-.pj-pic:hover { transform:translateY(-2px); border-color:rgba(240,234,214,.5); }
+.pj-pic { flex:0 1 460px; display:block; padding:12px; text-decoration:none; }
 .sq-side .pj-pic { flex:none; }
-.pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; border-radius:8px; }
-.pj-pic span { font-family:'DM Mono',monospace; font-size:9px; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; color:rgba(240,234,214,.72); }
+.pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; border-radius:7px; outline:1.5px solid var(--edge); outline-offset:10px; transition:transform .2s ease; }
+.pj-pic:hover img { transform:translateY(-2px); }
+.pj-pic span { display:block; margin-top:19px; font-size:11px; color:#5d564a; text-align:center; }
 @media(max-width:768px){ .pj-pic { flex:1 1 100%; } .sq-side .pj-pic { flex:none; } .sq-side { flex:1 1 100%; } }
 </style>
 </head>
@@ -1516,7 +1516,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://app.notion.com/p/Matching-system-37102c624a2680b29a0ae8d223878849?source=copy_link" target="_blank" rel="noopener" style="color:#A8C880;">Notion docs ↗</a>
               </div>
             </div>
-            <a class="pj-pic" href="work/humann-matching.html" style="--panel:#101D10;"><span>Live product · Start of the match quiz</span><img src="work/img/matching.webp" width="1102" height="620" loading="lazy" alt="Humann Match landing page with a button to take the match quiz"></a></div>
+            <a class="pj-pic" href="work/humann-matching.html" style="--edge:rgba(168,200,122,.55);"><img src="work/img/matching.webp" width="1102" height="620" loading="lazy" alt="Humann Match landing page with a button to take the match quiz"></a></div>
           </div>
 
           <!-- Card 0e — PM Agent Squad (FEATURED) -->
@@ -1552,7 +1552,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
               </div>
               <!-- Right: picture + numbers -->
               <div class="sq-side">
-                <a class="pj-pic" href="work/pm-agent-squad.html" style="--panel:#131C28;"><span>From the GitHub README · The agents</span><img src="work/img/squad.webp" width="804" height="452" loading="lazy" alt="Meet the squad: a table of the agents, the stage each one covers and what it produces"></a>
+                <a class="pj-pic" href="work/pm-agent-squad.html" style="--edge:rgba(184,204,228,.5);"><img src="work/img/squad.webp" width="804" height="452" loading="lazy" alt="Meet the squad: a table of the agents, the stage each one covers and what it produces"></a>
                 <div class="sq-nums">
                   <div><b>10</b>PM agents</div>
                   <div><b>3</b>Workflows</div>
@@ -1589,7 +1589,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://app.notion.com/p/Humann-AI-Chatbot-40a02c624a26806b8679c339dc0f812d?source=copy_link" target="_blank" rel="noopener" style="color:#F2DDA0;">Notion docs ↗</a>
               </div>
             </div>
-            <a class="pj-pic" href="work/humann-ai-assistant.html" style="--panel:#251C0F;"><span>Prototype · Start screen</span><img src="work/img/assistant.webp" width="988" height="556" loading="lazy" alt="Humann AI start screen: You don’t have to have the right words"></a></div>
+            <a class="pj-pic" href="work/humann-ai-assistant.html" style="--edge:rgba(242,221,160,.55);"><img src="work/img/assistant.webp" width="988" height="556" loading="lazy" alt="Humann AI start screen: You don’t have to have the right words"></a></div>
           </div>
 
           <!-- Card 0d — Master's Compass (FEATURED) -->
@@ -1619,7 +1619,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener" style="color:#5A4A7E;">Notion docs ↗</a>
               </div>
             </div>
-            <a class="pj-pic" href="work/masters-compass.html" style="--panel:#2B2340;"><span>Live beta · Homepage</span><img src="work/img/compass-home.webp" width="1400" height="788" loading="lazy" alt="Master’s Compass homepage: Plan it once. Land on campus."></a></div>
+            <a class="pj-pic" href="work/masters-compass.html" style="--edge:rgba(90,74,126,.55);"><img src="work/img/compass-home.webp" width="1400" height="788" loading="lazy" alt="Master’s Compass homepage: Plan it once. Land on campus."></a></div>
           </div>
 
           <!-- Card 0b — Humann CRM (FEATURED) -->
@@ -1641,7 +1641,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener" style="color:#9A4E36;">Notion docs ↗</a>
               </div>
             </div>
-            <a class="pj-pic" href="work/humann-crm.html" style="--panel:#4A2417;"><span>Client names and figures covered</span><img src="work/img/crm.webp" width="1100" height="619" loading="lazy" alt="Humann CRM dashboard with client names and live figures covered"></a></div>
+            <a class="pj-pic" href="work/humann-crm.html" style="--edge:rgba(154,78,54,.5);"><img src="work/img/crm.webp" width="1100" height="619" loading="lazy" alt="Humann CRM dashboard with client names and live figures covered"><span>Client names and figures covered</span></a></div>
           </div>
 
         </div>
