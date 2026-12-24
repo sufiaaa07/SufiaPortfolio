@@ -1081,12 +1081,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   /* the Live badge sits above the project tags instead of on top of them */
   .live-badge { position: static !important; margin-bottom: 10px; }
 }
-/* key words in the hero subheading: ink, with a pen line that draws itself once */
-.key { position:relative; display:inline-block; white-space:nowrap; color:var(--ink); }
-.key svg { position:absolute; left:-1%; top:94%; width:102%; height:.3em; overflow:visible; }
-.key path { fill:none; stroke:var(--f1); stroke-width:2.6; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; animation:keyDraw 1s .7s cubic-bezier(.6,.1,.3,1) both; }
-@keyframes keyDraw { from { stroke-dashoffset:1; opacity:0; } 8% { opacity:1; } to { stroke-dashoffset:0; opacity:1; } }
-@media (prefers-reduced-motion: reduce){ .key path { animation:none; } }
 @media(min-width:769px) and (max-width:1000px){ .idc-hint { margin-left:84px; } }
 /* text ribbon that comes up out of the files and passes behind the ID card */
 .hero-ribbon { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
@@ -1164,7 +1158,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   <svg class="hero-ribbon" id="heroRibbon" aria-hidden="true"><path id="heroRibbonPath"/><text><textPath href="#heroRibbonPath"></textPath></text></svg>
   <p class="hero-tag" style="margin-bottom:6px;">Hi, I'm</p>
   <h1 class="hero-h1">SUFIA.</h1>
-  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);">I build products at the intersection <br>of AI, technology and <span class="key">human behaviour.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C52 3 108 2.500 160 4.500S250 8 297 4"/></svg></span></p>
+  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);">I build products at the intersection <br>of AI, technology and human behaviour.</p>
   <div class="hero-row">
     <div>
       <p class="hero-desc" style="margin-bottom:12px;">I'm a product manager who prototypes, builds and ships. I take early-stage products from zero to one and turn messy problems into things people can actually use.</p>
@@ -2189,7 +2183,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       pts = [[-40, y + 22], [W * .2, y - 20], [W * .5, y + 4], [W * .8, y + 26], [W + 40, y - 14]];
     } else {
       const c = document.getElementById('lanyard').getBoundingClientRect();
-      const textR = hero.querySelector('.key').getBoundingClientRect().right - h.left;
+      const textR = hero.querySelector('.hero-h1-sub').getBoundingClientRect().right - h.left;
       const cL = c.left - h.left, cR = c.right - h.left, mid = (cL + cR) / 2, cy = H * .53, top = H * .15;
       // when the links sit in a row under the text, bend further right and lower to stay clear of them
       const linkR = Math.max(...[...hero.querySelectorAll('.hero-info a')].map(x => x.getBoundingClientRect().right)) - h.left;
