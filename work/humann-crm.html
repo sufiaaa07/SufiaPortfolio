@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humann CRM · Case study by Sufia</title>
+<meta name="description" content="The internal tool that turns a therapist match into a confirmed, paid session, and keeps the records right when plans change.">
+<link rel="canonical" href="https://portfolio-sufia3.vercel.app/work/humann-crm.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#EDE5D4">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Humann CRM · Case study by Sufia">
+<meta property="og:description" content="The internal tool that turns a therapist match into a confirmed, paid session, and keeps the records right when plans change.">
+<meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/humann-crm.html">
+<meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="crm">
+<nav class="bar" aria-label="Site">
+  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
+  <a href="../index.html#projects">← All projects</a>
+</nav>
+<main class="folder">
+  <div class="tab">Case study 05</div>
+  <header class="cover">
+    <h1>Humann CRM</h1>
+    <p class="lede">The internal tool that turns a therapist match into a confirmed, paid session, and keeps the records right when plans change.</p>
+    <dl class="facts"><div><dt>My role</dt><dd>Product owner, from first idea to launch</dd></div><div><dt>Status</dt><dd>Live, used by the Humann team</dd></div><div><dt>Built with</dt><dd>Lovable, with the development team</dd></div></dl>
+    <div class="cta"><a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+  </header>
+  <div class="paper">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div>
+        <p>Humann booked every session by hand over WhatsApp. For each one, someone checked who was free, agreed a time, collected payment, made a meeting link and sent reminders. It took 15–20 minutes.</p>
+        <p>Client details, schedules and payments lived in different places. A therapist moving one slot could quietly break a booking that was already confirmed.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The insight</h2>
+      <div>
+        <p class="big">A tool can have all the right features and still fail if the steps between them are unreliable.</p>
+        <p>Sitting with the team showed that no single screen was the problem. A booking depends on a client, a therapist, a time slot and a payment. Change one and the others need checking.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The product decision</h2>
+      <div>
+        <ul><li><strong>One tool for the whole job.</strong> Everything needed to book a session is in one place.</li><li><strong>Connect to what already works.</strong> Razorpay, Google and Slack stay. The CRM links them.</li><li><strong>Allow manual changes.</strong> Real operations need overrides, so they are part of the design.</li><li><strong>Protect confirmed bookings.</strong> Any change is checked against bookings that already exist.</li></ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The architecture</h2>
+      <div>
+        <h3>Where it sits at Humann</h3>
+        <figure>
+          <div class="dia">
+            <ol class="flow" style="--n:4" aria-label="Humann product ecosystem">
+              <li><b>AI Assistant</b>For people not ready to book. In development</li>
+              <li><b>Matching System</b>Finds the right therapist</li>
+              <li class="hot"><b>CRM</b>Books, takes payment, coordinates</li>
+              <li><b>Session</b>On Google Meet</li>
+            </ol>
+          </div>
+          <figcaption>Three products, one journey. The first two help someone decide. The CRM makes the session happen.</figcaption>
+        </figure>
+        <h3>What a booking depends on</h3>
+        <div class="scroll"><table>
+            <thead><tr><th scope="col">Record</th><th scope="col">Connected to</th><th scope="col">Outside tool</th></tr></thead>
+            <tbody>
+              <tr><td>Client</td><td>Bookings, payments, follow-ups</td><td>Matching System</td></tr>
+              <tr><td>Therapist</td><td>Profile, availability, bookings</td><td>Matching System</td></tr>
+              <tr><td>Availability</td><td>Therapist, bookings, manual overrides</td><td>Google Calendar</td></tr>
+              <tr><td>Booking</td><td>Client, therapist, slot, payment</td><td>Google Meet</td></tr>
+              <tr><td>Payment</td><td>Client and session</td><td>Razorpay, with Slack alerts</td></tr>
+              <tr><td>Follow-up</td><td>Client and past session</td><td>Slack reminders</td></tr>
+            </tbody>
+          </table></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>What I built</h2>
+      <div>
+        <p>I owned the product definition and worked with the development team to build it in Lovable.</p>
+        <ul><li>Requirements, data relationships, workflows and acceptance criteria</li><li>Modules for clients, therapists, availability, bookings, payments and follow-ups</li><li>Self-serve booking: pick a slot, pay, receive a Meet link</li><li>Testing with the internal team, and fixes from what came up</li></ul>
+        <p>I also led the move from the Agora SDK to Google Meet after 65% of calls dropped, redesigning how people join a session and checking it on Android and iOS.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The evaluation</h2>
+      <div>
+        <p>Most testing went into situations where something changes or arrives late:</p>
+        <div class="scroll"><table>
+            <thead><tr><th scope="col">What goes wrong</th><th scope="col">What must stay true</th></tr></thead>
+            <tbody>
+              <tr><td>A therapist changes their hours</td><td>Confirmed bookings don’t break</td></tr>
+              <tr><td>The team opens or blocks a slot by hand</td><td>The override can’t create a clash</td></tr>
+              <tr><td>A payment confirmation arrives late</td><td>The booking and payment still agree</td></tr>
+              <tr><td>A calendar update is missing or delayed</td><td>The gap is handled, not ignored</td></tr>
+            </tbody>
+          </table></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The outcome</h2>
+      <div>
+        <div class="nums">
+          <div><div class="n">Under 2 min</div><p>To book one session, down from 15–20 minutes of the team coordinating over WhatsApp.</p><span class="src">Product I built</span></div>
+          <div><div class="n">Zero</div><p>Call drops recorded since the move to Google Meet, compared with 65% of calls dropping before.</p><span class="src">Migration I led</span></div>
+        </div>
+        <p>Booking conflicts, payment mismatches and integration reliability haven't been quantified yet, so I don't claim improvements there. I defined those metrics in the measurement plan.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>The learning</h2>
+      <div>
+        <p><strong>For an internal tool, shipping features isn't success.</strong> The better question is whether the team's work became more reliable and less fragmented. The real work was in the details: changed hours, late payments and two tools that disagree.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<nav class="next" aria-label="More case studies">
+  <a href="../index.html#projects">← All projects</a>
+  <a href="humann-matching.html">Next: Humann Matching System →</a>
+</nav>
+</body>
+</html>
