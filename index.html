@@ -1152,6 +1152,20 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .lanyard.is-3d .idc-shadow,
 .lanyard.is-3d .idc-tilt { visibility:hidden; }
 .lanyard.is-3d .idc:focus-visible { outline:2px solid var(--f1); outline-offset:6px; border-radius:14px; }
+
+/* project images, pinned to the cards like the photos in About */
+.pj-cols { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+.pj-cols > div { flex:1; min-width:260px; }
+.pj-pic { position:relative; flex:0 1 400px; margin-top:14px; display:block; background:#fff; padding:9px 9px 11px; border-radius:3px; box-shadow:2px 6px 20px rgba(0,0,0,.2); transform:rotate(var(--r)); transition:transform .25s; text-decoration:none; }
+.pj-pic::before { content:''; position:absolute; top:-10px; left:calc(50% - 28px); width:56px; height:19px; background:var(--tape); border-radius:3px; transform:rotate(-2deg); }
+.pj-side { flex:0 1 400px; min-width:260px; display:flex; flex-direction:column; gap:22px; margin-top:16px; }
+.pj-side .pj-pic { flex:none; margin-top:0; }
+.pj-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.pj-strip > div { padding:14px 8px !important; }
+.pj-pic:hover { transform:rotate(0); }
+.pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; }
+.pj-pic span { display:block; margin-top:8px; font-family:'DM Sans',sans-serif; font-size:11px; color:#5d564a; text-align:center; }
+@media(max-width:768px){ .pj-pic { flex:1 1 100%; margin-top:14px; } }
 </style>
 </head>
 <body>
@@ -1526,7 +1540,9 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
               </div>
               </div>
               <!-- Right: metrics strip -->
-              <div style="display:flex; flex-direction:column; gap:12px; min-width:160px;">
+              <div class="pj-side">
+                <a class="pj-pic" href="work/humann-matching.html" style="--r:1.2deg; --tape:rgba(232,140,170,.6);"><img src="work/img/matching.webp" width="1102" height="620" loading="lazy" alt="Humann Match landing page with a button to take the match quiz"></a>
+              <div class="pj-strip">
                 <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:14px 18px; text-align:center;">
                   <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">130+</div>
                   <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Day-1 visitors</div>
@@ -1539,6 +1555,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                   <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">217</div>
                   <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Contacts</div>
                 </div>
+              </div>
               </div>
             </div>
           </div>
@@ -1603,6 +1620,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
               <span style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,234,214,.55);">Status · In Development</span>
             </div>
             </div>
+            <div class="pj-cols"><div>
             <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:#F0EAD6; margin-bottom:10px; line-height:1.1; letter-spacing:-.02em;">Humann AI Assistant: A First Step Before Therapy</div>
             <p style="font-size:13px; font-weight:300; color:rgba(240,234,214,.7); line-height:1.9; margin-bottom:16px;">Many people who could use therapy never book a first session. This assistant gives them somewhere to start, grounded in 50+ psychologist-reviewed documents through RAG and tested on 100+ safety and edge-case scenarios. The key decision was the handoff: it suggests a therapist <strong style="color:#F2DDA0;">when the user seems ready, not after a fixed number of messages.</strong></p>
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px;">
@@ -1617,6 +1635,8 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://humann-ai.onrender.com/" target="_blank" rel="noopener" style="color:#F2DDA0;">Try the prototype ↗</a>
                 <a href="https://app.notion.com/p/Humann-AI-Chatbot-40a02c624a26806b8679c339dc0f812d?source=copy_link" target="_blank" rel="noopener" style="color:#F2DDA0;">Notion docs ↗</a>
               </div>
+            </div>
+            <a class="pj-pic" href="work/humann-ai-assistant.html" style="--r:-1.2deg; --tape:rgba(122,140,82,.65);"><img src="work/img/assistant.webp" width="988" height="556" loading="lazy" alt="Humann AI start screen: You don’t have to have the right words"></a></div>
           </div>
 
           <!-- Card 0d — Master's Compass (FEATURED) -->
@@ -1630,6 +1650,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <span style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(26,23,20,.5);">Live · masters-compass.vercel.app</span>
               </div>
             </div>
+            <div class="pj-cols"><div>
             <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--ink); margin-bottom:10px; line-height:1.1; letter-spacing:-.02em;">Master's Compass: What Should I Do Next?</div>
             <p style="font-size:13px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.9; margin-bottom:16px;">I was applying for a master's and could track every deadline but still not tell what to do today. So I designed, coded and shipped an app that turns deadlines into <strong style="color:#5A4A7E;">the next three actions</strong>. 12 users have added 20+ universities. After 18 documented iterations I froze new features to find out whether people come back within 7 days.</p>
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px;">
@@ -1644,12 +1665,15 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://masters-compass.vercel.app" target="_blank" rel="noopener" style="color:#5A4A7E;">Live product ↗</a>
                 <a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener" style="color:#5A4A7E;">Notion docs ↗</a>
               </div>
+            </div>
+            <a class="pj-pic" href="work/masters-compass.html" style="--r:1.2deg; --tape:rgba(232,140,170,.6);"><img src="work/img/compass-today.webp" width="1600" height="900" loading="lazy" alt="Master’s Compass home screen showing three next actions"></a></div>
           </div>
 
           <!-- Card 0b — Humann CRM (FEATURED) -->
           <div class="proj-card" style="background:#F7E3D6; border-radius:3px 18px 3px 18px; padding:26px 28px; box-shadow:3px 5px 22px rgba(181,101,74,.14); position:relative; display:flex; flex-direction:column; grid-column: span 3;">
             <div style="position:absolute; top:-10px; right:52px; width:65px; height:20px; background:rgba(184,204,228,.55); border-radius:3px; transform:rotate(1.5deg);"></div>
             <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#B5654A; margin-bottom:12px;">05 &nbsp;·&nbsp; Systems thinking</div>
+            <div class="pj-cols"><div>
             <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--ink); margin-bottom:10px; line-height:1.1; letter-spacing:-.02em;">Humann CRM: The Operations Behind Every Session</div>
             <p style="font-size:13px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.9; margin-bottom:16px;">The matching system finds a client the right therapist. The CRM is what happens next: slot, payment, meeting link, reminders and follow-up in one connected tool. Booking a session went from 15–20 minutes of manual WhatsApp work to <strong style="color:#9A4E36;">under 2 minutes.</strong> Most of the design effort went into the cases where something changes after a booking is confirmed.</p>
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px;">
@@ -1663,6 +1687,8 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a class="cs-btn" href="work/humann-crm.html" style="background:#9A4E36; color:#fff;">Read the case study →</a>
                 <a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener" style="color:#9A4E36;">Notion docs ↗</a>
               </div>
+            </div>
+            <a class="pj-pic" href="work/humann-crm.html" style="--r:-1.2deg; --tape:rgba(184,204,228,.8);"><img src="work/img/crm.webp" width="1100" height="619" loading="lazy" alt="Humann CRM dashboard with client names and live figures covered"><span>Client names and figures covered</span></a></div>
           </div>
 
         </div>
