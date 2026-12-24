@@ -25,6 +25,7 @@ body { overflow-x:clip; }
 .part h2 + p { margin-top:22px; }
 .part h3 { font-family:'DM Sans',sans-serif; font-weight:500; font-size:20px; line-height:1.35; letter-spacing:-.01em; }
 .part h3 + p { margin-top:8px; }
+.part .two > h3 + p { margin-top:0; }
 .part code { font-family:'DM Mono',monospace; font-size:.88em; }
 .two { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:40px 88px; align-items:start; }
 .half { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px 72px; }
