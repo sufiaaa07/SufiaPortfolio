@@ -1136,14 +1136,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .exp-also { margin-top:16px; padding:14px 18px; background:rgba(26,23,20,.04); border-radius:8px; font-size:12.5px; font-weight:300; line-height:1.8; color:rgba(26,23,20,.7); }
 .exp-also b { font-weight:500; color:var(--ink); }
 /* skills: four groups */
-.sk-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:22px; }
-.sk { grid-column:span 2; }
-.sk-lead { grid-column:span 3; }
-.sk { padding:28px 30px; }
-.sk h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; letter-spacing:-.02em; margin-bottom:14px; }
-.sk ul { list-style:none; display:flex; flex-wrap:wrap; gap:7px; }
-.sk li { font-size:13px; padding:4px 12px; border-radius:20px; background:rgba(26,23,20,.07); color:var(--ink); }
-@media(max-width:768px){ .sk-grid { grid-template-columns:1fr; gap:14px; } .sk, .sk-lead { grid-column:auto; } .sk { padding:20px 18px; } }
 /* 3D mode: idcard3d.js renders the card with WebGL; the 2D card stays as an invisible hit area */
 .idc-canvas { position:absolute; left:0; top:0; z-index:4; pointer-events:none; }
 .lanyard.is-3d .lanyard-strap,
@@ -1152,6 +1144,20 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .lanyard.is-3d .idc-shadow,
 .lanyard.is-3d .idc-tilt { visibility:hidden; }
 .lanyard.is-3d .idc:focus-visible { outline:2px solid var(--f1); outline-offset:6px; border-radius:14px; }
+
+/* project images, pinned to the cards like the photos in About */
+.pj-cols { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+.pj-cols > div { flex:1; min-width:260px; }
+.pj-pic { position:relative; flex:0 1 400px; margin-top:14px; display:block; background:#fff; padding:9px 9px 11px; border-radius:3px; box-shadow:2px 6px 20px rgba(0,0,0,.2); transform:rotate(var(--r)); transition:transform .25s; text-decoration:none; }
+.pj-pic::before { content:''; position:absolute; top:-10px; left:calc(50% - 28px); width:56px; height:19px; background:var(--tape); border-radius:3px; transform:rotate(-2deg); }
+.pj-side { flex:0 1 400px; min-width:260px; display:flex; flex-direction:column; gap:22px; margin-top:16px; }
+.pj-side .pj-pic { flex:none; margin-top:0; }
+.pj-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.pj-strip > div { padding:14px 8px !important; }
+.pj-pic:hover { transform:rotate(0); }
+.pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; }
+.pj-pic span { display:block; margin-top:8px; font-family:'DM Sans',sans-serif; font-size:11px; color:#5d564a; text-align:center; }
+@media(max-width:768px){ .pj-pic { flex:1 1 100%; margin-top:14px; } }
 </style>
 </head>
 <body>
@@ -1298,7 +1304,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
       </div>
       <div class="f-big">
         <div class="f-big-title">Skills &amp;<br>Tools</div>
-        <div class="f-big-sub">AI · Engineering · Product · Data · Design</div>
+        <div class="f-big-sub">PM · Analytics · Design · Dev · AI</div>
       </div>
       <div class="f-open-hint">Open file</div>
     </div>
@@ -1526,7 +1532,9 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
               </div>
               </div>
               <!-- Right: metrics strip -->
-              <div style="display:flex; flex-direction:column; gap:12px; min-width:160px;">
+              <div class="pj-side">
+                <a class="pj-pic" href="work/humann-matching.html" style="--r:1.2deg; --tape:rgba(232,140,170,.6);"><img src="work/img/matching.webp" width="1102" height="620" loading="lazy" alt="Humann Match landing page with a button to take the match quiz"></a>
+              <div class="pj-strip">
                 <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:14px 18px; text-align:center;">
                   <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">130+</div>
                   <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Day-1 visitors</div>
@@ -1539,6 +1547,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                   <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">217</div>
                   <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Contacts</div>
                 </div>
+              </div>
               </div>
             </div>
           </div>
@@ -1603,6 +1612,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
               <span style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,234,214,.55);">Status · In Development</span>
             </div>
             </div>
+            <div class="pj-cols"><div>
             <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:#F0EAD6; margin-bottom:10px; line-height:1.1; letter-spacing:-.02em;">Humann AI Assistant: A First Step Before Therapy</div>
             <p style="font-size:13px; font-weight:300; color:rgba(240,234,214,.7); line-height:1.9; margin-bottom:16px;">Many people who could use therapy never book a first session. This assistant gives them somewhere to start, grounded in 50+ psychologist-reviewed documents through RAG and tested on 100+ safety and edge-case scenarios. The key decision was the handoff: it suggests a therapist <strong style="color:#F2DDA0;">when the user seems ready, not after a fixed number of messages.</strong></p>
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px;">
@@ -1617,6 +1627,8 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://humann-ai.onrender.com/" target="_blank" rel="noopener" style="color:#F2DDA0;">Try the prototype ↗</a>
                 <a href="https://app.notion.com/p/Humann-AI-Chatbot-40a02c624a26806b8679c339dc0f812d?source=copy_link" target="_blank" rel="noopener" style="color:#F2DDA0;">Notion docs ↗</a>
               </div>
+            </div>
+            <a class="pj-pic" href="work/humann-ai-assistant.html" style="--r:-1.2deg; --tape:rgba(122,140,82,.65);"><img src="work/img/assistant.webp" width="988" height="556" loading="lazy" alt="Humann AI start screen: You don’t have to have the right words"></a></div>
           </div>
 
           <!-- Card 0d — Master's Compass (FEATURED) -->
@@ -1630,6 +1642,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <span style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(26,23,20,.5);">Live · masters-compass.vercel.app</span>
               </div>
             </div>
+            <div class="pj-cols"><div>
             <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--ink); margin-bottom:10px; line-height:1.1; letter-spacing:-.02em;">Master's Compass: What Should I Do Next?</div>
             <p style="font-size:13px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.9; margin-bottom:16px;">I was applying for a master's and could track every deadline but still not tell what to do today. So I designed, coded and shipped an app that turns deadlines into <strong style="color:#5A4A7E;">the next three actions</strong>. 12 users have added 20+ universities. After 18 documented iterations I froze new features to find out whether people come back within 7 days.</p>
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px;">
@@ -1644,12 +1657,15 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://masters-compass.vercel.app" target="_blank" rel="noopener" style="color:#5A4A7E;">Live product ↗</a>
                 <a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener" style="color:#5A4A7E;">Notion docs ↗</a>
               </div>
+            </div>
+            <a class="pj-pic" href="work/masters-compass.html" style="--r:1.2deg; --tape:rgba(232,140,170,.6);"><img src="work/img/compass-today.webp" width="1600" height="900" loading="lazy" alt="Master’s Compass home screen showing three next actions"></a></div>
           </div>
 
           <!-- Card 0b — Humann CRM (FEATURED) -->
           <div class="proj-card" style="background:#F7E3D6; border-radius:3px 18px 3px 18px; padding:26px 28px; box-shadow:3px 5px 22px rgba(181,101,74,.14); position:relative; display:flex; flex-direction:column; grid-column: span 3;">
             <div style="position:absolute; top:-10px; right:52px; width:65px; height:20px; background:rgba(184,204,228,.55); border-radius:3px; transform:rotate(1.5deg);"></div>
             <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#B5654A; margin-bottom:12px;">05 &nbsp;·&nbsp; Systems thinking</div>
+            <div class="pj-cols"><div>
             <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--ink); margin-bottom:10px; line-height:1.1; letter-spacing:-.02em;">Humann CRM: The Operations Behind Every Session</div>
             <p style="font-size:13px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.9; margin-bottom:16px;">The matching system finds a client the right therapist. The CRM is what happens next: slot, payment, meeting link, reminders and follow-up in one connected tool. Booking a session went from 15–20 minutes of manual WhatsApp work to <strong style="color:#9A4E36;">under 2 minutes.</strong> Most of the design effort went into the cases where something changes after a booking is confirmed.</p>
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px;">
@@ -1663,6 +1679,8 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a class="cs-btn" href="work/humann-crm.html" style="background:#9A4E36; color:#fff;">Read the case study →</a>
                 <a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener" style="color:#9A4E36;">Notion docs ↗</a>
               </div>
+            </div>
+            <a class="pj-pic" href="work/humann-crm.html" style="--r:-1.2deg; --tape:rgba(184,204,228,.8);"><img src="work/img/crm.webp" width="1100" height="619" loading="lazy" alt="Humann CRM dashboard with client names and live figures covered"><span>Client names and figures covered</span></a></div>
           </div>
 
         </div>
@@ -1803,34 +1821,149 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
         </div>
         <div style="text-align:right;">
           <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:rgba(237,229,212,.6); margin-bottom:6px;">fluent in</div>
-          <div style="font-family:'Playfair Display',serif; font-size:18px; font-style:italic; color:#EDE5D4;">AI · Engineering · Product · Data · Design</div>
+          <div style="font-family:'Playfair Display',serif; font-size:18px; font-style:italic; color:#EDE5D4;">PM · Analytics · Design · Dev · AI</div>
         </div>
       </div>
 
       <!-- Scrapbook layout — same feel as About Me -->
       <div style="padding:36px 48px 48px; position:relative;">
 
-        <div class="sk-grid">
-          <div class="sk sk-lead" style="background:#B8CCE4; border-radius:18px 3px 18px 3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>AI</h3>
-            <ul><li>LLMs</li><li>RAG</li><li>Agents</li><li>Evaluation</li><li>Prompt engineering</li></ul>
+        <!-- Row 1: PM (big cream card) + Analytics sticky -->
+        <div style="display:grid; grid-template-columns:1fr auto; gap:24px; align-items:start; margin-bottom:20px;">
+
+          <!-- Cream card — PM -->
+          <div style="background:#F5F0E8; border-radius:3px 18px 3px 18px; padding:28px 32px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
+            <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Product Management</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">PRD Writing</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Jira</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Sprint Planning</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Backlog Grooming</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Roadmap Planning</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">UAT</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">KPI Tracking</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">A/B Testing</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Stakeholder Management</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">OKRs</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Agile</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Product Strategy</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Product Discovery</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">User Stories &amp; Acceptance Criteria</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">User Journey Mapping</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Feature Prioritisation</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Product Analytics</span>
+              <span style="background:rgba(232,140,170,.18); color:#8a2850; font-size:11px; padding:3px 11px; border-radius:20px;">Bug Triage</span>
+            </div>
           </div>
-          <div class="sk sk-lead" style="background:#F2C4D2; border-radius:3px 18px 3px 18px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>Engineering</h3>
-            <ul><li>React</li><li>Next.js</li><li>APIs</li><li>Firebase</li><li>Prisma</li><li>GitHub</li></ul>
+
+          <!-- Yellow sticky — Analytics -->
+          <div style="background:#FAE8B0; border-radius:3px; padding:20px 18px; width:190px; box-shadow:3px 5px 14px rgba(0,0,0,.1); flex-shrink:0;">
+            <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#9a7a20; margin-bottom:10px;">Analytics & Data</div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">GA4</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">Mixpanel</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">Clarity</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">Funnel Analysis</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">Power BI</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">MySQL</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">Python</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">Excel</span>
+              <span style="background:rgba(122,90,0,.12); color:#5a4000; font-size:11px; padding:3px 9px; border-radius:20px;">UTM Tracking</span>
+            </div>
           </div>
-          <div class="sk" style="background:#F5F0E8; border-radius:3px 18px 3px 18px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>Product</h3>
-            <ul><li>Strategy</li><li>Discovery</li><li>Prioritisation</li><li>Roadmap</li><li>Experimentation</li></ul>
+        </div>
+
+        <!-- Row 2: Green sticky (Design) + Pink card (Growth + Dev) -->
+        <div style="display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:start; margin-bottom:20px;">
+
+          <!-- Green sticky — Design & UX -->
+          <div style="background:#C8D8B0; border-radius:3px; padding:20px 18px; width:190px; box-shadow:3px 5px 14px rgba(0,0,0,.1); flex-shrink:0;">
+            <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#4a6a28; margin-bottom:10px;">Design & UX</div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">Figma</span>
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">Lovable</span>
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">UX Research</span>
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">Wireframing</span>
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">User Flows</span>
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">Canva</span>
+              <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 9px; border-radius:20px;">Prototyping</span>
+            </div>
           </div>
-          <div class="sk" style="background:#FAE8B0; border-radius:3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>Analytics</h3>
-            <ul><li>SQL</li><li>Python</li><li>Mixpanel</li><li>GA4</li><li>Clarity</li></ul>
+
+          <!-- Pink card — Growth + Dev side by side -->
+          <div style="background:#FDE8EF; border-radius:18px 3px 18px 3px; padding:26px 30px; box-shadow:3px 5px 18px rgba(232,140,170,.12);">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+              <div>
+                <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#a0305a; margin-bottom:10px;">Growth & GTM</div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">GTM Strategy</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">B2B Partnerships</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">CRM Management</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Interakt</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Mailmodo</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#a0305a; margin-bottom:10px;">Dev & Tools</div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">REST APIs</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">GitHub</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Razorpay</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Notion</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Miro</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">n8n · Make</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Slack</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">JavaScript</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">React &amp; Next.js</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Firebase</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Prisma</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">RAG &amp; AI Product Dev</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Machine Learning</span>
+                  <span style="background:rgba(160,48,90,.1); color:#7a1840; font-size:11px; padding:3px 9px; border-radius:20px;">Computer Vision</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="sk" style="background:#C8D8B0; border-radius:18px 3px 18px 3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>Design</h3>
-            <ul><li>Figma</li><li>Prototyping</li><li>User flows</li></ul>
+        </div>
+
+        <!-- Row 3: Full-width green card — Frameworks -->
+        <div style="background:#EAF0E2; border-radius:3px 20px 3px 20px; padding:24px 32px; box-shadow:3px 5px 18px rgba(122,140,82,.1); margin-bottom:20px;">
+          <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:#3a5a20; margin-bottom:12px;">Frameworks & Methods</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 11px; border-radius:20px;">Agile · Scrum</span>
+            <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 11px; border-radius:20px;">Design Thinking</span>
+            <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 11px; border-radius:20px;">North Star Metric</span>
+            <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 11px; border-radius:20px;">RICE / MoSCoW</span>
+            <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 11px; border-radius:20px;">Jobs-to-be-Done</span>
+            <span style="background:rgba(58,90,32,.12); color:#2a4a10; font-size:11px; padding:3px 11px; border-radius:20px;">Hypothesis Testing</span>
           </div>
+        </div>
+
+        <!-- Row 4: AI tools card + "always learning" accent card -->
+        <div style="display:grid; grid-template-columns:1fr auto; gap:16px; align-items:start;">
+
+          <div style="background:#F5F0E8; border-radius:12px; padding:22px 26px; box-shadow:2px 3px 10px rgba(26,23,20,.07);">
+            <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">AI Skills &amp; Tools</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">LLMs</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">AI Agents</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">AI Evaluation</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">Prompt Engineering</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">Claude</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">ChatGPT</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">Midjourney</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">Gamma</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">Cursor</span>
+              <span style="background:rgba(128,144,168,.15); color:#2a3a5a; font-size:11px; padding:3px 11px; border-radius:20px;">Make · n8n</span>
+            </div>
+          </div>
+
+          <div style="background:#E88CAA; border-radius:12px; padding:22px 24px; width:160px; box-shadow:3px 4px 16px rgba(232,140,170,.3); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; flex-shrink:0;">
+            <div style="font-size:18px; margin-bottom:4px;">✦</div>
+            <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.8); margin-bottom:6px;">always learning</div>
+            <div style="font-family:'Playfair Display',serif; font-size:16px; font-weight:900; color:#fff; letter-spacing:-.02em; line-height:1.2;">Never the<br>finished product.</div>
+          </div>
+
         </div>
 
         <p style="margin-top:26px; font-size:13px; font-weight:300; line-height:1.8; color:rgba(26,23,20,.7);">See them at work in the <a href="work/pm-agent-squad.html" style="color:#8a2850;">agent evaluation suite</a>, the <a href="work/humann-ai-assistant.html" style="color:#8a2850;">RAG assistant</a> and the <a href="work/humann-matching.html" style="color:#8a2850;">matching system</a>.</p>
