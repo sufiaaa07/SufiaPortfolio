@@ -1106,20 +1106,9 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .cs-btn { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; display:inline-flex; align-items:center; padding:10px 16px; border-radius:8px; transition:transform .15s ease, opacity .2s; }
 .cs-btn:hover { opacity:.88; transform:translateY(-1px); }
 .sq-side { flex:0 1 460px; min-width:min(100%,340px); display:flex; flex-direction:column; gap:14px; }
-.sq-thumb { display:flex; flex-direction:column; gap:12px; background:#131C28; border:1px solid rgba(184,204,228,.2); border-radius:12px; padding:18px; text-decoration:none; transition:transform .2s ease, border-color .2s; }
-.sq-thumb:hover { transform:translateY(-2px); border-color:rgba(184,204,228,.55); }
-.sq-cap { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:rgba(240,234,214,.6); }
-.sq-say { align-self:flex-start; max-width:92%; background:#F0EAD6; color:#1A1714; border-radius:12px 12px 12px 3px; padding:9px 13px; font-size:13px; line-height:1.45; }
-.sq-say.out { align-self:flex-end; background:#B8CCE4; border-radius:12px 12px 3px 12px; }
-.sq-say b { display:block; font-family:'DM Mono',monospace; font-size:9px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
-.sq-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-.sq-steps span { display:flex; align-items:center; gap:7px; background:rgba(184,204,228,.1); color:#DCE6F2; border-radius:7px; padding:8px 9px; font-size:11.5px; line-height:1.2; }
-.sq-steps span.hot { background:#E88CAA; color:#1A1714; font-weight:500; }
-.sq-steps i { font-style:normal; font-size:13px; }
 .sq-nums { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .sq-nums div { font-family:'DM Mono',monospace; font-size:9px; line-height:1.5; letter-spacing:.04em; color:rgba(240,234,214,.65); }
 .sq-nums b { display:block; font-family:'Playfair Display',serif; font-size:23px; font-weight:900; letter-spacing:0; line-height:1.2; color:#F0EAD6; }
-@media(max-width:480px){ .sq-thumb { padding:14px; } .sq-steps span { flex-direction:column; gap:3px; text-align:center; font-size:10.5px; padding:8px 4px; } }
 .cs-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-top:auto; }
 .cs-links a:not(.cs-btn) { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; }
 .cs-links a:not(.cs-btn):hover { text-decoration:underline; text-underline-offset:4px; }
@@ -1151,10 +1140,10 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .pj-pic { position:relative; flex:0 1 460px; margin-top:14px; display:block; background:#fff; padding:9px; border-radius:3px; box-shadow:2px 6px 20px rgba(0,0,0,.2); text-decoration:none; }
 .pj-pic::before { content:''; position:absolute; top:-10px; left:calc(50% - 28px); width:56px; height:19px; background:var(--tape); border-radius:3px; }
 .pj-pic:has(span) { margin-bottom:16px; }
-@media(min-width:769px){ .sq-side .sq-thumb { height:267px; padding:13px 18px; gap:8px; justify-content:space-between; } }
+.sq-side .pj-pic { flex:none; }
 .pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; }
 .pj-pic span { position:absolute; left:0; right:0; top:calc(100% + 7px); font-family:'DM Sans',sans-serif; font-size:11px; color:#5d564a; text-align:center; }
-@media(max-width:768px){ .pj-pic { flex:1 1 100%; margin-top:14px; } }
+@media(max-width:768px){ .pj-pic { flex:1 1 100%; margin-top:14px; } .sq-side { flex:1 1 100%; } }
 </style>
 </head>
 <body>
@@ -1562,14 +1551,9 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 <a href="https://app.notion.com/p/42702c624a2681c29550c7bd63fa2594" target="_blank" rel="noopener" style="color:#B8CCE4;">Results ↗</a>
               </div>
               </div>
-              <!-- Right: thumbnail of one run + numbers -->
+              <!-- Right: picture + numbers -->
               <div class="sq-side">
-                <a class="sq-thumb" href="work/pm-agent-squad.html#example" aria-label="See the worked example: a request for social sharing becomes a guided first habit">
-                  <span class="sq-cap">One run, start to finish · Fictional example</span>
-                  <span class="sq-say"><b>CEO</b>“We need social sharing. Our retention is bad.”</span>
-                  <span class="sq-steps"><span><i aria-hidden="true">🔎</i>Discover</span><span><i aria-hidden="true">🧩</i>Frame</span><span><i aria-hidden="true">📝</i>Define</span><span><i aria-hidden="true">📊</i>Measure</span><span class="hot"><i aria-hidden="true">🕵️</i>Challenge</span><span><i aria-hidden="true">⚖️</i>Prioritise</span><span><i aria-hidden="true">🚀</i>Launch</span><span><i aria-hidden="true">📣</i>Align</span><span><i aria-hidden="true">🔁</i>Follow through</span></span>
-                  <span class="sq-say out"><b>Squad</b>“New users never get a first win. Fix that first.”</span>
-                </a>
+                <a class="pj-pic" href="work/pm-agent-squad.html" style="--tape:rgba(232,140,170,.6);"><img src="work/img/squad.webp" width="804" height="452" loading="lazy" alt="Meet the squad: a table of the agents, the stage each one covers and what it produces"></a>
                 <div class="sq-nums">
                   <div><b>10</b>PM agents</div>
                   <div><b>3</b>Workflows</div>
