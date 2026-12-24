@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body class="compass">
 <nav class="bar" aria-label="Site">
@@ -26,104 +27,25 @@
 <main class="folder">
   <div class="tab">Case study 04</div>
   <header class="cover">
-    <h1>Master's Compass</h1>
+    <h1>Master’s Compass</h1>
     <p class="lede">A web app for master’s applicants that turns a pile of deadlines into the next three things to do.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Solo: research, design, code and testing</dd></div><div><dt>Status</dt><dd>Live beta, features frozen</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Firebase, Microsoft Clarity</dd></div></dl>
-    <div class="cta"><a href="https://masters-compass.vercel.app" target="_blank" rel="noopener">Open the live product ↗</a><a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice"><path id="r1" d="M-80 220C-46 201 30 141 100 120C170 99 229 91 290 110C351 129 397 174 420 220C443 266 382 314 410 350C438 386 504 408 570 410C636 412 705 396 760 360C815 324 811 264 860 220C909 176 957 136 1020 130C1083 124 1152 154 1190 190C1228 226 1186 282 1220 320C1254 358 1309 386 1370 390C1431 394 1508 350 1540 340"/><text dy="10"><textPath href="#r1" startOffset="-330">Deadlines, essays, recommendation letters, tests, scholarships, visas.  &#160; Deadlines, essays, recommendation letters, tests, scholarships, visas.  &#160; Deadlines, essays, recommendation letters, tests, scholarships, visas.  &#160; Deadlines, essays, recommendation letters, tests, scholarships, visas.  &#160; Deadlines, essays, recommendation letters, tests, scholarships, visas.  &#160; </textPath></text></svg></div>
   </header>
-  <div class="paper">
-    <section class="sec">
-      <h2>The problem</h2>
-      <div>
-        <p>While planning my own master's applications, I had deadlines, essays, recommendation letters, tests, scholarships and visas spread across websites, spreadsheets and notes. Each was easy to track. Keeping them connected was not.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The insight</h2>
-      <div>
-        <p class="big">A spreadsheet could tell me the deadline was 22 January. It couldn't tell me what to do today because of it.</p>
-        <p>I first assumed I needed a better tracker. But a perfect dashboard would still leave someone looking at 27 tasks and asking where to start. This was a coordination problem, not an information problem.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <h3>Three priorities, not thirty tasks</h3>
-        <p>Showing everything would organise the work and recreate the overwhelm. The home screen shows about three actions. The full plan sits deeper.</p>
-        <h3>Link documents, don’t store them</h3>
-        <p>People already use Google Drive. The app tracks the status and link.</p>
-        <h3>Show uncertainty</h3>
-        <p>Admissions details change, so key information shows its source and when it was last checked.</p>
-        <h3>No AI chatbot in version one</h3>
-        <p>It would have been easy to justify. It wouldn't have answered my first question: do applicants value being told what to do next?</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
-      <div>
-        <figure>
-          <div class="dia">
-            <ol class="flow" style="--n:4" aria-label="Core product loop">
-              <li><b>Context</b>Intake, countries, stage, tests, funding</li>
-              <li><b>Programmes</b>Requirements and deadlines for each</li>
-              <li class="hot"><b>Backwards plan</b>Submit ← final review ← essay ← first draft</li>
-              <li><b>Next three</b>What deserves attention now</li>
-            </ol>
-          </div>
-          <figcaption>The core loop. Finishing an action updates the plan, and the next three change.</figcaption>
-        </figure>
-        <p>The first version was one web page that saved data in the browser. That was enough to test the idea. When real users needed their plan on more than one device, I added Google sign-in and a Firebase database.</p>
-        <p>Access rules live in the database itself, because rules in the app can be bypassed. Each person can read and change only their own data, and automated emulator tests check this.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>What I built</h2>
-      <div>
-        <ul><li>The onboarding, shortlist, programme pages, planner and home screen</li><li>Google sign-in and cloud data that follows the person across devices</li><li>Firestore security rules and their tests</li><li>12 activation and retention events, plus heatmaps and anonymous recordings, with no names, emails or typed text</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The evaluation</h2>
-      <div>
-        <p>A sign-up doesn't prove the product works. I set out the steps that would:</p>
-        <figure>
-          <div class="dia">
-            <ol class="flow" style="--n:5" aria-label="Validation funnel">
-              <li><b>Set up</b>Completes onboarding</li>
-              <li><b>Commit</b>Adds a real programme</li>
-              <li><b>Get value</b>Sees a useful next action</li>
-              <li><b>Act</b>Completes a priority</li>
-              <li class="hot"><b>Return</b>Comes back within 7 days</li>
-            </ol>
-          </div>
-          <figcaption>The validation funnel. The last step is the one that matters most.</figcaption>
-        </figure>
-        <p>With a group this small, I chose Clarity over Google Analytics. Watching where one person hesitates tells me more than a chart of a few sessions.</p>
-        <p>I also wrote down what would weaken the idea: people ignoring the home screen, not returning after setup, or being happy with their spreadsheet.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The outcome</h2>
-      <div>
-        <div class="nums">
-          <div><div class="n">12 users</div><p>Tested the product and added 20+ universities between them.</p><span class="src">Product I built</span></div>
-          <div><div class="n">18</div><p>Documented iterations, moving from organiser to tracker to planner to prioritisation tool.</p><span class="src">Product I built</span></div>
-        </div>
-        <p>The product works, but it isn't validated. Seven-day return is still being evaluated, so I'm not claiming retention.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The learning</h2>
-      <div>
-        <p><strong>A working product is not the same as a validated one.</strong> I could have kept adding features. I froze them instead, because none would have answered whether anyone comes back.</p>
-        <p>If they don't, the answer may be to change the product, not extend it.</p>
-      </div>
-    </section>
+  <div class="sheet">
+    <section class="part two"><dl class="facts2"><div><dt>My role</dt><dd>Solo: research, design, code and testing</dd></div><div><dt>Status</dt><dd>Live beta, features frozen</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Firebase, Microsoft Clarity</dd></div></dl><div><p class="state">A spreadsheet could tell me the deadline was 22 January. It couldn’t tell me what to do today because of it.</p><div class="go"><a href="https://masters-compass.vercel.app" target="_blank" rel="noopener">Open the live product</a><a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener">Notion documents</a></div></div></section>
+    <div class="shapes"><div style="--s:var(--cover);--i:var(--cover-ink)"><b>12</b><span>people tested it</span></div><div style="--s:var(--band)"><b>20+</b><span>universities added</span></div><div style="--s:var(--pop)"><b>18</b><span>documented iterations</span></div><div style="--s:var(--grey)"><b>3</b><span>things to do next</span></div></div>
+    <section class="part"><div class="half"><h2>My own applications were everywhere</h2><p>Deadlines, essays, letters, tests, scholarships and visas sat across websites, spreadsheets and notes. Each was easy to track. Keeping them connected was not.</p></div><div class="shot gap"><img src="img/compass-home.webp" width="1400" height="788" loading="lazy" alt="The Master’s Compass home page"></div><p class="under">The home page.</p></section>
+    <section class="part"><div class="half"><h2>Plan backwards, then show three</h2><p>I first assumed I needed a better tracker. But a perfect dashboard would still leave someone looking at 27 tasks and asking where to start. This was a coordination problem.</p></div><div class="orbit"><svg viewBox="0 0 1040 470" role="img" aria-label="The plan starts at the deadline, 22 January, and works backwards from submit to final review, essay, first draft and today. Of 27 tasks, three are shown on the home screen."><path d="M90 210H945" stroke="var(--mark)" stroke-width="1.5"/><path d="M294 178Q195.0 70 98 180" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M98 180L108 176M98 180L100 169" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M504 178Q405.0 70 308 180" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M308 180L318 176M308 180L310 169" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M714 178Q615.0 70 518 180" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M518 180L528 176M518 180L520 169" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M939 178Q832.5 70 728 180" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M728 180L738 176M728 180L730 169" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="210" r="15" fill="var(--cover)" stroke="#fff" stroke-width="6"/><text x="90" y="264" text-anchor="middle">Today</text><text class="sub" x="90" y="285" text-anchor="middle">What to do now</text><circle cx="300" cy="210" r="15" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="300" y="264" text-anchor="middle">First draft</text><circle cx="510" cy="210" r="15" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="510" y="264" text-anchor="middle">Essay</text><circle cx="720" cy="210" r="15" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="720" y="264" text-anchor="middle">Final review</text><circle cx="945" cy="210" r="24" fill="var(--cover)" stroke="#fff" stroke-width="6"/><text x="945" y="264" text-anchor="middle">Submit</text><text class="sub" x="945" y="285" text-anchor="middle">22 January. Start here</text><circle cx="90.0" cy="390" r="8" fill="var(--band)" /><circle cx="122.9" cy="390" r="8" fill="var(--band)" /><circle cx="155.8" cy="390" r="8" fill="var(--band)" /><circle cx="188.7" cy="390" r="8" fill="var(--band)" /><circle cx="221.6" cy="390" r="18" fill="var(--cover)" /><circle cx="254.5" cy="390" r="8" fill="var(--band)" /><circle cx="287.4" cy="390" r="8" fill="var(--band)" /><circle cx="320.29999999999995" cy="390" r="8" fill="var(--band)" /><circle cx="353.2" cy="390" r="8" fill="var(--band)" /><circle cx="386.09999999999997" cy="390" r="8" fill="var(--band)" /><circle cx="419.0" cy="390" r="8" fill="var(--band)" /><circle cx="451.9" cy="390" r="8" fill="var(--band)" /><circle cx="484.79999999999995" cy="390" r="18" fill="var(--cover)" /><circle cx="517.7" cy="390" r="8" fill="var(--band)" /><circle cx="550.5999999999999" cy="390" r="8" fill="var(--band)" /><circle cx="583.5" cy="390" r="8" fill="var(--band)" /><circle cx="616.4" cy="390" r="8" fill="var(--band)" /><circle cx="649.3" cy="390" r="8" fill="var(--band)" /><circle cx="682.1999999999999" cy="390" r="8" fill="var(--band)" /><circle cx="715.1" cy="390" r="8" fill="var(--band)" /><circle cx="748.0" cy="390" r="8" fill="var(--band)" /><circle cx="780.9" cy="390" r="18" fill="var(--cover)" /><circle cx="813.8" cy="390" r="8" fill="var(--band)" /><circle cx="846.6999999999999" cy="390" r="8" fill="var(--band)" /><circle cx="879.5999999999999" cy="390" r="8" fill="var(--band)" /><circle cx="912.5" cy="390" r="8" fill="var(--band)" /><circle cx="945.4" cy="390" r="8" fill="var(--band)" /><text x="222" y="396" text-anchor="middle" style="fill:var(--cover-ink);font-size:15px">1</text><text x="485" y="396" text-anchor="middle" style="fill:var(--cover-ink);font-size:15px">2</text><text x="781" y="396" text-anchor="middle" style="fill:var(--cover-ink);font-size:15px">3</text><text x="90" y="448" text-anchor="start">27 tasks on the plan. Three on the home screen.</text></svg><ol><li class="hot"><b>22 January, submit</b>Start from the deadline and work backwards</li><li><b>Final review</b>Before submitting</li><li><b>Essay</b>Before the final review</li><li><b>First draft</b>Before the essay is done</li><li class="hot"><b>Today</b>The next three things that deserve attention now</li></ol></div><p class="under">An illustration of the core loop. Finishing an action updates the plan, and the next three change.</p></section>
+    <section class="part"><h2>What I chose not to build</h2><div class="rows lead gap"><div><h3>Thirty tasks on one screen</h3><p>Showing everything would organise the work and recreate the overwhelm. The full plan sits deeper.</p></div><div><h3>Another place for documents</h3><p>People already use Google Drive. The app tracks the status and link.</p></div><div><h3>False certainty</h3><p>Admissions details change, so key information shows its source and when it was last checked.</p></div><div><h3>An AI chatbot in version one</h3><p>It would have been easy to justify. It wouldn’t have answered my first question: do applicants value being told what to do next?</p></div></div></section>
+    <section class="part"><div class="half"><h2>From one web page to a real account</h2><p>The first version saved data in the browser, which was enough to test the idea. When people needed their plan on more than one device, I added Google sign-in and a Firebase database.</p></div><div class="half gap"><div><h3>Access rules live in the database</h3><p>Rules in the app can be bypassed. Each person can read and change only their own data, and automated emulator tests check this.</p></div><div><h3>What I track</h3><p>12 activation and retention events, plus heatmaps and anonymous recordings, with no names, emails or typed text.</p></div></div></section>
+    <section class="part"><div class="half"><h2>A sign-up doesn’t prove it works</h2><p>I set out the steps that would. The last one matters most.</p></div><ol class="stairs gap"><li style="--i:0"><b>Set up</b>Completes onboarding</li><li style="--i:1"><b>Commit</b>Adds a real programme</li><li style="--i:2"><b>Get value</b>Sees a useful next action</li><li style="--i:3"><b>Act</b>Completes a priority</li><li style="--i:4"><b>Return</b>Comes back within 7 days</li></ol><div class="half gap"><div><h3>Why Clarity, not Google Analytics</h3><p>With a group this small, watching where one person hesitates tells me more than a chart of a few sessions.</p></div><div><h3>What would weaken the idea</h3><p>People ignoring the home screen, not returning after setup, or being happy with their spreadsheet.</p></div></div></section>
+    <section class="dark"><p class="state" style="color:var(--cover-ink) !important">A working product is not the same as a validated one.</p><div class="half" style="margin-top:36px"><p>Twelve people tested it and added 20+ universities between them. Over 18 documented iterations it moved from organiser to tracker to planner to prioritisation tool.</p><p>Seven-day return is still being evaluated, so I’m not claiming retention. I froze the features, because none would have answered whether anyone comes back. If they don’t, the answer may be to change the product, not extend it.</p></div></section><div style="height:28px"></div>
   </div>
 </main>
 <nav class="next" aria-label="More case studies">
   <a href="../index.html#projects">← All projects</a>
   <a href="humann-crm.html">Next: Humann CRM →</a>
 </nav>
+<script src="story.js"></script>
 </body>
 </html>

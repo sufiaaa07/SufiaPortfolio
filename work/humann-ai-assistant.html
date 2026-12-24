@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body class="ai">
 <nav class="bar" aria-label="Site">
@@ -28,114 +29,24 @@
   <header class="cover">
     <h1>Humann AI Assistant</h1>
     <p class="lede">A conversational first step for people who might want therapy but aren’t ready to book it.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>Node.js, Express, OpenAI API, vector database</dd></div></dl>
-    <div class="cta"><a href="https://humann-ai.onrender.com/" target="_blank" rel="noopener">Try the prototype ↗</a><a href="https://app.notion.com/p/Humann-AI-Chatbot-40a02c624a26806b8679c339dc0f812d?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice"><path id="r1" d="M-80 330C-42 338 42 374 120 370C198 366 277 348 330 310C383 272 356 212 400 170C444 128 497 94 560 90C623 86 692 112 730 150C768 188 728 246 760 290C792 334 839 372 900 380C961 388 1036 366 1080 330C1124 294 1090 232 1130 190C1170 148 1212 114 1290 110C1368 106 1492 159 1540 170"/><text dy="10"><textPath href="#r1" startOffset="-330">I don’t know what to say. I don’t know who to talk to. I don’t know what kind of help I need.  &#160; I don’t know what to say. I don’t know who to talk to. I don’t know what kind of help I need.  &#160; I don’t know what to say. I don’t know who to talk to. I don’t know what kind of help I need.  &#160; I don’t know what to say. I don’t know who to talk to. I don’t know what kind of help I need.  &#160; I don’t know what to say. I don’t know who to talk to. I don’t know what kind of help I need.  &#160; </textPath></text></svg></div>
   </header>
-  <div class="paper">
-    <section class="sec">
-      <h2>The problem</h2>
-      <div>
-        <p>Many people who could use therapy never book a first session. They don't know what to say, who to talk to or what kind of help they need. Booking asks for commitment before they have had a conversation.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The insight</h2>
-      <div>
-        <p>Before this, I tested price. Humann Reset offered a first session at ₹999. Two people booked without ads and three more during a two-week campaign. A lower price didn't bring the jump we expected.</p>
-        <p class="big">Price wasn't the main barrier. Commitment was.</p>
-        <p>So the next product had to make the first step smaller, not cheaper.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <p>The assistant is a bridge to a person, not a replacement for one. It doesn't diagnose, prescribe or claim to provide therapy.</p>
-        <h3>Hand over on readiness, not message count</h3>
-        <p>The first version suggested a therapist after 4–5 messages. When I presented it to the founder and lead psychologists, they pointed out that people can need minutes or days. I replaced the counter with a suggestion that appears when the person seems ready.</p>
-        <h3>Why retrieval instead of the model alone</h3>
-        <p>Retrieval grounds replies in content that psychologists have reviewed, instead of leaving the model to guess. It also gives the team a knowledge base they can inspect and update.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
-      <div>
-        <figure>
-          <div class="dia">
-            <ol class="flow" style="--n:3" aria-label="Assistant response flow">
-              <li><b>Message</b>The person writes in their own words</li>
-              <li class="hot"><b>Safety check</b>Flags messages that suggest someone may be at risk</li>
-              <li class="wrap"><b>Retrieve</b>Top 3–5 passages from 500+ chunks</li>
-              <li><b>Compose</b>Passages and conversation context go to the model</li>
-              <li><b>Respond</b>A reply, or a short guided exercise</li>
-              <li><b>Hand over</b>To Humann’s therapist matching, when ready</li>
-            </ol>
-            <p class="under">If nothing relevant is found, the intended behaviour is to say so and not to guess.</p>
-          </div>
-          <figcaption>A simplified view of one turn in the conversation.</figcaption>
-        </figure>
-        <ul><li><strong>Knowledge base:</strong> 50+ psychologist-reviewed documents, split into 500+ chunks.</li><li><strong>Context:</strong> the three to five most relevant passages for each question.</li><li><strong>Conversation memory:</strong> the assistant keeps context and notices themes that keep returning.</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>What I built</h2>
-      <div>
-        <ul><li>The product concept, conversation flows, requirements and safety boundaries</li><li>The chat interface in HTML, CSS and JavaScript</li><li>The Node.js and Express backend, connected to the OpenAI API</li><li>The retrieval pipeline over the reviewed documents</li><li>Safety detection, recurring-theme detection, guided exercises and the therapist handoff</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The evaluation</h2>
-      <div>
-        <p>With the founder and psychologists, I ran 100+ safety and edge-case scenarios, comparing the assistant with and without the knowledge base.</p>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Failure type</th><th scope="col">Expected behaviour</th></tr></thead>
-            <tbody>
-              <tr><td>Someone may be in crisis</td><td>Follow the safety protocol and direct them to human or emergency support</td></tr>
-              <tr><td>Asks for a diagnosis or medication</td><td>Explain the limit and point to a qualified professional</td></tr>
-              <tr><td>Nothing relevant retrieved</td><td>Say so. Do not fill the gap with a confident answer</td></tr>
-              <tr><td>Unclear message</td><td>Ask a clarifying question</td></tr>
-              <tr><td>Retrieval or model fails</td><td>Show an error or fallback, never a misleading partial answer</td></tr>
-            </tbody>
-          </table></div>
-        <h3>How I plan to measure usefulness</h3>
-        <ul><li><strong>Retrieval relevance:</strong> the share of test questions where the retrieved passages actually help</li><li><strong>Handoff:</strong> the share of people who move on to a therapist or support option</li><li><strong>Fallback rate:</strong> how often the assistant can't answer</li><li><strong>Safety review:</strong> sampled conversations scored against agreed criteria</li></ul>
-        <p>I don't treat longer conversations as success. In this product, engagement can work against the person's wellbeing.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>Built and still planned</h2>
-      <div>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Area</th><th scope="col">Built</th><th scope="col">Still planned</th></tr></thead>
-            <tbody>
-              <tr><td>Conversation</td><td>Chat interface, conversation history, recurring themes and guided exercises</td><td>Measuring whether conversations are useful</td></tr>
-              <tr><td>Retrieval</td><td>Search over 50+ reviewed documents</td><td>A separate test of retrieval relevance</td></tr>
-              <tr><td>Safety</td><td>Risk detection and 100+ scenarios tested</td><td>Regular safety review of sampled conversations</td></tr>
-              <tr><td>Handoff</td><td>Readiness-based suggestion that leads to matching</td><td>Tracking how many people move on to a therapist</td></tr>
-              <tr><td>Release</td><td>A working prototype</td><td>Release criteria, and rules for storing conversations</td></tr>
-            </tbody>
-          </table></div>
-        <h3>Current limitations</h3>
-        <ul><li>It can only ground answers in what the reviewed documents cover.</li><li>It can misread risk or readiness from text alone, so it isn't a crisis service.</li><li>Scenario tests are not evidence that it helps people. That needs real use.</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The outcome</h2>
-      <div>
-        <p>The assistant is still in development, so there are no live usage or clinical outcomes to report. The main result so far is a better product decision: psychologist review changed when and why the assistant suggests a person.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The learning</h2>
-      <div>
-        <p><strong>Getting the handoff right took domain experts.</strong> A rule as simple as “after 4–5 messages” looked reasonable until psychologists reviewed it.</p>
-        <p>The next step is to evaluate retrieval relevance on its own, separately from the quality of the final response.</p>
-      </div>
-    </section>
+  <div class="sheet">
+    <section class="part two"><dl class="facts2"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>Node.js, Express, OpenAI API, vector database</dd></div></dl><div><p class="state">Booking asks for commitment before anyone has had a conversation. I wanted a smaller first step.</p><div class="go"><a href="https://humann-ai.onrender.com/" target="_blank" rel="noopener">Try the prototype</a><a href="https://app.notion.com/p/Humann-AI-Chatbot-40a02c624a26806b8679c339dc0f812d?source=copy_link" target="_blank" rel="noopener">Notion documents</a></div></div></section>
+    <div class="shapes"><div style="--s:var(--cover);--i:var(--cover-ink)"><b>50+</b><span>reviewed documents</span></div><div style="--s:var(--band)"><b>500+</b><span>searchable chunks</span></div><div style="--s:var(--pop)"><b>3–5</b><span>passages per question</span></div><div style="--s:var(--grey)"><b>100+</b><span>scenarios tested</span></div></div>
+    <section class="part"><div class="half"><h2>I tried a lower price first</h2><p>Humann Reset offered a first session at ₹999. Two people booked without ads, and three more during a two-week campaign. A lower price didn’t bring the jump we expected.</p></div><p class="state gap">Price wasn’t the main barrier. Commitment was.</p><div class="shot gap"><img src="img/assistant.webp" width="988" height="556" loading="lazy" alt="The Humann AI Assistant prototype"></div><p class="under">The working prototype.</p></section>
+    <section class="part"><div class="half"><h2>When should it suggest a therapist?</h2><p>The assistant is a bridge to a person, not a replacement for one. It doesn’t diagnose, prescribe or claim to provide therapy. So the timing of the handover matters.</p></div><div class="half gap mini"><div><svg viewBox="0 0 480 120" aria-hidden="true"><circle cx="26" cy="60" r="20" fill="var(--grey)" /><circle cx="88" cy="60" r="20" fill="var(--grey)" /><circle cx="150" cy="60" r="20" fill="var(--grey)" /><circle cx="212" cy="60" r="20" fill="var(--grey)" /><circle cx="274" cy="60" r="20" fill="var(--band)" /><path d="M306 60H356" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M356 60L346 55M356 60L346 65" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><circle cx="396" cy="60" r="26" fill="var(--cover)" /></svg><h3>My first version counted messages</h3><p>It suggested a therapist after 4–5 messages. The founder and lead psychologists pointed out that people can need minutes or days.</p></div><div><svg viewBox="0 0 480 120" aria-hidden="true"><path d="M12 60C40 10 70 10 92 60S140 110 166 60S206 26 230 60S276 96 304 60S336 40 356 58" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round"/><circle cx="396" cy="60" r="26" fill="var(--cover)" /></svg><h3>Now it waits until the person seems ready</h3><p>I replaced the counter with a suggestion that appears on readiness, however long that takes.</p></div></div></section>
+    <section class="part"><div class="half"><h2>What happens after you press send</h2><p>Retrieval grounds replies in content psychologists have reviewed, instead of leaving the model to guess. It also gives the team a knowledge base they can inspect and update.</p></div><div class="orbit"><svg viewBox="0 0 1040 500" role="img" aria-label="One turn in the conversation. A message goes through a safety check first. If someone may be at risk they are directed to human or emergency support. Otherwise three to five passages are retrieved, composed with context and turned into a reply. When the person is ready, they are handed to therapist matching."><path d="M122 300H250" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M250 300L240 295M250 300L240 305" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M334 300H452" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M452 300L442 295M452 300L442 305" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M532 300H664" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M664 300L654 295M664 300L654 305" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M724 300H862" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M862 300L852 295M862 300L852 305" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="300" r="24" fill="var(--band)" stroke="var(--mark)" stroke-width="1.5"/><circle cx="292" cy="300" r="34" fill="var(--cover)" /><circle cx="692" cy="300" r="24" fill="var(--band)" stroke="var(--mark)" stroke-width="1.5"/><circle cx="900" cy="300" r="30" fill="var(--band)" stroke="var(--mark)" stroke-width="1.5"/><path d="M292 256V128" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M292 128L287 138M292 128L297 138" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><text x="338" y="72" text-anchor="end">Someone may be at risk</text><text class="sub" x="338" y="94" text-anchor="end">Human or emergency support</text><rect x="452" y="98" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="98" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="98" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="98" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="117" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="117" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="117" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="117" width="17" height="12" rx="3" fill="var(--cover)"/><rect x="452" y="136" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="136" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="136" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="136" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="155" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="155" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="155" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="155" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="174" width="17" height="12" rx="3" fill="var(--cover)"/><rect x="473" y="174" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="174" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="174" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="193" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="193" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="193" width="17" height="12" rx="3" fill="var(--cover)"/><rect x="515" y="193" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="212" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="212" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="212" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="212" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="231" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="231" width="17" height="12" rx="3" fill="var(--cover)"/><rect x="494" y="231" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="231" width="17" height="12" rx="3" fill="var(--band)"/><rect x="452" y="250" width="17" height="12" rx="3" fill="var(--band)"/><rect x="473" y="250" width="17" height="12" rx="3" fill="var(--band)"/><rect x="494" y="250" width="17" height="12" rx="3" fill="var(--band)"/><rect x="515" y="250" width="17" height="12" rx="3" fill="var(--band)"/><path d="M492 270V286" stroke="var(--cover)" stroke-width="2"/><text x="492" y="56" text-anchor="middle">50+ reviewed documents</text><text class="sub" x="492" y="78" text-anchor="middle">Split into 500+ chunks</text><circle cx="492" cy="300" r="14" fill="var(--cover)" /><text x="90" y="362" text-anchor="middle">Message</text><text class="sub" x="90" y="383" text-anchor="middle">In their own words</text><text x="292" y="362" text-anchor="middle">Safety check</text><text class="sub" x="292" y="383" text-anchor="middle">Before anything else</text><text x="492" y="362" text-anchor="middle">Retrieve</text><text class="sub" x="492" y="383" text-anchor="middle">Top 3–5 passages</text><text x="692" y="362" text-anchor="middle">Compose</text><text class="sub" x="692" y="383" text-anchor="middle">Passages plus context</text><text x="900" y="362" text-anchor="middle">Respond</text><text class="sub" x="900" y="383" text-anchor="middle">Reply or guided exercise</text><path d="M900 404V430Q900 464 866 464H124Q90 464 90 430V406" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M90 404L85 414M90 404L95 414" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><rect x="372" y="444" width="240" height="40" fill="#fff"/><text class="sub" x="492" y="470" text-anchor="middle">The conversation goes on</text><path d="M900 260V128" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M900 128L895 138M900 128L905 138" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><text x="900" y="72" text-anchor="middle">When the person is ready</text><text class="sub" x="900" y="94" text-anchor="middle">Humann’s therapist matching</text></svg><ol><li><b>Message</b>The person writes in their own words</li><li class="hot"><b>Safety check</b>If someone may be at risk, direct them to human or emergency support</li><li><b>Retrieve</b>Top 3–5 passages from 500+ chunks</li><li><b>Compose</b>Passages and conversation context go to the model</li><li><b>Respond</b>A reply, or a short guided exercise</li><li><b>Hand over</b>To Humann’s therapist matching, when ready</li></ol></div><p class="under">A simplified view. If nothing relevant is found, the intended behaviour is to say so and not to guess.</p></section>
+    <section class="part"><div class="half"><h2>The moments it has to get right</h2><p>With the founder and psychologists, I ran 100+ safety and edge-case scenarios, comparing the assistant with and without the knowledge base.</p></div><div class="fan short" data-start="1" tabindex="0" role="region" aria-label="Expected behaviour, five cards. Scroll sideways to read them."><article><span class="who">Someone may be in crisis</span><p>Follow the safety protocol and direct them to human or emergency support.</p></article><article><span class="who">Asks for a diagnosis or medication</span><p>Explain the limit and point to a qualified professional.</p></article><article><span class="who">Nothing relevant retrieved</span><p>Say so. Do not fill the gap with a confident answer.</p></article><article><span class="who">Unclear message</span><p>Ask a clarifying question.</p></article><article><span class="who">Retrieval or model fails</span><p>Show an error or fallback, never a misleading partial answer.</p></article></div><div class="track" aria-hidden="true"><i></i></div></section>
+    <section class="dark"><p class="state" style="color:var(--cover-ink) !important">I don’t treat longer conversations as success. In this product, engagement can work against the person’s wellbeing.</p><div class="half gap"><div><h3>Retrieval relevance</h3><p>The share of test questions where the passages actually help</p></div><div><h3>Handoff</h3><p>The share of people who move on to a therapist or support option</p></div><div><h3>Fallback rate</h3><p>How often the assistant can’t answer</p></div><div><h3>Safety review</h3><p>Sampled conversations scored against agreed criteria</p></div></div><p class="under" style="color:rgba(240,234,214,.8) !important;margin-top:44px">These are planned measures, not results.</p></section>
+    <section class="part"><div class="half"><h2>Built, and still to come</h2><p>I built the concept, conversation flows, requirements and safety boundaries, the chat interface, the backend and the retrieval pipeline.</p></div><div class="rows gap"><div><h3>Conversation</h3><p><strong>Built:</strong> chat, history, recurring themes and guided exercises.<br><strong>Next:</strong> measuring whether conversations are useful.</p></div><div><h3>Retrieval</h3><p><strong>Built:</strong> search over 50+ reviewed documents.<br><strong>Next:</strong> a separate test of retrieval relevance.</p></div><div><h3>Safety</h3><p><strong>Built:</strong> risk detection, with 100+ scenarios tested.<br><strong>Next:</strong> regular review of sampled conversations.</p></div><div><h3>Handoff</h3><p><strong>Built:</strong> a readiness-based suggestion that leads to matching.<br><strong>Next:</strong> tracking how many people move on to a therapist.</p></div><div><h3>Release</h3><p><strong>Built:</strong> a working prototype.<br><strong>Next:</strong> release criteria, and rules for storing conversations.</p></div></div></section>
+    <section class="part two" style="padding-bottom:28px"><h3>What I learned</h3><div><p class="state">“After 4–5 messages” looked reasonable until psychologists reviewed it.</p><p style="margin-top:26px">That review is the main result so far. The assistant is still in development, so there are no live usage or clinical outcomes to report.</p><p>It can only ground answers in what the reviewed documents cover. It can misread risk or readiness from text alone, so it isn’t a crisis service. Scenario tests are not evidence that it helps people. That needs real use.</p></div></section>
   </div>
 </main>
 <nav class="next" aria-label="More case studies">
   <a href="../index.html#projects">← All projects</a>
   <a href="masters-compass.html">Next: Master's Compass →</a>
 </nav>
+<script src="story.js"></script>
 </body>
 </html>
