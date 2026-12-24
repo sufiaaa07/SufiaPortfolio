@@ -2158,7 +2158,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
   const svg = document.getElementById('heroRibbon');
   if (!svg) return;
   const hero = svg.parentElement, path = svg.querySelector('path'), text = svg.querySelector('text'), tp = svg.querySelector('textPath');
-  const unit = ['Things people actually use.', 'Things people actually care about.', 'Things people actually love.'].map(s => s + ' \u00a0\u00a0').join('');
+  const unit = ['Products people actually use.', 'Products people actually care about.', 'Products people actually love.'].map(s => s + ' \u00a0\u00a0').join('');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let one = 0, off = 0, push = 0, lastY = scrollY, last = 0, seen = true;
   function curve(p){
