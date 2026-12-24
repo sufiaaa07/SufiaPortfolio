@@ -1137,11 +1137,11 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 /* project images, each with a thin rounded border in its card colour */
 .pj-cols { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
 .pj-cols > div { flex:1; min-width:260px; }
-.pj-pic { flex:0 1 460px; display:block; padding:12px; text-decoration:none; }
+.pj-pic { flex:0 1 460px; display:block; text-decoration:none; }
 .sq-side .pj-pic { flex:none; }
-.pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; border-radius:7px; outline:1.5px solid var(--edge); outline-offset:10px; transition:transform .2s ease; }
+.pj-pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; border:1.5px solid var(--edge); border-radius:12px; transition:transform .2s ease; }
 .pj-pic:hover img { transform:translateY(-2px); }
-.pj-pic span { display:block; margin-top:19px; font-size:11px; color:#5d564a; text-align:center; }
+.pj-pic span { display:block; margin-top:8px; font-size:11px; color:#5d564a; text-align:center; }
 @media(max-width:768px){ .pj-pic { flex:1 1 100%; } .sq-side .pj-pic { flex:none; } .sq-side { flex:1 1 100%; } }
 </style>
 </head>
