@@ -1064,7 +1064,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   .hero { padding-top: 76px; justify-content: flex-start; }
   .hero-tag, .hero-h1, .hero-h1-sub { max-width: calc(100% - 150px); }
   .hero-h1 { font-size: min(clamp(52px, 11vw, 148px), calc((100vw - 178px) / 3.1)); }
-  /* the subheading wraps beside the card; its fixed height keeps the text below from jumping as words are typed */
+  /* the subheading wraps beside the card; its fixed height keeps the text below clear of the card */
   .hero-h1-sub { font-size: clamp(17px, 5vw, 24px) !important; line-height: 1.2; min-height: 6em; margin-bottom: 20px !important; }
   .idc-hint { font-size:8px; left:auto; right:0; transform:none; }
 }
@@ -1081,23 +1081,13 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   /* the Live badge sits above the project tags instead of on top of them */
   .live-badge { position: static !important; margin-bottom: 10px; }
 }
-/* typewriter word in the hero subheading */
-/* each typed word takes a folder colour; the script sets --tw on the subheading */
-.tw-word { color:var(--tw, var(--f1)); transition:color .2s; }
-.tw-caret {
-  display:inline-block;
-  width:2px; height:.9em;
-  margin-left:3px;
-  vertical-align:-.08em;
-  background:var(--tw, var(--f1));
-  animation:twBlink 1s steps(1) infinite;
-}
-.tw-caret.typing { animation:none; }
-@keyframes twBlink { 50% { opacity:0; } }
-.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(min-width:769px) and (max-width:1000px){ .idc-hint { margin-left:84px; } }
+/* text ribbon that comes up out of the files and passes behind the ID card */
+.hero-ribbon { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.hero-ribbon path { fill:none; stroke:#F2C4D2; stroke-linecap:round; stroke-linejoin:round; }
+.hero-ribbon text { font-family:'DM Sans',sans-serif; font-weight:500; fill:var(--ink); }
 .hero-h1-sub { line-height:1.18; }
-.hero-pillars { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); margin-bottom:12px; line-height:1.8; }
-@media(max-width:768px){ .hero-h1-sub br { display:none; } .hero-pillars { font-size:9.5px; letter-spacing:.08em; } }
+@media(max-width:768px){ .hero-h1-sub br { display:none; } }
 /* project tiers inside the Projects folder */
 .tier { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 22px; }
 .tier-t { font-family:'Playfair Display',serif; font-size:24px; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
@@ -1165,13 +1155,14 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 
 <!-- HERO -->
 <section class="hero">
+  <svg class="hero-ribbon" id="heroRibbon" aria-hidden="true"><path id="heroRibbonPath"/><text><textPath href="#heroRibbonPath"></textPath></text></svg>
   <p class="hero-tag" style="margin-bottom:6px;">Hi, I'm</p>
   <h1 class="hero-h1">SUFIA.</h1>
-  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);"><span aria-hidden="true">I build products at the intersection <br>of AI, technology and <span class="tw-word" id="twWord">human behaviour.</span><span class="tw-caret"></span></span><span class="sr-only">I build products at the intersection of AI, technology and human behaviour.</span></p>
+  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);">I build products at the intersection <br>of AI, technology and human behaviour.</p>
   <div class="hero-row">
     <div>
       <p class="hero-desc" style="margin-bottom:12px;">I'm a product manager who prototypes, builds and ships. I take early-stage products from zero to one and turn messy problems into things people can actually use.</p>
-      <p class="hero-pillars">Product strategy · AI building · Zero to one</p>
+      <p class="hero-desc" style="margin-bottom:12px;">Product strategy · AI building · Zero to one</p>
       <p class="hero-desc"><strong style="font-weight:500;color:var(--ink);">Open to:</strong> Product Management, AI Product and Technical Product roles.</p>
     </div>
     <div class="hero-info">
@@ -2162,35 +2153,66 @@ document.querySelectorAll('.f-overlay').forEach(ov => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder(); });
 
-// ── HERO SUBHEADING: retypes the last words in each folder colour; the phrase never changes ──
-(function typewriter(){
-  const el = document.getElementById('twWord');
-  if (!el) return;
-  const caret = el.nextElementSibling;
-  const phrase = 'human behaviour.';
-  // olive, mauve (the cream folder's tab colour, readable on the page), pink, blue
-  const colors = ['var(--f1)', 'var(--f2t)', 'var(--f4)', 'var(--f5)'];
-  const sub = el.closest('.hero-h1-sub') || el.parentElement;
-  const paint = i => sub.style.setProperty('--tw', colors[i]);
-  paint(0);
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  async function run(){
-    await wait(3200);
-    for (;;){
-      w = (w + 1) % colors.length;
-      if (reduce){ paint(w); await wait(4200); continue; }
-      caret.classList.add('typing');
-      for (let i = phrase.length; i >= 0; i--){ el.textContent = phrase.slice(0, i); await wait(34); }
-      await wait(220);
-      paint(w);
-      for (let i = 1; i <= phrase.length; i++){ el.textContent = phrase.slice(0, i); await wait(65 + Math.random() * 45); }
-      caret.classList.remove('typing');
-      await wait(4200);
+// ── HERO RIBBON: drawn around the text and the ID card, with words that keep moving along it ──
+(function heroRibbon(){
+  const svg = document.getElementById('heroRibbon');
+  if (!svg) return;
+  const hero = svg.parentElement, path = svg.querySelector('path'), text = svg.querySelector('text'), tp = svg.querySelector('textPath');
+  const unit = 'Messy problems in. Things people actually use out. \u00a0\u00a0';
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let one = 0, off = 0, push = 0, lastY = scrollY, last = 0, seen = true;
+  function curve(p){
+    const q = [p[0], ...p, p[p.length - 1]], t = .19;
+    let d = `M${p[0]}`;
+    for (let i = 1; i < q.length - 2; i++){
+      const [a, b, c, e] = q.slice(i - 1, i + 3);
+      d += `C${b[0] + (c[0] - a[0]) * t} ${b[1] + (c[1] - a[1]) * t} ${c[0] - (e[0] - b[0]) * t} ${c[1] - (e[1] - b[1]) * t} ${c[0]} ${c[1]}`;
     }
+    return d;
   }
-  run();
+  function draw(){
+    const h = hero.getBoundingClientRect(), W = h.width, H = h.height, phone = innerWidth <= 768;
+    const last = hero.querySelector('.hero-row').getBoundingClientRect().bottom - h.top;
+    const hide = phone && H - last < 150; // short phones have no free space for it
+    svg.style.display = hide ? 'none' : '';
+    if (hide) return;
+    const size = phone ? 17 : Math.max(20, Math.min(27, W * .0185));
+    let pts;
+    if (phone){
+      const y = (last + H) / 2 - 12;
+      pts = [[-40, y + 22], [W * .2, y - 20], [W * .5, y + 4], [W * .8, y + 26], [W + 40, y - 14]];
+    } else {
+      const c = document.getElementById('lanyard').getBoundingClientRect();
+      const textR = hero.querySelector('.hero-h1-sub').getBoundingClientRect().right - h.left;
+      const cL = c.left - h.left, cR = c.right - h.left, mid = (cL + cR) / 2, cy = H * .53, top = H * .15;
+      // when the links sit in a row under the text, bend further right and lower to stay clear of them
+      const linkR = Math.max(...[...hero.querySelectorAll('.hero-info a')].map(x => x.getBoundingClientRect().right)) - h.left;
+      const under = linkR < cR, bend = Math.max(cL - 60, under ? linkR + size * 1.05 + 28 : 0);
+      pts = [[textR - 190, H + 80], [textR - 40, H - (under ? 62 : 78)], [bend, H - (under ? 112 : 150)], [Math.max(cL - 10, bend + 14), cy + 40], [mid, cy - 60], [cR + 50, cy - 90], [cR + 70, top + 60], [(cR + W) / 2 + 40, top - 30], [W + 80, top + 70]];
+    }
+    path.setAttribute('d', curve(pts));
+    path.style.strokeWidth = size * 2.1;
+    text.style.fontSize = size + 'px';
+    text.setAttribute('dy', size * .33);
+    tp.textContent = unit; one = tp.getComputedTextLength();
+    if (!one) return;
+    tp.textContent = unit.repeat(Math.ceil(path.getTotalLength() / one) + 2);
+    move();
+  }
+  function move(){ tp.setAttribute('startOffset', (off % one) - one); }
+  function frame(t){
+    const dt = Math.min(50, t - last); last = t;
+    if (seen && !document.hidden && one){ off += dt * (.045 + push); push *= .94; move(); }
+    requestAnimationFrame(frame);
+  }
+  let timer;
+  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(draw, 150); });
+  setTimeout(draw, 0);
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(draw, 60));
+  if (still) return;
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(hero);
+  addEventListener('scroll', () => { push = Math.min(.5, push + Math.abs(scrollY - lastY) * .004); lastY = scrollY; }, { passive: true });
+  requestAnimationFrame(frame);
 })();
 
 // ── HERO ID CARD: pendulum lanyard, drag to swing, click to flip ──
@@ -2223,8 +2245,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       const rg = document.createRange(); rg.selectNodeContents(el);
       for (const b of rg.getClientRects()) r = Math.max(r, b.right);
     });
-    // the subheading's last word is typed in and out, so reserve its whole box
-    // measured with the phrase typed out, plus the cursor
+    // the subheading, measured from its two lines
     const sub = hero.querySelector('.hero-h1-sub');
     if (sub){
       const cs = getComputedStyle(sub), m = document.createElement('canvas').getContext('2d');
@@ -2253,7 +2274,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
         if (!a.offsetParent) return; const rg = document.createRange(); rg.selectNodeContents(a);
         for (const b of rg.getClientRects()) linksL = Math.min(linksL, b.left);
       });
-      let textR = 0; // where the visible text ends (no room reserved for the typed word)
+      let textR = 0; // where the visible text ends
       hero.querySelectorAll('.hero-tag,.hero-h1,.hero-desc').forEach(el => {
         const rg = document.createRange(); rg.selectNodeContents(el);
         for (const b of rg.getClientRects()) textR = Math.max(textR, b.right);
