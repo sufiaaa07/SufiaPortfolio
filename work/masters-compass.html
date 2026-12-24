@@ -15,51 +15,39 @@
 <meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/masters-compass.html">
 <meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 </head>
 <body class="compass">
 <nav class="bar" aria-label="Site">
-  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
-  <a href="../index.html#projects">← All projects</a>
+  <div><a class="home" href="../index.html"><img src="../logo.svg" alt="" width="30" height="15">Sufia</a>
+  <span><a href="../index.html#projects">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></span></div>
 </nav>
 <main class="folder">
   <div class="tab">Case study 04</div>
   <header class="cover">
     <h1>Master's Compass</h1>
     <p class="lede">A web app for master’s applicants that turns a pile of deadlines into the next three things to do.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Solo: research, design, code and testing</dd></div><div><dt>Status</dt><dd>Live beta, features frozen</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Firebase, Microsoft Clarity</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Research, design, code and testing</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Status</dt><dd>Live beta, features frozen</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Firebase, Microsoft Clarity</dd></div></dl>
     <div class="cta"><a href="https://masters-compass.vercel.app" target="_blank" rel="noopener">Open the live product ↗</a><a href="https://app.notion.com/p/Masters-Compass-40a02c624a268015817ce5e942c6c885?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <figure class="hero-shot"><img src="img/compass-today.webp" width="1600" height="900" alt="Master’s Compass home screen listing three next actions, with progress and upcoming deadlines beside them."><figcaption>The home screen: three things to do next, and why each one matters now.</figcaption></figure>
   </header>
   <div class="paper">
     <section class="sec">
-      <h2>The problem</h2>
+      <h2>Problem</h2>
       <div>
         <p>While planning my own master's applications, I had deadlines, essays, recommendation letters, tests, scholarships and visas spread across websites, spreadsheets and notes. Each was easy to track. Keeping them connected was not.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The insight</h2>
+      <h2>Insight</h2>
       <div>
         <p class="big">A spreadsheet could tell me the deadline was 22 January. It couldn't tell me what to do today because of it.</p>
         <p>I first assumed I needed a better tracker. But a perfect dashboard would still leave someone looking at 27 tasks and asking where to start. This was a coordination problem, not an information problem.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <h3>Three priorities, not thirty tasks</h3>
-        <p>Showing everything would organise the work and recreate the overwhelm. The home screen shows about three actions. The full plan sits deeper.</p>
-        <h3>Link documents, don’t store them</h3>
-        <p>People already use Google Drive. The app tracks the status and link.</p>
-        <h3>Show uncertainty</h3>
-        <p>Admissions details change, so key information shows its source and when it was last checked.</p>
-        <h3>No AI chatbot in version one</h3>
-        <p>It would have been easy to justify. It wouldn't have answered my first question: do applicants value being told what to do next?</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
+      <h2>Architecture</h2>
       <div>
         <figure>
           <div class="dia">
@@ -77,13 +65,22 @@
       </div>
     </section>
     <section class="sec">
+      <h2>Key decisions</h2>
+      <div>
+        <div class="decs"><div><h3>Three priorities, not thirty tasks</h3><p>Showing everything would organise the work and recreate the overwhelm. The home screen shows about three actions. The full plan sits deeper.</p></div><div><h3>Link documents, don’t store them</h3><p>People already use Google Drive. The app tracks the status and link.</p></div><div><h3>Show uncertainty</h3><p>Admissions details change, so key information shows its source and when it was last checked.</p></div><div><h3>No AI chatbot in version one</h3><p>It would have been easy to justify. It wouldn’t have answered my first question: do applicants value being told what to do next?</p></div></div>
+      </div>
+    </section>
+    <section class="sec">
       <h2>What I built</h2>
       <div>
+        <figure><img src="img/compass-shortlist.webp" width="1400" height="786" loading="lazy" alt="Shortlist board with programmes grouped as Ambitious, Reach and Safe, each with a deadline and next step."><figcaption>The shortlist groups programmes by fit. Each one carries its own deadline and next step.</figcaption></figure>
+        <div class="split"><div><h3>One next step per programme</h3><p>Each programme page shows the official deadline beside a personal one set earlier. Below them is one next step and the reason to do it now.</p></div><figure><img src="img/compass-programme.webp" width="1000" height="906" loading="lazy" alt="Programme page with official and personal deadlines, a highlighted next step and a Why now explanation."></figure></div>
+        <div class="split flip"><div><h3>On a phone</h3><p>On a small screen, the landing page stacks into one column.</p></div><figure><img src="img/compass-mobile.webp" width="760" height="1026" loading="lazy" alt="Master’s Compass landing page on a phone."></figure></div>
         <ul><li>The onboarding, shortlist, programme pages, planner and home screen</li><li>Google sign-in and cloud data that follows the person across devices</li><li>Firestore security rules and their tests</li><li>12 activation and retention events, plus heatmaps and anonymous recordings, with no names, emails or typed text</li></ul>
       </div>
     </section>
     <section class="sec">
-      <h2>The evaluation</h2>
+      <h2>Evaluation</h2>
       <div>
         <p>A sign-up doesn't prove the product works. I set out the steps that would:</p>
         <figure>
@@ -103,7 +100,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The outcome</h2>
+      <h2>Results</h2>
       <div>
         <div class="nums">
           <div><div class="n">12 users</div><p>Tested the product and added 20+ universities between them.</p><span class="src">Product I built</span></div>
@@ -113,7 +110,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The learning</h2>
+      <h2>What I learned</h2>
       <div>
         <p><strong>A working product is not the same as a validated one.</strong> I could have kept adding features. I froze them instead, because none would have answered whether anyone comes back.</p>
         <p>If they don't, the answer may be to change the product, not extend it.</p>

@@ -15,46 +15,40 @@
 <meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/pm-agent-squad.html">
 <meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 </head>
 <body class="squad">
 <nav class="bar" aria-label="Site">
-  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
-  <a href="../index.html#projects">← All projects</a>
+  <div><a class="home" href="../index.html"><img src="../logo.svg" alt="" width="30" height="15">Sufia</a>
+  <span><a href="../index.html#projects">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></span></div>
 </nav>
 <main class="folder">
   <div class="tab">Case study 02</div>
   <header class="cover">
     <h1>PM Agent Squad</h1>
     <p class="lede">Ten open source AI agents that work like a product team: each owns one job, challenges the last one, and says so when the brief is too thin.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Solo product designer and builder, with an AI coding assistant</dd></div><div><dt>Status</dt><dd>Open source, MIT licence</dd></div><div><dt>Runs in</dt><dd>Claude Code, ChatGPT, Gemini, Cursor</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Product designer and builder</dd></div><div><dt>Team</dt><dd>Solo, with an AI coding assistant</dd></div><div><dt>Status</dt><dd>Open source, MIT licence</dd></div><div><dt>Runs in</dt><dd>Claude Code, ChatGPT, Gemini, Cursor</dd></div></dl>
     <div class="cta"><a href="https://github.com/sufiaaa07/PM-Agent-Squad" target="_blank" rel="noopener">Open the GitHub repo ↗</a><a href="https://github.com/sufiaaa07/PM-Agent-Squad/tree/main/evals" target="_blank" rel="noopener">Read the evals ↗</a><a href="https://app.notion.com/p/42702c624a2680579aeec261e4beb4a4" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <figure class="hero-shot"><img src="img/squad-run.webp" width="858" height="483" alt="The Spec Writer agent replies INSUFFICIENT INPUT to a one-line dashboard request and lists what is missing and why it matters."><figcaption>A real reply. Asked to “build a dashboard for our users”, the Spec Writer stops and says what it needs first.</figcaption></figure>
   </header>
   <div class="paper">
     <section class="sec">
-      <h2>The problem</h2>
+      <h2>Problem</h2>
       <div>
         <p>Most AI prompt libraries offer one generic “Product Manager”. It jumps to solutions, agrees with whatever it is asked and writes confidently from almost no information.</p>
         <p>Good product work is a team activity. Someone digs into the problem, someone does the maths, and someone is paid to say “not yet”.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The insight</h2>
+      <h2>Insight</h2>
       <div>
         <p class="big">Fall in love with the problem, not your solution.</p>
         <p>I learned this while working on a mental health product. I ran a pricing experiment, sure that cost was stopping people from booking therapy. It wasn't. They were hesitating to take the first step. I wanted agents built around the checks that catch that kind of mistake.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <p>I chose ten narrow roles over one capable assistant, because strong teams rely on different people to challenge each other. Four rules matter more than the personas:</p>
-        <ul><li><strong>Stop on thin input.</strong> An agent replies <code>INSUFFICIENT INPUT:</code> and lists what is missing.</li><li><strong>Separate facts from guesses.</strong> Claims are tagged <code>[input]</code> or <code>[assumption]</code>.</li><li><strong>State confidence on one shared scale,</strong> tied to evidence in the brief.</li><li><strong>Allow “this is fine”.</strong> The reviewer may not invent risks to look thorough.</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
+      <h2>Architecture</h2>
       <div>
         <p>The agents are independent, and the workflow is sequential. There is no hidden orchestrator and no shared memory, so a PM can read, correct or stop the work at every step.</p>
         <figure>
@@ -88,7 +82,14 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The three workflows</h2>
+      <h2>Key decisions</h2>
+      <div>
+        <p>I chose ten narrow roles over one capable assistant, because strong teams rely on different people to challenge each other. Four rules matter more than the personas:</p>
+        <div class="decs"><div><h3>Stop on thin input</h3><p>An agent replies <code>INSUFFICIENT INPUT:</code> and lists what is missing.</p></div><div><h3>Separate facts from guesses</h3><p>Claims are tagged <code>[input]</code> or <code>[assumption]</code>.</p></div><div><h3>State confidence on one scale</h3><p>It is shared by every agent and tied to evidence in the brief.</p></div><div><h3>Allow “this is fine”</h3><p>The reviewer may not invent risks to look thorough.</p></div></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Three workflows</h2>
       <div>
         <div class="scroll"><table>
             <thead><tr><th scope="col">Workflow</th><th scope="col">When to use it</th><th scope="col">How it runs</th></tr></thead>
@@ -101,7 +102,7 @@
       </div>
     </section>
     <section id="example" class="sec">
-      <h2>A worked example</h2>
+      <h2>Worked example</h2>
       <div>
         <p>Stride is a made-up habit app, and every number here is fictional. The example ships with the repository to show what each agent hands to the next.</p>
         <div class="note"><p><strong>The request, from the CEO:</strong> “We need social sharing. Competitors have it and our retention is bad.”</p></div>
@@ -124,11 +125,12 @@
       <div>
         <ul><li>Ten agents and three workflows: Idea to Launch, Decision Review and a weekly operating rhythm</li><li>Two fictional worked examples, showing every output from start to finish</li><li>Shared rules kept in one place and copied into each agent by a script. The build fails if a copy drifts</li><li>An evaluation suite with frozen checks, planted bad answers, a model judge and a score history</li></ul>
         <figure><img src="img/rice-table.png" width="750" height="440" loading="lazy" alt="RICE table from the habit app example. The reminder time picker scores highest at 7,200 and social sharing lowest at 200, with a written explanation of why the ranking was overridden."><figcaption>From the worked example: the CEO’s request scores lowest, every input has a source, and the override is explained openly.</figcaption></figure>
-        <p>I designed the roles, rules, workflows and tests, and used an AI coding assistant to help write and structure the files.</p>
+        <div class="split"><div><p>I designed the roles, rules, workflows and tests, and used an AI coding assistant to help write and structure the files.</p>
+        <p>Every push runs the lint checks and evals on GitHub Actions, so a broken rule shows up before anyone uses it.</p></div><figure><img src="img/squad-ci.webp" width="538" height="547" loading="lazy" alt="GitHub Actions list showing passing lint and eval runs on the main branch."><figcaption>Lint and eval runs on GitHub.</figcaption></figure></div>
       </div>
     </section>
     <section class="sec">
-      <h2>The evaluation</h2>
+      <h2>Evaluation</h2>
       <div>
         <p>Each case is a fixed brief with a known good answer. It lists what an agent's response must contain and must never contain. An output passes only if it meets every check.</p>
         <div class="scroll"><table>
@@ -151,7 +153,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The outcome</h2>
+      <h2>Results</h2>
       <div>
         <div class="nums">
           <div><div class="n">17 of 19</div><p>Answers passed the model judge in the latest run on 11 December 2026. A pass is 80% or more across six criteria.</p><span class="src">Product I built</span></div>
@@ -163,7 +165,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The learning</h2>
+      <h2>What I learned</h2>
       <div>
         <p><strong>Teaching an agent to say “I don't know” creates a new failure.</strong> Both answers that failed the judge were too cautious: the Launch Lead and Prioritization Strategist asked for more information when the brief already had enough. The simple checks passed one of them.</p>
         <p><strong>What this taught me about reliable AI:</strong> decide what a good answer looks like before the run, test that the checks can fail, and treat too much caution as a failure too.</p>
