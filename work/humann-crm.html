@@ -15,45 +15,40 @@
 <meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/humann-crm.html">
 <meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 </head>
 <body class="crm">
 <nav class="bar" aria-label="Site">
-  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
-  <a href="../index.html#projects">← All projects</a>
+  <div><a class="home" href="../index.html"><img src="../logo.svg" alt="" width="30" height="15">Sufia</a>
+  <span><a href="../index.html#projects">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></span></div>
 </nav>
 <main class="folder">
   <div class="tab">Case study 05</div>
   <header class="cover">
     <h1>Humann CRM</h1>
     <p class="lede">The internal tool that turns a therapist match into a confirmed, paid session, and keeps the records right when plans change.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Product owner, from first idea to launch</dd></div><div><dt>Status</dt><dd>Live, used by the Humann team</dd></div><div><dt>Built with</dt><dd>Lovable, with the development team</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Product owner, from first idea to launch</dd></div><div><dt>Team</dt><dd>Development team and Humann’s operations team</dd></div><div><dt>Status</dt><dd>Live, used by the Humann team</dd></div><div><dt>Built with</dt><dd>Lovable</dd></div></dl>
     <div class="cta"><a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <figure class="hero-shot"><img src="img/crm.webp" width="1100" height="619" alt="Humann CRM dashboard with sessions, leads, follow-ups and payments. Names and figures are covered."><figcaption>The team’s dashboard. Client names and live figures are covered.</figcaption></figure>
   </header>
   <div class="paper">
     <section class="sec">
-      <h2>The problem</h2>
+      <h2>Problem</h2>
       <div>
         <p>Humann booked every session by hand over WhatsApp. For each one, someone checked who was free, agreed a time, collected payment, made a meeting link and sent reminders. It took 15–20 minutes.</p>
         <p>Client details, schedules and payments lived in different places. A therapist moving one slot could quietly break a booking that was already confirmed.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The insight</h2>
+      <h2>Insight</h2>
       <div>
         <p class="big">A tool can have all the right features and still fail if the steps between them are unreliable.</p>
         <p>Sitting with the team showed that no single screen was the problem. A booking depends on a client, a therapist, a time slot and a payment. Change one and the others need checking.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <ul><li><strong>One tool for the whole job.</strong> Everything needed to book a session is in one place.</li><li><strong>Connect to what already works.</strong> Razorpay, Google and Slack stay. The CRM links them.</li><li><strong>Allow manual changes.</strong> Real operations need overrides, so they are part of the design.</li><li><strong>Protect confirmed bookings.</strong> Any change is checked against bookings that already exist.</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
+      <h2>Architecture</h2>
       <div>
         <h3>Where it sits at Humann</h3>
         <figure>
@@ -82,6 +77,12 @@
       </div>
     </section>
     <section class="sec">
+      <h2>Key decisions</h2>
+      <div>
+        <div class="decs"><div><h3>One tool for the whole job</h3><p>Everything needed to book a session is in one place.</p></div><div><h3>Connect to what already works</h3><p>Razorpay, Google and Slack stay. The CRM links them.</p></div><div><h3>Allow manual changes</h3><p>Real operations need overrides, so they are part of the design.</p></div><div><h3>Protect confirmed bookings</h3><p>Any change is checked against bookings that already exist.</p></div></div>
+      </div>
+    </section>
+    <section class="sec">
       <h2>What I built</h2>
       <div>
         <p>I owned the product definition and worked with the development team to build it in Lovable.</p>
@@ -90,7 +91,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The evaluation</h2>
+      <h2>Evaluation</h2>
       <div>
         <p>Most testing went into situations where something changes or arrives late:</p>
         <div class="scroll"><table>
@@ -105,7 +106,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The outcome</h2>
+      <h2>Results</h2>
       <div>
         <div class="nums">
           <div><div class="n">Under 2 min</div><p>To book one session, down from 15–20 minutes of the team coordinating over WhatsApp.</p><span class="src">Product I built</span></div>
@@ -115,7 +116,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The learning</h2>
+      <h2>What I learned</h2>
       <div>
         <p><strong>For an internal tool, shipping features isn't success.</strong> The better question is whether the team's work became more reliable and less fragmented. The real work was in the details: changed hours, late payments and two tools that disagree.</p>
       </div>

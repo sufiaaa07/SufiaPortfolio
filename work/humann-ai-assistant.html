@@ -15,31 +15,32 @@
 <meta property="og:url" content="https://portfolio-sufia3.vercel.app/work/humann-ai-assistant.html">
 <meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 </head>
 <body class="ai">
 <nav class="bar" aria-label="Site">
-  <a href="../index.html" aria-label="Sufia, home"><img src="../logo.svg" alt="" width="30" height="15"></a>
-  <a href="../index.html#projects">← All projects</a>
+  <div><a class="home" href="../index.html"><img src="../logo.svg" alt="" width="30" height="15">Sufia</a>
+  <span><a href="../index.html#projects">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></span></div>
 </nav>
 <main class="folder">
   <div class="tab">Case study 03</div>
   <header class="cover">
     <h1>Humann AI Assistant</h1>
     <p class="lede">A conversational first step for people who might want therapy but aren’t ready to book it.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>Node.js, Express, OpenAI API, vector database</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Team</dt><dd>Reviewed with the founder and lead psychologists</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>Node.js, Express, OpenAI API, vector database</dd></div></dl>
     <div class="cta"><a href="https://humann-ai.onrender.com/" target="_blank" rel="noopener">Try the prototype ↗</a><a href="https://app.notion.com/p/Humann-AI-Chatbot-40a02c624a26806b8679c339dc0f812d?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <figure class="hero-shot"><img src="img/assistant.webp" width="988" height="556" alt="Humann AI start screen: You don’t have to have the right words. Suggested openers include Work has been a lot lately."><figcaption>The start screen offers openers for people who don’t know what to say.</figcaption></figure>
   </header>
   <div class="paper">
     <section class="sec">
-      <h2>The problem</h2>
+      <h2>Problem</h2>
       <div>
         <p>Many people who could use therapy never book a first session. They don't know what to say, who to talk to or what kind of help they need. Booking asks for commitment before they have had a conversation.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The insight</h2>
+      <h2>Insight</h2>
       <div>
         <p>Before this, I tested price. Humann Reset offered a first session at ₹999. Two people booked without ads and three more during a two-week campaign. A lower price didn't bring the jump we expected.</p>
         <p class="big">Price wasn't the main barrier. Commitment was.</p>
@@ -47,17 +48,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <p>The assistant is a bridge to a person, not a replacement for one. It doesn't diagnose, prescribe or claim to provide therapy.</p>
-        <h3>Hand over on readiness, not message count</h3>
-        <p>The first version suggested a therapist after 4–5 messages. When I presented it to the founder and lead psychologists, they pointed out that people can need minutes or days. I replaced the counter with a suggestion that appears when the person seems ready.</p>
-        <h3>Why retrieval instead of the model alone</h3>
-        <p>Retrieval grounds replies in content that psychologists have reviewed, instead of leaving the model to guess. It also gives the team a knowledge base they can inspect and update.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
+      <h2>Architecture</h2>
       <div>
         <figure>
           <div class="dia">
@@ -77,13 +68,20 @@
       </div>
     </section>
     <section class="sec">
+      <h2>Key decisions</h2>
+      <div>
+        <p>The assistant is a bridge to a person, not a replacement for one. It doesn't diagnose, prescribe or claim to provide therapy.</p>
+        <div class="decs"><div><h3>Hand over on readiness, not message count</h3><p>The first version suggested a therapist after 4–5 messages. The founder and lead psychologists pointed out that people can need minutes or days, so it now suggests one when the person seems ready.</p></div><div><h3>Use retrieval, not the model alone</h3><p>Retrieval grounds replies in content that psychologists have reviewed. It also gives the team a knowledge base they can inspect and update.</p></div></div>
+      </div>
+    </section>
+    <section class="sec">
       <h2>What I built</h2>
       <div>
         <ul><li>The product concept, conversation flows, requirements and safety boundaries</li><li>The chat interface in HTML, CSS and JavaScript</li><li>The Node.js and Express backend, connected to the OpenAI API</li><li>The retrieval pipeline over the reviewed documents</li><li>Safety detection, recurring-theme detection, guided exercises and the therapist handoff</li></ul>
       </div>
     </section>
     <section class="sec">
-      <h2>The evaluation</h2>
+      <h2>Evaluation</h2>
       <div>
         <p>With the founder and psychologists, I ran 100+ safety and edge-case scenarios, comparing the assistant with and without the knowledge base.</p>
         <div class="scroll"><table>
@@ -102,7 +100,7 @@
       </div>
     </section>
     <section class="sec">
-      <h2>Built and still planned</h2>
+      <h2>Built and planned</h2>
       <div>
         <div class="scroll"><table>
             <thead><tr><th scope="col">Area</th><th scope="col">Built</th><th scope="col">Still planned</th></tr></thead>
@@ -119,13 +117,13 @@
       </div>
     </section>
     <section class="sec">
-      <h2>The outcome</h2>
+      <h2>Results</h2>
       <div>
         <p>The assistant is still in development, so there are no live usage or clinical outcomes to report. The main result so far is a better product decision: psychologist review changed when and why the assistant suggests a person.</p>
       </div>
     </section>
     <section class="sec">
-      <h2>The learning</h2>
+      <h2>What I learned</h2>
       <div>
         <p><strong>Getting the handoff right took domain experts.</strong> A rule as simple as “after 4–5 messages” looked reasonable until psychologists reviewed it.</p>
         <p>The next step is to evaluate retrieval relevance on its own, separately from the quality of the final response.</p>
