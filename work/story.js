@@ -24,7 +24,9 @@
   addEventListener('scroll', soon(ribbons), { passive: true }); ribbons();
   if (fan) {
     fan.addEventListener('scroll', soon(cards), { passive: true });
-    addEventListener('resize', soon(cards)); cards();
+    addEventListener('resize', soon(cards));
+    var first = fan.children[+fan.dataset.start || 0];
+    fan.scrollLeft = first.offsetLeft + first.offsetWidth / 2 - innerWidth / 2; cards();
     fan.addEventListener('click', function (e) {
       var c = e.target.closest('article');
       if (c) fan.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2, behavior: still ? 'auto' : 'smooth' });

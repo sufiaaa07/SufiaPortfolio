@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body class="crm">
 <nav class="bar" aria-label="Site">
@@ -28,103 +29,24 @@
   <header class="cover">
     <h1>Humann CRM</h1>
     <p class="lede">The internal tool that turns a therapist match into a confirmed, paid session, and keeps the records right when plans change.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Product owner, from first idea to launch</dd></div><div><dt>Status</dt><dd>Live, used by the Humann team</dd></div><div><dt>Built with</dt><dd>Lovable, with the development team</dd></div></dl>
-    <div class="cta"><a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice"><path id="r1" d="M-80 400C-44 392 53 392 110 360C167 328 169 276 220 230C271 184 315 135 380 120C445 105 514 118 560 150C606 182 580 244 620 290C660 336 705 375 770 390C835 405 907 400 960 370C1013 340 1035 279 1050 230C1065 181 1012 142 1040 110C1068 78 1143 54 1200 60C1257 66 1275 129 1340 140C1405 151 1502 124 1540 120"/><text dy="10"><textPath href="#r1" startOffset="-330">Check who is free, agree a time, collect the payment, make the meeting link, send the reminders.  &#160; Check who is free, agree a time, collect the payment, make the meeting link, send the reminders.  &#160; Check who is free, agree a time, collect the payment, make the meeting link, send the reminders.  &#160; Check who is free, agree a time, collect the payment, make the meeting link, send the reminders.  &#160; Check who is free, agree a time, collect the payment, make the meeting link, send the reminders.  &#160; </textPath></text></svg></div>
   </header>
-  <div class="paper">
-    <section class="sec">
-      <h2>The problem</h2>
-      <div>
-        <p>Humann booked every session by hand over WhatsApp. For each one, someone checked who was free, agreed a time, collected payment, made a meeting link and sent reminders. It took 15–20 minutes.</p>
-        <p>Client details, schedules and payments lived in different places. A therapist moving one slot could quietly break a booking that was already confirmed.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The insight</h2>
-      <div>
-        <p class="big">A tool can have all the right features and still fail if the steps between them are unreliable.</p>
-        <p>Sitting with the team showed that no single screen was the problem. A booking depends on a client, a therapist, a time slot and a payment. Change one and the others need checking.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <ul><li><strong>One tool for the whole job.</strong> Everything needed to book a session is in one place.</li><li><strong>Connect to what already works.</strong> Razorpay, Google and Slack stay. The CRM links them.</li><li><strong>Allow manual changes.</strong> Real operations need overrides, so they are part of the design.</li><li><strong>Protect confirmed bookings.</strong> Any change is checked against bookings that already exist.</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
-      <div>
-        <h3>Where it sits at Humann</h3>
-        <figure>
-          <div class="dia">
-            <ol class="flow" style="--n:4" aria-label="Humann product ecosystem">
-              <li><b>AI Assistant</b>For people not ready to book. In development</li>
-              <li><b>Matching System</b>Finds the right therapist</li>
-              <li class="hot"><b>CRM</b>Books, takes payment, coordinates</li>
-              <li><b>Session</b>On Google Meet</li>
-            </ol>
-          </div>
-          <figcaption>Three products, one journey. The first two help someone decide. The CRM makes the session happen.</figcaption>
-        </figure>
-        <h3>What a booking depends on</h3>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Record</th><th scope="col">Connected to</th><th scope="col">Outside tool</th></tr></thead>
-            <tbody>
-              <tr><td>Client</td><td>Bookings, payments, follow-ups</td><td>Matching System</td></tr>
-              <tr><td>Therapist</td><td>Profile, availability, bookings</td><td>Matching System</td></tr>
-              <tr><td>Availability</td><td>Therapist, bookings, manual overrides</td><td>Google Calendar</td></tr>
-              <tr><td>Booking</td><td>Client, therapist, slot, payment</td><td>Google Meet</td></tr>
-              <tr><td>Payment</td><td>Client and session</td><td>Razorpay, with Slack alerts</td></tr>
-              <tr><td>Follow-up</td><td>Client and past session</td><td>Slack reminders</td></tr>
-            </tbody>
-          </table></div>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>What I built</h2>
-      <div>
-        <p>I owned the product definition and worked with the development team to build it in Lovable.</p>
-        <ul><li>Requirements, data relationships, workflows and acceptance criteria</li><li>Modules for clients, therapists, availability, bookings, payments and follow-ups</li><li>Self-serve booking: pick a slot, pay, receive a Meet link</li><li>Testing with the internal team, and fixes from what came up</li></ul>
-        <p>I also led the move from the Agora SDK to Google Meet after 65% of calls dropped, redesigning how people join a session and checking it on Android and iOS.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The evaluation</h2>
-      <div>
-        <p>Most testing went into situations where something changes or arrives late:</p>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">What goes wrong</th><th scope="col">What must stay true</th></tr></thead>
-            <tbody>
-              <tr><td>A therapist changes their hours</td><td>Confirmed bookings don’t break</td></tr>
-              <tr><td>The team opens or blocks a slot by hand</td><td>The override can’t create a clash</td></tr>
-              <tr><td>A payment confirmation arrives late</td><td>The booking and payment still agree</td></tr>
-              <tr><td>A calendar update is missing or delayed</td><td>The gap is handled, not ignored</td></tr>
-            </tbody>
-          </table></div>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The outcome</h2>
-      <div>
-        <div class="nums">
-          <div><div class="n">Under 2 min</div><p>To book one session, down from 15–20 minutes of the team coordinating over WhatsApp.</p><span class="src">Product I built</span></div>
-          <div><div class="n">Zero</div><p>Call drops recorded since the move to Google Meet, compared with 65% of calls dropping before.</p><span class="src">Migration I led</span></div>
-        </div>
-        <p>Booking conflicts, payment mismatches and integration reliability haven't been quantified yet, so I don't claim improvements there. I defined those metrics in the measurement plan.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The learning</h2>
-      <div>
-        <p><strong>For an internal tool, shipping features isn't success.</strong> The better question is whether the team's work became more reliable and less fragmented. The real work was in the details: changed hours, late payments and two tools that disagree.</p>
-      </div>
-    </section>
+  <div class="sheet">
+    <section class="part two"><dl class="facts2"><div><dt>My role</dt><dd>Product owner, from first idea to launch</dd></div><div><dt>Status</dt><dd>Live, used by the Humann team</dd></div><div><dt>Built with</dt><dd>Lovable, with the development team</dd></div></dl><div><p class="state">Every session was booked by hand over WhatsApp. One moved slot could quietly break a booking that was already confirmed.</p><div class="go"><a href="https://app.notion.com/p/Humann-CRM-40a02c624a2680f187e0e26c4227ee01?source=copy_link" target="_blank" rel="noopener">Notion documents</a></div></div></section>
+    <section class="part"><h2>Booking one session</h2><div class="meters gap"><div style="--v:1;--f:var(--band)"><b>15–20 min</b><span>Before: the team coordinating over WhatsApp</span></div><div style="--v:.1;--f:var(--band)"><b>Under 2 min</b><span>Now: booked in the CRM</span></div></div><div class="shot gap"><img src="img/crm.webp" width="1100" height="619" loading="lazy" alt="The Humann CRM dashboard, with client names and figures covered"></div><p class="under">Client names and figures covered.</p></section>
+    <section class="part two"><h3>What I saw sitting with the team</h3><div><p class="state">A tool can have all the right features and still fail if the steps between them are unreliable.</p><p style="margin-top:26px">No single screen was the problem. A booking depends on a client, a therapist, a time slot and a payment. Change one and the others need checking.</p></div></section>
+    <section class="part"><div class="half"><h2>One booking, four things that can move</h2><p>The CRM links the tools that already worked. Razorpay, Google and Slack stay where they are.</p></div><div class="orbit"><svg viewBox="0 0 1040 530" role="img" aria-label="What a booking depends on. A booking connects to a client, a therapist, availability and a payment. Outside tools are the Matching System, Google Calendar, Google Meet, Razorpay and Slack."><path d="M280 190L520 295" stroke="var(--mark)" stroke-width="1.8" /><path d="M280 400L520 295" stroke="var(--mark)" stroke-width="1.8" /><path d="M760 190L520 295" stroke="var(--mark)" stroke-width="1.8" /><path d="M760 400L520 295" stroke="var(--mark)" stroke-width="1.8" /><path d="M280 190L280 400" stroke="var(--mark)" stroke-width="1.8" /><path d="M760 190L760 400" stroke="var(--mark)" stroke-width="1.8" /><path d="M90 190L280 190" stroke="var(--mark)" stroke-width="1.8" /><path d="M520 50L280 190" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="441.0" y="30" width="158" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="520" y="55" text-anchor="middle" style="font-size:15px">Matching System</text><path d="M520 50L760 190" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="441.0" y="30" width="158" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="520" y="55" text-anchor="middle" style="font-size:15px">Matching System</text><path d="M520 490L520 295" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="457.0" y="470" width="126" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="520" y="495" text-anchor="middle" style="font-size:15px">Google Meet</text><path d="M945 400L760 400" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="869.0" y="380" width="152" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="945" y="405" text-anchor="middle" style="font-size:15px">Google Calendar</text><path d="M90 370L280 400" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="37.0" y="350" width="106" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="90" y="375" text-anchor="middle" style="font-size:15px">Razorpay</text><path d="M90 440L280 400" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="32.0" y="420" width="116" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="90" y="445" text-anchor="middle" style="font-size:15px">Slack alerts</text><path d="M90 50L90 190" stroke="var(--mark)" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="17.0" y="30" width="146" height="40" rx="20" fill="#fff" stroke="var(--cover)" stroke-width="1.5"/><text x="90" y="55" text-anchor="middle" style="font-size:15px">Slack reminders</text><circle cx="280" cy="190" r="56" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="280" y="196" text-anchor="middle">Client</text><circle cx="280" cy="400" r="56" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="280" y="406" text-anchor="middle">Payment</text><circle cx="760" cy="190" r="56" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="760" y="196" text-anchor="middle">Therapist</text><circle cx="760" cy="400" r="56" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="760" y="406" text-anchor="middle">Availability</text><circle cx="90" cy="190" r="56" fill="var(--band)" stroke="#fff" stroke-width="6"/><text x="90" y="196" text-anchor="middle">Follow-up</text><circle cx="520" cy="295" r="84" fill="var(--cover)" stroke="#fff" stroke-width="8"/><text class="mid" x="520" y="306" text-anchor="middle" style="fill:var(--cover-ink);font-size:33px">Booking</text></svg><ol><li class="hot"><b>Booking</b>Needs a client, a therapist, a slot and a payment. Runs on Google Meet</li><li><b>Client</b>From the Matching System. Linked to bookings, payments and follow-ups</li><li><b>Therapist</b>From the Matching System. Linked to profile, availability and bookings</li><li><b>Availability</b>Google Calendar, plus changes the team makes by hand</li><li><b>Payment</b>Razorpay, with Slack alerts</li><li><b>Follow-up</b>Slack reminders after a past session</li></ol></div></section>
+    <section class="part"><h2>Four rules for the design</h2><div class="rows lead gap"><div><h3>One tool for the whole job</h3><p>Everything needed to book a session is in one place.</p></div><div><h3>Connect to what already works</h3><p>The CRM links existing tools and doesn’t replace them.</p></div><div><h3>Allow manual changes</h3><p>Real operations need overrides, so they are part of the design.</p></div><div><h3>Protect confirmed bookings</h3><p>Any change is checked against bookings that already exist.</p></div></div></section>
+    <section class="part"><div class="half"><h2>Testing the bad days</h2><p>Most testing went into situations where something changes or arrives late.</p></div><div class="fan short" data-start="1" tabindex="0" role="region" aria-label="What must stay true, four cards. Scroll sideways to read them."><article><span class="who">A therapist changes their hours</span><p>Confirmed bookings don’t break.</p></article><article><span class="who">The team opens or blocks a slot by hand</span><p>The override can’t create a clash.</p></article><article><span class="who">A payment confirmation arrives late</span><p>The booking and payment still agree.</p></article><article><span class="who">A calendar update is missing or delayed</span><p>The gap is handled, not ignored.</p></article></div><div class="track" aria-hidden="true"><i></i></div></section>
+    <section class="dark half"><div><h2 class="state" style="color:var(--cover-ink) !important">65% of calls dropped. After the move, none recorded.</h2></div><div><p>I led the move from the Agora SDK to Google Meet, redesigning how people join a session and checking it on Android and iOS.</p><p>I owned the CRM’s product definition: requirements, data relationships, workflows and acceptance criteria. People can now pick a slot, pay and receive a Meet link themselves. I tested it with the internal team and fixed what came up.</p></div></section>
+    <section class="part"><div class="half"><h2>Where it sits at Humann</h2><p>Three products, one journey. The first two help someone decide. The CRM makes the session happen.</p></div><div class="shapes words"><div style="--s:var(--grey)"><b>AI Assistant</b><span>For people not ready to book</span></div><div style="--s:var(--band)"><b>Matching</b><span>Finds the right therapist</span></div><div style="--s:var(--cover);--i:var(--cover-ink)"><b>CRM</b><span>Books and takes payment</span></div><div style="--s:var(--pop)"><b>Session</b><span>On Google Meet</span></div></div><p class="under" style="margin-top:28px">The AI Assistant is still in development.</p></section>
+    <section class="part two" style="padding-bottom:28px"><h3>What I learned</h3><div><p class="state">For an internal tool, shipping features isn’t success.</p><p style="margin-top:26px">The better question is whether the team’s work became more reliable and less fragmented. The real work was in the details: changed hours, late payments and two tools that disagree.</p><p>Booking conflicts, payment mismatches and integration reliability haven’t been quantified yet, so I don’t claim improvements there. I defined those metrics in the measurement plan.</p></div></section>
   </div>
 </main>
 <nav class="next" aria-label="More case studies">
   <a href="../index.html#projects">← All projects</a>
   <a href="humann-matching.html">Next: Humann Matching System →</a>
 </nav>
+<script src="story.js"></script>
 </body>
 </html>

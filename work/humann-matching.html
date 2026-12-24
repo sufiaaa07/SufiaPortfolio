@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body class="match">
 <nav class="bar" aria-label="Site">
@@ -28,103 +29,24 @@
   <header class="cover">
     <h1>Humann Matching System</h1>
     <p class="lede">A guided intake that matches Indians living abroad with a therapist who fits their culture, language, communication style and budget.</p>
-    <dl class="facts"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Status</dt><dd>Live</dd></div><div><dt>Built with</dt><dd>Lovable, GA4, Microsoft Clarity</dd></div></dl>
-    <div class="cta"><a href="https://match.humannworld.com" target="_blank" rel="noopener">Open the live product ↗</a><a href="https://app.notion.com/p/Matching-system-37102c624a2680b29a0ae8d223878849?source=copy_link" target="_blank" rel="noopener">Working documents on Notion ↗</a></div>
+    <div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice"><path id="r1" d="M-80 120C-36 114 66 80 150 90C234 100 309 128 360 170C411 212 374 268 420 310C466 352 530 386 600 390C670 394 750 372 790 330C830 288 778 218 810 170C842 122 899 84 960 80C1021 76 1086 108 1130 150C1174 192 1150 262 1190 300C1230 338 1274 360 1340 350C1406 340 1502 269 1540 250"/><text dy="10"><textPath href="#r1" startOffset="-330">Immigration guilt. Family obligation. Being the only brown person at your company. The guilt of not moving back.  &#160; Immigration guilt. Family obligation. Being the only brown person at your company. The guilt of not moving back.  &#160; Immigration guilt. Family obligation. Being the only brown person at your company. The guilt of not moving back.  &#160; Immigration guilt. Family obligation. Being the only brown person at your company. The guilt of not moving back.  &#160; Immigration guilt. Family obligation. Being the only brown person at your company. The guilt of not moving back.  &#160; </textPath></text></svg></div>
   </header>
-  <div class="paper">
-    <section class="sec">
-      <h2>The problem</h2>
-      <div>
-        <p>Clients at Humann were stopping after their first or second session. The therapy usually wasn't the issue. The fit was.</p>
-        <p>People chose a therapist by scrolling profiles, sorting by price and reading a three-line bio. That shows who is available. It doesn't show who will understand immigration guilt, family obligation or being the only brown person at your company.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The insight</h2>
-      <div>
-        <p class="big">“I needed someone who gets the guilt of not moving back. It's not something I wanted to explain from scratch.”</p>
-        <p>In interviews, people weren't asking for more profiles. They were trying to predict what the relationship would feel like before paying for a session. Cultural understanding and communication style mattered alongside credentials, so both had to become inputs to the match.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The product decision</h2>
-      <div>
-        <p>I replaced browsing with a recommendation. Browsing still exists, but as a way out and not the starting point. Three decisions shaped the product:</p>
-        <h3>Show three price points, not the top three scores</h3>
-        <p>Therapist supply was limited, and showing only the highest scorers could have implied that a higher price meant a better therapist. Each person sees the strongest match in a higher, middle and lower price band, with prices set for their country.</p>
-        <h3>Keep the intake to 8–10 questions</h3>
-        <p>Fewer gave too little signal and more risked drop-off. Personal questions come before scheduling ones, one per screen, because most people open this on a phone. I designed the question set with Humann's lead psychologist, who owned the clinical framing.</p>
-        <h3>Explain every match</h3>
-        <p>Each recommendation says why this therapist fits this person. It cost little to build and mattered at the moment people hesitate.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The architecture</h2>
-      <div>
-        <figure>
-          <div class="dia">
-            <ol class="flow" style="--n:3" aria-label="Matching flow">
-              <li><b>Intake</b>8–10 questions, one per screen</li>
-              <li><b>Hard filters</b>Language, time zone, session format, stated gender preference</li>
-              <li class="hot wrap"><b>Weighted scoring</b>Fit across the remaining dimensions</li>
-              <li><b>Price bands</b>Best match in each of three bands</li>
-              <li><b>Result</b>Up to three therapists, each with a reason</li>
-              <li><b>Booking</b>Straight from the match card</li>
-            </ol>
-            <p class="under">If the match does not feel right or confidence is low, a person on the Humann team takes over.</p>
-          </div>
-          <figcaption>From intake to booking. Filters remove therapists who cannot work for this person before anything is scored.</figcaption>
-        </figure>
-        <div class="scroll"><table>
-            <thead><tr><th scope="col">Signal</th><th scope="col">Role in the match</th><th scope="col">Why</th></tr></thead>
-            <tbody>
-              <tr><td>Cultural competency</td><td>High weight</td><td>Experience with diaspora clients and South Asian family dynamics</td></tr>
-              <tr><td>Clinical specialisation</td><td>High weight</td><td>Expertise in the concern the person describes</td></tr>
-              <tr><td>Communication style</td><td>High weight</td><td>Direct, exploratory or warm and structured</td></tr>
-              <tr><td>Therapy approach</td><td>Medium to high</td><td>Comfort with CBT, DBT, psychodynamic or integrative work</td></tr>
-              <tr><td>Experience level, demographics</td><td>Medium</td><td>First-timers lean towards approachable therapists</td></tr>
-              <tr><td>Language, time zone, format, gender</td><td>Hard filter</td><td>A strong score cannot make up for these</td></tr>
-            </tbody>
-          </table></div>
-        <p>Exact weights stay internal to Humann.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>What I built</h2>
-      <div>
-        <ul><li>The matching logic, intake flow, PRD and success metrics</li><li>The product itself in Lovable, working with the development team on implementation, testing and bug triage</li><li>An admin dashboard for intakes, matches, crisis flags and calls that need a person. Every crisis flag triggers a manual review</li><li>GA4 for the funnel and Clarity for where people hesitate</li><li>The launch plan, starting with personal networks and no ad spend</li></ul>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The evaluation</h2>
-      <div>
-        <p>The launch tested two questions: would people use a guided match, and would any of them become clients? I tracked the path from landing page to intake, match, discovery call and client.</p>
-        <p>What I can't claim yet is that a better match score causes better retention. That needs session outcomes linked back to matching signals, and the volume is still small.</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The outcome</h2>
-      <div>
-        <div class="nums">
-          <div><div class="n">130+</div><p>Visitors on Day 1, from personal and professional networks with zero paid spend.</p><span class="src">Product I built</span></div>
-          <div><div class="n">402</div><p>Therapist recommendations generated by the engine. Each person can receive several. This counts what the engine generated, not what people accepted.</p><span class="src">Product I built</span></div>
-          <div><div class="n">217</div><p>Contacts recorded in the dashboard, including 187 individual and 8 couples intakes.</p><span class="src">Product I built</span></div>
-          <div><div class="n">2 clients</div><p>From 10+ discovery calls in a 45-day paid pilot, or about 20%. An early signal from a small sample.</p><span class="src">I influenced this: a performance marketer ran the ads</span></div>
-        </div>
-      </div>
-    </section>
-    <section class="sec">
-      <h2>The learning</h2>
-      <div>
-        <p><strong>I designed the way in better than the way back.</strong> Intake to booking was clear. What happens when someone says “this isn't right” was not. We added a human-assisted fallback, and I would build re-matching from the start next time.</p>
-        <p>I would also collect structured feedback on why a match felt wrong, then test which signals actually relate to conversion.</p>
-      </div>
-    </section>
+  <div class="sheet">
+    <section class="part two"><dl class="facts2"><div><dt>My role</dt><dd>Product manager and builder</dd></div><div><dt>Status</dt><dd>Live</dd></div><div><dt>Built with</dt><dd>Lovable, GA4, Microsoft Clarity</dd></div></dl><div><p class="state">Clients were stopping after a session or two. The therapy usually wasn’t the issue. The fit was.</p><div class="go"><a href="https://match.humannworld.com" target="_blank" rel="noopener">Open the live product</a><a href="https://app.notion.com/p/Matching-system-37102c624a2680b29a0ae8d223878849?source=copy_link" target="_blank" rel="noopener">Notion documents</a></div></div></section>
+    <div class="shapes"><div style="--s:var(--cover);--i:var(--cover-ink)"><b>130+</b><span>visitors on Day 1</span></div><div style="--s:var(--band)"><b>402</b><span>recommendations</span></div><div style="--s:var(--pop)"><b>217</b><span>contacts recorded</span></div><div style="--s:var(--grey)"><b>2</b><span>clients in the pilot</span></div></div>
+    <section class="part"><div class="half"><h2>A three-line bio can’t tell you who will get it</h2><p>People chose a therapist by scrolling profiles and sorting by price. That shows who is available. It doesn’t show who will understand immigration guilt or family obligation.</p></div><div class="shot gap"><img src="img/matching.webp" width="1102" height="620" loading="lazy" alt="The Humann matching product"></div><p class="under">The matching product.</p></section>
+    <section class="part two"><h3>What someone told me in an interview</h3><div><p class="state">“I needed someone who gets the guilt of not moving back. It’s not something I wanted to explain from scratch.”</p><p style="margin-top:26px">People weren’t asking for more profiles. They were trying to predict what the relationship would feel like before paying for a session. So cultural understanding and communication style became inputs to the match, alongside credentials.</p></div></section>
+    <section class="part"><div class="half"><h2>From every therapist to three</h2><p>Filters remove therapists who cannot work for this person before anything is scored. A strong score can’t make up for the wrong language or time zone.</p></div><div class="orbit"><svg viewBox="0 0 1040 480" role="img" aria-label="How matching works. Intake answers pass through hard filters, then weighted scoring. The best match in a higher, middle and lower price band is shown with a reason. If it does not feel right, a person takes over."><text x="80" y="40" text-anchor="middle">Intake</text><text class="sub" x="80" y="62" text-anchor="middle">8–10 questions</text><text x="285" y="40" text-anchor="middle">Hard filters</text><text class="sub" x="285" y="62" text-anchor="middle">Who can work together</text><text x="510" y="40" text-anchor="middle">Weighted scoring</text><text class="sub" x="510" y="62" text-anchor="middle">How well they fit</text><text x="745" y="40" text-anchor="middle">Price bands</text><text class="sub" x="745" y="62" text-anchor="middle">Best match in each</text><text x="950" y="40" text-anchor="middle">Result</text><text class="sub" x="950" y="62" text-anchor="middle">Up to three</text><circle cx="80" cy="240" r="46" fill="var(--cover)" /><text x="80" y="246" text-anchor="middle" style="fill:var(--cover-ink);font-size:16px">You</text><path d="M138 240H196" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M196 240L186 235M196 240L186 245" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M366 240H424" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M424 240L414 235M424 240L414 245" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><path d="M592 240H640" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M640 240L630 235M640 240L630 245" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><circle cx="222" cy="165" r="7" fill="var(--mark)" /><circle cx="222" cy="190" r="7" fill="var(--mark)" /><circle cx="222" cy="215" r="7" fill="var(--mark)" /><circle cx="222" cy="240" r="7" fill="var(--mark)" /><circle cx="222" cy="265" r="7" fill="var(--mark)" /><circle cx="222" cy="290" r="7" fill="var(--mark)" /><circle cx="222" cy="315" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="247" cy="165" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="247" cy="190" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="247" cy="215" r="7" fill="var(--mark)" /><circle cx="247" cy="240" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="247" cy="265" r="7" fill="var(--mark)" /><circle cx="247" cy="290" r="7" fill="var(--mark)" /><circle cx="247" cy="315" r="7" fill="var(--mark)" /><circle cx="272" cy="165" r="7" fill="var(--mark)" /><circle cx="272" cy="190" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="272" cy="215" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="272" cy="240" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="272" cy="265" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="272" cy="290" r="7" fill="var(--mark)" /><circle cx="272" cy="315" r="7" fill="var(--mark)" /><circle cx="297" cy="165" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="297" cy="190" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="297" cy="215" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="297" cy="240" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="297" cy="265" r="7" fill="var(--mark)" /><circle cx="297" cy="290" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="297" cy="315" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="322" cy="165" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="322" cy="190" r="7" fill="var(--mark)" /><circle cx="322" cy="215" r="7" fill="var(--mark)" /><circle cx="322" cy="240" r="7" fill="var(--mark)" /><circle cx="322" cy="265" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="322" cy="290" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="322" cy="315" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="347" cy="165" r="7" fill="var(--mark)" /><circle cx="347" cy="190" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="347" cy="215" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="347" cy="240" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="347" cy="265" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="347" cy="290" r="7" fill="none" stroke="var(--mark)" stroke-width="1.3" stroke-dasharray="2 3"/><circle cx="347" cy="315" r="7" fill="var(--mark)" /><circle cx="450" cy="180" r="9" fill="var(--mark)" /><circle cx="492" cy="168" r="15" fill="var(--mark)" /><circle cx="536" cy="186" r="7" fill="var(--mark)" /><circle cx="572" cy="170" r="11" fill="var(--mark)" /><circle cx="462" cy="232" r="17" fill="var(--mark)" /><circle cx="512" cy="238" r="8" fill="var(--mark)" /><circle cx="556" cy="232" r="20" fill="var(--mark)" /><circle cx="448" cy="292" r="7" fill="var(--mark)" /><circle cx="494" cy="300" r="19" fill="var(--mark)" /><circle cx="542" cy="298" r="10" fill="var(--mark)" /><circle cx="574" cy="288" r="8" fill="var(--mark)" /><rect x="654" y="138" width="184" height="54" rx="27" fill="var(--band)"/><circle cx="700" cy="165" r="6" fill="#fff" /><circle cx="732" cy="165" r="6" fill="#fff" /><circle cx="794" cy="165" r="6" fill="#fff" /><circle cx="762" cy="165" r="12" fill="var(--cover)" /><path d="M846 165H878" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M878 165L868 160M878 165L868 170" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><rect x="892" y="141" width="122" height="48" rx="12" fill="var(--grey)"/><circle cx="916" cy="165" r="9" fill="var(--cover)" /><text class="sub" x="934" y="170" text-anchor="start">and why</text><text x="746" y="209" text-anchor="middle" class="sub">Higher</text><rect x="654" y="213" width="184" height="54" rx="27" fill="var(--band)"/><circle cx="706" cy="240" r="6" fill="#fff" /><circle cx="770" cy="240" r="6" fill="#fff" /><circle cx="800" cy="240" r="6" fill="#fff" /><circle cx="736" cy="240" r="12" fill="var(--cover)" /><path d="M846 240H878" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M878 240L868 235M878 240L868 245" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><rect x="892" y="216" width="122" height="48" rx="12" fill="var(--grey)"/><circle cx="916" cy="240" r="9" fill="var(--cover)" /><text class="sub" x="934" y="245" text-anchor="start">and why</text><text x="746" y="284" text-anchor="middle" class="sub">Middle</text><rect x="654" y="288" width="184" height="54" rx="27" fill="var(--band)"/><circle cx="696" cy="315" r="6" fill="#fff" /><circle cx="728" cy="315" r="6" fill="#fff" /><circle cx="760" cy="315" r="6" fill="#fff" /><circle cx="792" cy="315" r="12" fill="var(--cover)" /><path d="M846 315H878" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" /><path d="M878 315L868 310M878 315L868 320" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><rect x="892" y="291" width="122" height="48" rx="12" fill="var(--grey)"/><circle cx="916" cy="315" r="9" fill="var(--cover)" /><text class="sub" x="934" y="320" text-anchor="start">and why</text><text x="746" y="359" text-anchor="middle" class="sub">Lower</text><path d="M953 352V410Q953 440 920 440H700" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M700 440L710 445M700 440L710 435" fill="none" stroke="var(--cover)" stroke-width="2" stroke-linecap="round"/><text x="684" y="436" text-anchor="end">Doesn’t feel right?</text><text class="sub" x="684" y="457" text-anchor="end">A person on the Humann team takes over</text></svg><ol><li><b>Intake</b>8–10 questions, one per screen</li><li><b>Hard filters</b>Language, time zone, session format, stated gender preference</li><li class="hot"><b>Weighted scoring</b>Fit across the remaining dimensions</li><li><b>Price bands</b>The best match in each of three bands</li><li><b>Result</b>Up to three therapists, each with a reason. Booking starts from the card</li><li><b>A person takes over</b>If the match doesn’t feel right or confidence is low</li></ol></div><div class="rows gap"><div><h3>Cultural competency</h3><p>High weight. Experience with diaspora clients and South Asian family dynamics</p></div><div><h3>Clinical specialisation</h3><p>High weight. Expertise in the concern the person describes</p></div><div><h3>Communication style</h3><p>High weight. Direct, exploratory or warm and structured</p></div><div><h3>Therapy approach</h3><p>Medium to high. Comfort with CBT, DBT, psychodynamic or integrative work</p></div><div><h3>Experience level, demographics</h3><p>Medium. First-timers lean towards approachable therapists</p></div></div><p class="under">The dots are an illustration. Exact weights stay internal to Humann.</p></section>
+    <section class="part"><h2>Three decisions that shaped it</h2><div class="rows lead gap"><div><h3>Three prices, not the top three scores</h3><p>Showing only the highest scorers could have implied that a higher price meant a better therapist. Each person sees the strongest match in a higher, middle and lower band, with prices set for their country.</p></div><div><h3>Stop at 8–10 questions</h3><p>Fewer gave too little signal and more risked drop-off. Personal questions come before scheduling ones. I designed the set with Humann’s lead psychologist, who owned the clinical framing.</p></div><div><h3>Explain every match</h3><p>Each recommendation says why this therapist fits this person. It cost little to build and mattered at the moment people hesitate.</p></div></div></section>
+    <section class="dark half"><div><h2 class="state" style="color:var(--cover-ink) !important">What I built</h2></div><div><p>The matching logic, intake flow, PRD and success metrics, and the product itself in Lovable. I worked with the development team on implementation, testing and bug triage.</p><p>An admin dashboard shows intakes, matches, crisis flags and calls that need a person. Every crisis flag triggers a manual review.</p><p>GA4 tracks the funnel and Clarity shows where people hesitate. The launch plan started with personal networks and no ad spend.</p></div></section>
+    <section class="part"><div class="half"><h2>What the numbers mean, and what they don’t</h2><p>The launch tested two questions. Would people use a guided match, and would any of them become clients?</p></div><div class="rows gap"><div><h3>130+ visitors on Day 1</h3><p>They came from personal and professional networks, with zero paid spend.</p></div><div><h3>402 recommendations</h3><p>This counts what the engine generated, not what people accepted. Each person can receive several.</p></div><div><h3>217 contacts</h3><p>Recorded in the dashboard, including 187 individual and 8 couples intakes.</p></div><div><h3>2 clients</h3><p>From 10+ discovery calls in a 45-day paid pilot, or about 20%. It’s an early signal from a small sample, and a performance marketer ran the ads.</p></div><div><h3>Not proven yet</h3><p>That a better match score causes better retention. That needs session outcomes linked back to matching signals.</p></div></div></section>
+    <section class="part two" style="padding-bottom:28px"><h3>What I learned</h3><div><p class="state">I designed the way in better than the way back.</p><p style="margin-top:26px">Intake to booking was clear. What happens when someone says “this isn’t right” was not. We added a human-assisted fallback, and I would build re-matching from the start next time.</p><p>I would also collect structured feedback on why a match felt wrong, then test which signals actually relate to conversion.</p></div></section>
   </div>
 </main>
 <nav class="next" aria-label="More case studies">
   <a href="../index.html#projects">← All projects</a>
   <a href="pm-agent-squad.html">Next: PM Agent Squad →</a>
 </nav>
+<script src="story.js"></script>
 </body>
 </html>
