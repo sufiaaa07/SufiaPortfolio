@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sufia · AI Product Manager &amp; Builder</title>
-<meta name="description" content="Hi, I'm Sufia, a product manager and hands-on builder in Hyderabad. I build products, often with AI, always with a reason. Case studies on AI agents, RAG, matching and internal tools.">
+<meta name="description" content="Hi, I'm Sufia, a product manager and hands-on builder in Hyderabad. I build products at the intersection of AI, technology and human behaviour. Case studies on AI agents, RAG, matching and internal tools.">
 <link rel="canonical" href="https://portfolio-sufia3.vercel.app/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,15 +13,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sufia">
 <meta property="og:title" content="Sufia · AI Product Manager &amp; Builder">
-<meta property="og:description" content="Hi, I'm Sufia, a product manager and hands-on builder in Hyderabad. I build products, often with AI, always with a reason. Case studies on AI agents, RAG, matching and internal tools.">
+<meta property="og:description" content="Hi, I'm Sufia, a product manager and hands-on builder in Hyderabad. I build products at the intersection of AI, technology and human behaviour. Case studies on AI agents, RAG, matching and internal tools.">
 <meta property="og:url" content="https://portfolio-sufia3.vercel.app/">
 <meta property="og:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sufia's portfolio: SUFIA. I build products, often with AI. Always with a reason. Next to Sufia's ID card.">
+<meta property="og:image:alt" content="Sufia's portfolio: SUFIA. I build products at the intersection of AI, technology and human behaviour. Next to Sufia's ID card.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sufia · AI Product Manager &amp; Builder">
-<meta name="twitter:description" content="Hi, I'm Sufia, a product manager and hands-on builder in Hyderabad. I build products, often with AI, always with a reason. Case studies on AI agents, RAG, matching and internal tools.">
+<meta name="twitter:description" content="Hi, I'm Sufia, a product manager and hands-on builder in Hyderabad. I build products at the intersection of AI, technology and human behaviour. Case studies on AI agents, RAG, matching and internal tools.">
 <meta name="twitter:image" content="https://portfolio-sufia3.vercel.app/og-image.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -1097,7 +1097,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .hero-h1-sub { line-height:1.18; }
 .hero-pillars { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); margin-bottom:12px; line-height:1.8; }
-@media(max-width:768px){ .hero-pillars { font-size:9.5px; letter-spacing:.08em; } }
+@media(max-width:768px){ .hero-h1-sub br { display:none; } .hero-pillars { font-size:9.5px; letter-spacing:.08em; } }
 /* project tiers inside the Projects folder */
 .tier { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 22px; }
 .tier-t { font-family:'Playfair Display',serif; font-size:24px; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
@@ -1105,6 +1105,21 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .tier-gap { margin-top:44px; }
 .cs-btn { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; display:inline-flex; align-items:center; padding:10px 16px; border-radius:8px; transition:transform .15s ease, opacity .2s; }
 .cs-btn:hover { opacity:.88; transform:translateY(-1px); }
+.sq-side { flex:1.05; min-width:min(100%,340px); display:flex; flex-direction:column; gap:14px; }
+.sq-thumb { display:flex; flex-direction:column; gap:12px; background:#131C28; border:1px solid rgba(184,204,228,.2); border-radius:12px; padding:18px; text-decoration:none; transition:transform .2s ease, border-color .2s; }
+.sq-thumb:hover { transform:translateY(-2px); border-color:rgba(184,204,228,.55); }
+.sq-cap { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:rgba(240,234,214,.6); }
+.sq-say { align-self:flex-start; max-width:92%; background:#F0EAD6; color:#1A1714; border-radius:12px 12px 12px 3px; padding:9px 13px; font-size:13px; line-height:1.45; }
+.sq-say.out { align-self:flex-end; background:#B8CCE4; border-radius:12px 12px 3px 12px; }
+.sq-say b { display:block; font-family:'DM Mono',monospace; font-size:9px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+.sq-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.sq-steps span { display:flex; align-items:center; gap:7px; background:rgba(184,204,228,.1); color:#DCE6F2; border-radius:7px; padding:8px 9px; font-size:11.5px; line-height:1.2; }
+.sq-steps span.hot { background:#E88CAA; color:#1A1714; font-weight:500; }
+.sq-steps i { font-style:normal; font-size:13px; }
+.sq-nums { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.sq-nums div { font-family:'DM Mono',monospace; font-size:9px; line-height:1.5; letter-spacing:.04em; color:rgba(240,234,214,.65); }
+.sq-nums b { display:block; font-family:'Playfair Display',serif; font-size:23px; font-weight:900; letter-spacing:0; line-height:1.2; color:#F0EAD6; }
+@media(max-width:480px){ .sq-thumb { padding:14px; } .sq-steps span { flex-direction:column; gap:3px; text-align:center; font-size:10.5px; padding:8px 4px; } .sq-nums { grid-template-columns:1fr 1fr; } }
 .cs-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-top:auto; }
 .cs-links a:not(.cs-btn) { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; }
 .cs-links a:not(.cs-btn):hover { text-decoration:underline; text-underline-offset:4px; }
@@ -1121,12 +1136,14 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .exp-also { margin-top:16px; padding:14px 18px; background:rgba(26,23,20,.04); border-radius:8px; font-size:12.5px; font-weight:300; line-height:1.8; color:rgba(26,23,20,.7); }
 .exp-also b { font-weight:500; color:var(--ink); }
 /* skills: four groups */
-.sk-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; }
+.sk-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:22px; }
+.sk { grid-column:span 2; }
+.sk-lead { grid-column:span 3; }
 .sk { padding:28px 30px; }
 .sk h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; letter-spacing:-.02em; margin-bottom:14px; }
 .sk ul { list-style:none; display:flex; flex-wrap:wrap; gap:7px; }
 .sk li { font-size:13px; padding:4px 12px; border-radius:20px; background:rgba(26,23,20,.07); color:var(--ink); }
-@media(max-width:768px){ .sk-grid { grid-template-columns:1fr; gap:14px; } .sk { padding:20px 18px; } }
+@media(max-width:768px){ .sk-grid { grid-template-columns:1fr; gap:14px; } .sk, .sk-lead { grid-column:auto; } .sk { padding:20px 18px; } }
 /* 3D mode: idcard3d.js renders the card with WebGL; the 2D card stays as an invisible hit area */
 .idc-canvas { position:absolute; left:0; top:0; z-index:4; pointer-events:none; }
 .lanyard.is-3d .lanyard-strap,
@@ -1159,12 +1176,12 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 <section class="hero">
   <p class="hero-tag" style="margin-bottom:6px;">Hi, I'm</p>
   <h1 class="hero-h1">SUFIA.</h1>
-  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);"><span aria-hidden="true">I build products, often with&nbsp;AI.<br>Always with <span class="tw-word" id="twWord">a reason.</span><span class="tw-caret"></span></span><span class="sr-only">I build products, often with AI. Always with a reason.</span></p>
+  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);"><span aria-hidden="true">I build products at the intersection <br>of AI, technology and <span class="tw-word" id="twWord">human behaviour.</span><span class="tw-caret"></span></span><span class="sr-only">I build products at the intersection of AI, technology and human behaviour.</span></p>
   <div class="hero-row">
     <div>
-      <p class="hero-desc" style="margin-bottom:12px;">I'm a product manager and hands-on builder working where product, technology and AI meet. From taking early-stage products from zero to one to building AI-powered workflows, I like turning messy problems into things people can actually use.</p>
+      <p class="hero-desc" style="margin-bottom:12px;">I'm a product manager who prototypes, builds and ships. I take early-stage products from zero to one and turn messy problems into things people can actually use.</p>
       <p class="hero-pillars">Product strategy · AI building · Zero to one</p>
-      <p class="hero-desc"><strong style="font-weight:500;color:var(--ink);">Open to:</strong> AI Product Management, Product Management and Technical Product Management roles.</p>
+      <p class="hero-desc"><strong style="font-weight:500;color:var(--ink);">Open to:</strong> Product Management, AI Product and Technical Product roles.</p>
     </div>
     <div class="hero-info">
       <a href="javascript:void(0)" onclick="open_folder(4)" class="hi-desk">About Me ↗</a>
@@ -1281,7 +1298,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
       </div>
       <div class="f-big">
         <div class="f-big-title">Skills &amp;<br>Tools</div>
-        <div class="f-big-sub">Product · AI · Data · Delivery</div>
+        <div class="f-big-sub">AI · Engineering · Product · Data · Design</div>
       </div>
       <div class="f-open-hint">Open file</div>
     </div>
@@ -1318,7 +1335,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
     <div class="f-face" onclick="open_folder(5)">
       <div class="f-big">
         <div class="f-big-title">Let's<br>Talk.</div>
-        <div class="f-big-sub">AI PM · PM · Technical PM</div>
+        <div class="f-big-sub">Product · AI Product · Technical</div>
       </div>
       <div class="f-open-hint">Open file</div>
     </div>
@@ -1552,28 +1569,24 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
                 </div>
                 <div class="cs-links">
                 <a class="cs-btn" href="work/pm-agent-squad.html" style="background:#B8CCE4; color:#16202E;">Read the case study →</a>
-                <a href="https://github.com/sufiaaa07/PM-Agent-Squad" target="_blank" rel="noopener" style="color:#B8CCE4;">GitHub ↗</a>
+                <a href="https://github.com/sufiaaa07/PM-Agent-Squad" target="_blank" rel="noopener" class="cs-btn" style="border:1px solid rgba(184,204,228,.6); color:#F0EAD6; padding:9px 15px;">View on GitHub ↗</a>
                 <a href="https://app.notion.com/p/42702c624a2680579aeec261e4beb4a4" target="_blank" rel="noopener" style="color:#B8CCE4;">Notion docs ↗</a>
                 <a href="https://app.notion.com/p/42702c624a2681c29550c7bd63fa2594" target="_blank" rel="noopener" style="color:#B8CCE4;">Results ↗</a>
               </div>
               </div>
-              <!-- Right: metrics strip -->
-              <div style="display:grid; grid-template-columns:auto auto; align-content:start; gap:12px; min-width:160px;">
-                <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:14px 18px; text-align:center;">
-                  <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">10</div>
-                  <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">PM agents</div>
-                </div>
-                <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:14px 18px; text-align:center;">
-                  <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">3</div>
-                  <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Workflows</div>
-                </div>
-                <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:14px 18px; text-align:center;">
-                  <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">17/19</div>
-                  <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Judge pass, 11 Dec 2026</div>
-                </div>
-                <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:14px 18px; text-align:center;">
-                  <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#F0EAD6; line-height:1;">4.7K+</div>
-                  <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,234,214,.45); margin-top:4px;">Reddit views</div>
+              <!-- Right: thumbnail of one run + numbers -->
+              <div class="sq-side">
+                <a class="sq-thumb" href="work/pm-agent-squad.html#example" aria-label="See the worked example: a request for social sharing becomes a guided first habit">
+                  <span class="sq-cap">One run, start to finish · Fictional example</span>
+                  <span class="sq-say"><b>CEO</b>“We need social sharing. Our retention is bad.”</span>
+                  <span class="sq-steps"><span><i aria-hidden="true">🔎</i>Discover</span><span><i aria-hidden="true">🧩</i>Frame</span><span><i aria-hidden="true">📝</i>Define</span><span><i aria-hidden="true">📊</i>Measure</span><span class="hot"><i aria-hidden="true">🕵️</i>Challenge</span><span><i aria-hidden="true">⚖️</i>Prioritise</span><span><i aria-hidden="true">🚀</i>Launch</span><span><i aria-hidden="true">📣</i>Align</span><span><i aria-hidden="true">🔁</i>Follow through</span></span>
+                  <span class="sq-say out"><b>Squad</b>“New users never get a first win. Fix that first.”</span>
+                </a>
+                <div class="sq-nums">
+                  <div><b>10</b>PM agents</div>
+                  <div><b>3</b>Workflows</div>
+                  <div><b>17/19</b>Judge pass, 11 Dec 2026</div>
+                  <div><b>4.7K+</b>Reddit views</div>
                 </div>
               </div>
             </div>
@@ -1790,7 +1803,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
         </div>
         <div style="text-align:right;">
           <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:rgba(237,229,212,.6); margin-bottom:6px;">fluent in</div>
-          <div style="font-family:'Playfair Display',serif; font-size:18px; font-style:italic; color:#EDE5D4;">Product · AI · Data · Delivery</div>
+          <div style="font-family:'Playfair Display',serif; font-size:18px; font-style:italic; color:#EDE5D4;">AI · Engineering · Product · Data · Design</div>
         </div>
       </div>
 
@@ -1798,21 +1811,25 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
       <div style="padding:36px 48px 48px; position:relative;">
 
         <div class="sk-grid">
+          <div class="sk sk-lead" style="background:#B8CCE4; border-radius:18px 3px 18px 3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
+            <h3>AI</h3>
+            <ul><li>LLMs</li><li>RAG</li><li>Agents</li><li>Evaluation</li><li>Prompt engineering</li></ul>
+          </div>
+          <div class="sk sk-lead" style="background:#F2C4D2; border-radius:3px 18px 3px 18px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
+            <h3>Engineering</h3>
+            <ul><li>React</li><li>Next.js</li><li>APIs</li><li>Firebase</li><li>Prisma</li><li>GitHub</li></ul>
+          </div>
           <div class="sk" style="background:#F5F0E8; border-radius:3px 18px 3px 18px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
             <h3>Product</h3>
-            <ul><li>Discovery</li><li>Strategy</li><li>Roadmaps</li><li>Prioritisation</li><li>PRDs</li><li>Experimentation</li><li>Product Analytics</li></ul>
-          </div>
-          <div class="sk" style="background:#B8CCE4; border-radius:18px 3px 18px 3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>AI &amp; Engineering</h3>
-            <ul><li>LLM APIs</li><li>RAG</li><li>AI Agents</li><li>Prompt Engineering</li><li>Evaluation</li><li>React</li><li>Next.js</li><li>REST APIs</li><li>Firebase</li><li>SQL</li></ul>
+            <ul><li>Strategy</li><li>Discovery</li><li>Prioritisation</li><li>Roadmap</li><li>Experimentation</li></ul>
           </div>
           <div class="sk" style="background:#FAE8B0; border-radius:3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>Data &amp; Analytics</h3>
-            <ul><li>Python</li><li>MySQL</li><li>GA4</li><li>Mixpanel</li><li>Microsoft Clarity</li><li>Funnel Analysis</li><li>Power BI</li></ul>
+            <h3>Analytics</h3>
+            <ul><li>SQL</li><li>Python</li><li>Mixpanel</li><li>GA4</li><li>Clarity</li></ul>
           </div>
-          <div class="sk" style="background:#C8D8B0; border-radius:3px 18px 3px 18px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
-            <h3>Design &amp; Delivery</h3>
-            <ul><li>Figma</li><li>Lovable</li><li>Jira</li><li>GitHub</li><li>Prototyping</li><li>UAT</li><li>Agile Delivery</li></ul>
+          <div class="sk" style="background:#C8D8B0; border-radius:18px 3px 18px 3px; box-shadow:3px 5px 18px rgba(26,23,20,.09);">
+            <h3>Design</h3>
+            <ul><li>Figma</li><li>Prototyping</li><li>User flows</li></ul>
           </div>
         </div>
 
@@ -1855,13 +1872,12 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
             <!-- tape strip top -->
             <div style="position:absolute; top:-10px; left:48px; width:60px; height:20px; background:rgba(232,140,170,.45); border-radius:3px; transform:rotate(-2deg);"></div>
             <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95; margin-bottom:10px;">I've always been the kind of person who wants to know how things work, why people do what they do, and <strong style="color:var(--ink);">whether there's a better way to do something.</strong></p>
-            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95;">I studied Computer Science Engineering, but somewhere along the way, I realised I was just as interested in the people, decisions and little details behind the technology as I was in the technology itself.</p>
-            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95; margin-top:10px;">I like a little bit of everything: technology, art, design, figuring things out, bringing people together and trying things I've never done before. I rarely have just one thing going on.</p>
+            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95;">I studied Computer Science Engineering and realised I was just as interested in the people and decisions behind the technology as in the technology itself.</p>
           </div>
             <div style="background:#FDE8EF; border-radius:18px 3px 18px 3px; padding:28px 32px; box-shadow:3px 5px 18px rgba(232,140,170,.12); position:relative;">
             <div style="position:absolute; top:-10px; right:52px; width:50px; height:20px; background:rgba(122,140,82,.4); border-radius:3px; transform:rotate(1.5deg);"></div>
-            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95; margin-bottom:10px;">I like starting with a question and following it somewhere unexpected. Sometimes that turns into a product idea. Sometimes a new project. Sometimes <strong style="color:#a0305a;">a rabbit hole I absolutely did not need to go down at 2 a.m.</strong></p>
-            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95;">I'm a little analytical, a little creative, and <strong style="color:#a0305a;">probably more curious than is practical.</strong> I enjoy making things, challenging assumptions, connecting seemingly unrelated dots and learning by doing. I don't particularly enjoy staying in one box.</p>
+            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95; margin-bottom:10px;">I like starting with a question and following it somewhere unexpected. Sometimes that's a product idea. Sometimes it's <strong style="color:#a0305a;">a rabbit hole I absolutely did not need to go down at 2 a.m.</strong></p>
+            <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95;">I'm a little analytical, a little creative, and <strong style="color:#a0305a;">probably more curious than is practical.</strong> I learn by making things, and I don't enjoy staying in one box.</p>
           </div>
           </div>
           <div class="ab-side" style="display:flex; flex-direction:column; align-items:center; gap:26px; padding-top:6px;">
@@ -1890,7 +1906,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
             <div style="background:#EAF0E2; border-radius:3px 20px 3px 20px; padding:28px 36px; box-shadow:3px 5px 18px rgba(122,140,82,.1); margin-bottom:0; position:relative;">
           <div style="position:absolute; top:-10px; left:36px; width:70px; height:20px; background:rgba(232,140,170,.5); border-radius:3px; transform:rotate(1deg);"></div>
           <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95; margin-bottom:10px;"><strong style="color:#3a5a20;">A few things that make me, me:</strong> An F1 race weekend is a perfectly valid personality trait. I sketch and paint when I can, have a soft spot for good design, and believe biryani deserves its own food group. Modern Family is always playing somewhere in the background. BTS, badminton, tennis and reality TV (<em>strictly for research, obviously</em>) also make the list.</p>
-          <p style="font-size:14px; font-weight:300; color:rgba(26,23,20,.65); line-height:1.95;">I'm figuring things out as I go, building along the way, and trying to stay interested in the world around me. That's probably the most consistent thing about me.</p>
         </div>
             <div class="ab-stack" style="display:flex; gap:22px; align-items:stretch;">
               <div style="background:#C8D8B0; border-radius:3px; padding:20px 18px; box-shadow:3px 5px 14px rgba(0,0,0,.1); flex-shrink:0; flex:1; min-width:200px; transform:rotate(.6deg);">
@@ -1912,7 +1927,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
           <div style="background:#E88CAA; border-radius:12px; padding:24px; box-shadow:3px 4px 16px rgba(232,140,170,.35); height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
             <div style="font-size:22px; margin-bottom:6px;">✦</div>
             <div style="font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.8); margin-bottom:6px;">open to</div>
-            <div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:900; color:#fff; letter-spacing:-.02em; line-height:1.25;">AI Product,<br>Product &amp;<br>Technical PM</div>
+            <div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:900; color:#fff; letter-spacing:-.02em; line-height:1.25;">Product,<br>AI Product &amp;<br>Technical Product</div>
             <div style="font-family:'DM Mono',monospace; font-size:8px; color:rgba(255,255,255,.7); margin-top:8px; letter-spacing:.1em;">Hyderabad · Remote ok</div>
           </div>
           <div style="background:#B8CCE4; border-radius:3px; padding:20px 18px; box-shadow:3px 5px 14px rgba(0,0,0,.1); height:100%; display:flex; flex-direction:column; justify-content:center;">
@@ -1952,7 +1967,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
       <div class="two-col">
         <div>
           <div class="c-label">Get in Touch</div>
-          <h2 class="c-h2">Open to<br><em>AI Product, Product &amp; Technical PM roles</em></h2>
+          <h2 class="c-h2">Open to<br><em>Product Management, AI Product and Technical Product roles</em></h2>
           <p class="c-p">Looking for the right role. I respond fast. Reach out directly.</p>
         </div>
         <div class="ci-list">
@@ -2053,12 +2068,12 @@ document.querySelectorAll('.f-overlay').forEach(ov => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder(); });
 
-// ── HERO SUBHEADING: types the last words, a reason → evidence → care → curiosity, each in a folder colour ──
+// ── HERO SUBHEADING: retypes the last words in each folder colour; the phrase never changes ──
 (function typewriter(){
   const el = document.getElementById('twWord');
   if (!el) return;
   const caret = el.nextElementSibling;
-  const words = ['a reason.', 'evidence.', 'care.', 'curiosity.'];
+  const phrase = 'human behaviour.';
   // olive, mauve (the cream folder's tab colour, readable on the page), pink, blue
   const colors = ['var(--f1)', 'var(--f2t)', 'var(--f4)', 'var(--f5)'];
   const sub = el.closest('.hero-h1-sub') || el.parentElement;
@@ -2068,19 +2083,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
   let w = 0;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function run(){
-    await wait(2200);
+    await wait(3200);
     for (;;){
-      const cur = words[w];
-      w = (w + 1) % words.length;
-      const next = words[w];
-      if (reduce){ el.textContent = next; paint(w); await wait(2800); continue; }
+      w = (w + 1) % colors.length;
+      if (reduce){ paint(w); await wait(4200); continue; }
       caret.classList.add('typing');
-      for (let i = cur.length; i >= 0; i--){ el.textContent = cur.slice(0, i); await wait(42); }
-      await wait(260);
+      for (let i = phrase.length; i >= 0; i--){ el.textContent = phrase.slice(0, i); await wait(34); }
+      await wait(220);
       paint(w);
-      for (let i = 1; i <= next.length; i++){ el.textContent = next.slice(0, i); await wait(85 + Math.random() * 55); }
+      for (let i = 1; i <= phrase.length; i++){ el.textContent = phrase.slice(0, i); await wait(65 + Math.random() * 45); }
       caret.classList.remove('typing');
-      await wait(2200);
+      await wait(4200);
     }
   }
   run();
@@ -2117,12 +2130,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       for (const b of rg.getClientRects()) r = Math.max(r, b.right);
     });
     // the subheading's last word is typed in and out, so reserve its whole box
-    // measured with the longest word typed out, plus the cursor
+    // measured with the phrase typed out, plus the cursor
     const sub = hero.querySelector('.hero-h1-sub');
     if (sub){
       const cs = getComputedStyle(sub), m = document.createElement('canvas').getContext('2d');
       m.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const longest = Math.max(...['I build products, often with AI.', 'Always with curiosity.'].map(t => m.measureText(t).width)) + 8;
+      const longest = Math.max(...['I build products at the intersection', 'of AI, technology and human behaviour.'].map(t => m.measureText(t).width)) + 8;
       r = Math.max(r, sub.getBoundingClientRect().left + longest);
     }
     return r;

@@ -88,6 +88,38 @@
       </div>
     </section>
     <section class="sec">
+      <h2>The three workflows</h2>
+      <div>
+        <div class="scroll"><table>
+            <thead><tr><th scope="col">Workflow</th><th scope="col">When to use it</th><th scope="col">How it runs</th></tr></thead>
+            <tbody>
+              <tr><td>Idea to Launch</td><td>A new idea or request</td><td>Nine agents in order, with a quality gate between steps</td></tr>
+              <tr><td>Decision Review</td><td>A decision that needs a second look, in 20–30 minutes</td><td>Stress test, metrics check, opportunity cost, then a decision memo</td></tr>
+              <tr><td>Weekly PM rhythm</td><td>Keeping regular product work moving</td><td>One agent a day</td></tr>
+            </tbody>
+          </table></div>
+      </div>
+    </section>
+    <section id="example" class="sec">
+      <h2>A worked example</h2>
+      <div>
+        <p>Stride is a made-up habit app, and every number here is fictional. The example ships with the repository to show what each agent hands to the next.</p>
+        <div class="note"><p><strong>The request, from the CEO:</strong> “We need social sharing. Competitors have it and our retention is bad.”</p></div>
+        <div class="scroll"><table>
+            <thead><tr><th scope="col">Agent</th><th scope="col">What it handed over</th></tr></thead>
+            <tbody>
+              <tr><td>Discovery Researcher</td><td>New users never set up a habit that fits their day, so they never get a first win.</td></tr>
+              <tr><td>Problem Framer and Spec Writer</td><td>A guided first-habit flow with a reminder-time picker.</td></tr>
+              <tr><td>Metrics Analyst</td><td>A decision rule before launch: ship if Day-7 activation rises by at least 3 points, the confidence interval excludes zero and guardrails hold.</td></tr>
+              <tr><td>Pre-Mortem Skeptic</td><td>“Go with conditions.” People may pick a time and then deny notifications, so ask for permission after they choose.</td></tr>
+              <tr><td>Prioritization Strategist</td><td>Social sharing scored lowest and was deferred, with the trade-off written down.</td></tr>
+              <tr><td>Post-Launch Lead</td><td>Activation went from 31.2% to 34.6%. The decision rule was met, but the 35% target was missed, and the readout says both.</td></tr>
+            </tbody>
+          </table></div>
+        <p><a href="https://github.com/sufiaaa07/PM-Agent-Squad/tree/main/examples/habit-app-onboarding">Read all nine documents on GitHub</a></p>
+      </div>
+    </section>
+    <section class="sec">
       <h2>What I built</h2>
       <div>
         <ul><li>Ten agents and three workflows: Idea to Launch, Decision Review and a weekly operating rhythm</li><li>Two fictional worked examples, showing every output from start to finish</li><li>Shared rules kept in one place and copied into each agent by a script. The build fails if a copy drifts</li><li>An evaluation suite with frozen checks, planted bad answers, a model judge and a score history</li></ul>
@@ -134,6 +166,7 @@
       <h2>The learning</h2>
       <div>
         <p><strong>Teaching an agent to say “I don't know” creates a new failure.</strong> Both answers that failed the judge were too cautious: the Launch Lead and Prioritization Strategist asked for more information when the brief already had enough. The simple checks passed one of them.</p>
+        <p><strong>What this taught me about reliable AI:</strong> decide what a good answer looks like before the run, test that the checks can fail, and treat too much caution as a failure too.</p>
         <p>The sample is small, most answers were run once, and the judge comes from the same model family as the agents, so it can share their blind spots.</p>
         <div class="note"><p>The most useful changes came from other people: a tenth agent from a LinkedIn comment, frozen checks from Reddit and the judge from an open source developer.</p></div>
       </div>
