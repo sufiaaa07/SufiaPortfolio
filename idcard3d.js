@@ -141,7 +141,7 @@ async function start(){
   // ── sizing ──
   let cw = 0, ch = 0;
   function resize(){
-    cw = hero.clientWidth; ch = innerHeight;
+    cw = hero.clientWidth; ch = Math.max(innerHeight, hero.clientHeight);
     renderer.setSize(cw, ch, false);
     canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
     camera.aspect = cw / ch;
