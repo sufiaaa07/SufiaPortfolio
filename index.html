@@ -2150,7 +2150,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       const cL = c.left - h.left, cR = c.right - h.left, gap = W - cR;
       // only the highs and lows: an even wave through the name, a dip behind the card, then a rise off the right edge
       d = wave([
-        [nx - em * .62, ny + em * .86], [nx + em * .92, ny + em * .38], [nx + em * 2.42, ny + em * .86],
+        [nx - em * .62, ny + em * .86], [nx + em * .86, ny + em * .38], [nx + em * 2.08, ny + em * 1.02],
         [(nx + em * 3.1 + cL) / 2, ny + em * .44], [cR + gap * .1, ny + em * 1.42], [W + 60, ny + em * .42],
       ]);
     }
