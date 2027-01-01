@@ -2128,24 +2128,33 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     }
     return d;
   }
+  // smooth wave: level at every high and low, so the bends between them stay even
+  function wave(p){
+    return p.slice(1).reduce((d, [x, y], i) => {
+      const [a, b] = p[i], m = (x - a) * .42;
+      return d + `C${a + m} ${b} ${x - m} ${y} ${x} ${y}`;
+    }, `M${p[0]}`);
+  }
   function draw(){
     const h = hero.getBoundingClientRect(), W = h.width, phone = innerWidth <= 768;
     // waypoints are measured in letter heights, so the weave keeps its shape at every size
     const n = hero.querySelector('.hero-h1').getBoundingClientRect(), em = n.height, nx = n.left - h.left, ny = n.top - h.top;
     const size = phone ? 18 : Math.max(13, Math.min(27, em * .093));
-    let pts;
+    let d;
     if (phone){
       // behind the ID card, clear of all the text
       const y = parseFloat(getComputedStyle(hero).getPropertyValue('--card-b')) - 128;
-      pts = [[-50, y + 122], [W * .1, y + 114], [W * .33, y + 37], [W * .64, y - 3], [W * .86, y - 83], [W + 50, y - 107]];
+      d = curve([[-50, y + 122], [W * .1, y + 114], [W * .33, y + 37], [W * .64, y - 3], [W * .86, y - 83], [W + 50, y - 107]]);
     } else {
-      pts = [[.13, 1.08], [.49, .86], [.8, .52], [1.21, .436], [1.56, .757], [1.94, .99], [2.32, .8], [2.64, .48]].map(([x, y]) => [nx + em * x, ny + em * y]);
-      pts.unshift([-60, ny + em * 1.19]);
       const c = document.getElementById('lanyard').getBoundingClientRect();
       const cL = c.left - h.left, cR = c.right - h.left, gap = W - cR;
-      pts.push([nx + em * 3.08, ny + em * .39], [cL - 6, ny + em * .64], [(cL + cR) / 2, ny + em * 1.06], [cR + 8, ny + em * .93], [cR + Math.min(68, gap * .32), ny + em * .25], [cR + gap * .82, ny - em * .085], [W + 80, ny]);
+      // only the highs and lows: an even wave through the name, a dip behind the card, then a rise off the right edge
+      d = wave([
+        [nx - em * .62, ny + em * .86], [nx + em * .92, ny + em * .38], [nx + em * 2.42, ny + em * .86],
+        [(nx + em * 3.1 + cL) / 2, ny + em * .44], [cR + gap * .1, ny + em * 1.42], [W + 60, ny + em * .42],
+      ]);
     }
-    path.setAttribute('d', curve(pts));
+    path.setAttribute('d', d);
     path.style.strokeWidth = size * 2.1;
     text.style.fontSize = size + 'px';
     text.setAttribute('dy', size * .33);
