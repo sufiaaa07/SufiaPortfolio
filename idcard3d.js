@@ -242,8 +242,8 @@ async function start(){
       const a = pts[Math.max(0, j - 1)], b = pts[Math.min(SEG, j + 1)];
       T.subVectors(b, a).normalize();
       B.crossVectors(T, face).normalize();
-      // a lazy half twist along each strand (a short strap stays flat), plus the card's turn carried up the ribbon
-      const tw = side * 1.7 * Math.max(0, Math.min(1, (length - 90) / 160)) * Math.sin(Math.PI * t) * (0.75 + 0.25 * Math.sin(now / 1400 + side))
+      // a lazy half twist along each strand, plus the card's turn carried up the ribbon
+      const tw = side * 1.7 * Math.sin(Math.PI * t) * (0.75 + 0.25 * Math.sin(now / 1400 + side))
                + (yaw % (Math.PI * 2)) * t * t * 0.5;
       B.applyAxisAngle(T, tw);
       const c = pts[j];

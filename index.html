@@ -1008,7 +1008,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   header.scrolled { padding-top:16px; padding-bottom:16px; background:rgba(237,229,212,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 rgba(26,23,20,.06); pointer-events:all; }
 }
 @media(max-width:768px){
-  .lanyard { right: 20px; --k: .68; }
+  .lanyard { right: 20px; --k: .74; }
 }
 /* ── hover feedback (taste-skill: linked cards lift 2px, buttons step on hover and press on click) ── */
 .proj-card { transition: transform .2s ease, box-shadow .2s ease; }
@@ -1044,11 +1044,12 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .hero-cta a:focus-visible { outline:2px solid var(--f1); outline-offset:3px; }
 @media(min-width:769px){ .hero { padding-top:96px; padding-bottom:52px; } }
 @media(max-width:768px){
-  /* one thing at a time: name, one line about me, buttons, then the card with the ribbon behind it */
-  .hero { padding-top:76px; padding-bottom:364px; justify-content:flex-start; }
-  .hero-h1 { font-size:min(calc((100vw - 40px) / 3.12), 190px); }
-  .hero-h1-sub { width:auto; font-size:clamp(23px,6.7vw,36px); line-height:1.2; margin:14px 0 16px; text-wrap:balance; }
-  .hero-h1-sub br, .hero-desc:first-child { display:none; }
+  /* card first: it hangs from the top with the ribbon behind it, and all the text sits below */
+  .hero { padding-top:calc(var(--card-b, 330px) + 52px); padding-bottom:56px; justify-content:flex-start; }
+  .hero-tag, .hero-desc:first-child, .idc-hint { display:none; }
+  .hero-h1 { font-size:min(calc((100vw - 40px) / 3.36), 170px); }
+  .hero-h1-sub { width:auto; font-size:clamp(21px,6.2vw,36px); line-height:1.2; margin:6px 0 14px; text-wrap:balance; }
+  .hero-h1-sub br { display:none; }
   .idc { touch-action:pan-y; } /* swiping over the card still scrolls the page */
 }
 /* project tiers inside the Projects folder */
@@ -2135,8 +2136,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     let pts;
     if (phone){
       // behind the ID card, clear of all the text
-      const y = hero.querySelector('.hero-row').getBoundingClientRect().bottom - h.top + 222;
-      pts = [[-50, y + 62], [W * .14, y + 62], [W * .36, y + 4], [W * .64, y - 4], [W * .86, y - 62], [W + 50, y - 62]];
+      const y = parseFloat(getComputedStyle(hero).getPropertyValue('--card-b')) - 128;
+      pts = [[-50, y + 122], [W * .1, y + 114], [W * .33, y + 37], [W * .64, y - 3], [W * .86, y - 83], [W + 50, y - 107]];
     } else {
       pts = [[.13, 1.08], [.49, .86], [.8, .52], [1.21, .436], [1.56, .757], [1.94, .99], [2.32, .8], [2.64, .48]].map(([x, y]) => [nx + em * x, ny + em * y]);
       pts.unshift([-60, ny + em * 1.19]);
@@ -2210,15 +2211,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     return r;
   }
 
+  let phoneW = 0, phoneK = 0.74;
   function layout(){
     const mobile = innerWidth <= 768;
     wrap.classList.remove('pinned');
     let pinned = false, left = null;
     if (mobile){
-      k = 0.68; L = 44; pinned = true;
-      // the card hangs from a pin in the clear space under the buttons
-      AY = hero.querySelector('.hero-row').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 34;
+      // sized once per width, so the page doesn't jump when the browser's address bar hides
+      if (innerWidth !== phoneW){ phoneW = innerWidth; phoneK = Math.max(0.58, Math.min(0.74, innerHeight / 1140)); }
+      k = phoneK; L = 130 * k; AY = -40;
       left = (hero.clientWidth - 236 * k) / 2;
+      hero.style.setProperty('--card-b', Math.round(AY + L + 370 * k) + 'px'); // the text starts below this
     } else {
       const hdr = document.querySelector('header');
       const zoneL = textRight() + 48;
