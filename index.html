@@ -157,18 +157,6 @@ header.scrolled .logo span { max-width:80px; opacity:1; margin-left:10px; transf
   line-height: 1.9;
   max-width: 360px;
 }
-.hero-info a {
-  display: block;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .12em;
-  color: var(--muted);
-  text-decoration: none;
-  line-height: 2.2;
-  text-align: right;
-  transition: color .2s;
-}
-.hero-info a:hover { color: var(--ink); }
 
 
 /* ────────────────────────────────────────────
@@ -602,7 +590,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   /* ── HERO ── */
   .hero { padding: 80px 20px 52px; }
   .hero-row { flex-direction: column; gap: 20px; }
-  .hero-info { text-align: left; }
 
   /* ── FOLDER STACK ── */
   .folder { margin: 0 8px; border-radius: 16px 16px 0 0; }
@@ -1013,7 +1000,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 
 /* desktop: the links sit beside the logo and stay there as you scroll */
 @media(min-width:769px){
-  .hero-info { display:none; }
   header { transition: background .3s, box-shadow .3s, padding .3s; }
   header { justify-content:flex-start; gap:36px; }
   .hd-links { gap:26px; }
@@ -1022,8 +1008,7 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   header.scrolled { padding-top:16px; padding-bottom:16px; background:rgba(237,229,212,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 rgba(26,23,20,.06); pointer-events:all; }
 }
 @media(max-width:768px){
-  .lanyard { right: 20px; --k: .62; z-index: 0; }
-  .idc-hint { font-size:8px; left:auto; right:0; transform:none; }
+  .lanyard { right: 20px; --k: .68; }
 }
 /* ── hover feedback (taste-skill: linked cards lift 2px, buttons step on hover and press on click) ── */
 .proj-card { transition: transform .2s ease, box-shadow .2s ease; }
@@ -1059,14 +1044,12 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .hero-cta a:focus-visible { outline:2px solid var(--f1); outline-offset:3px; }
 @media(min-width:769px){ .hero { padding-top:96px; padding-bottom:52px; } }
 @media(max-width:768px){
-  /* the name fills the width; the card hangs from behind it, beside the subheading */
-  .hero { padding-top:72px; justify-content:flex-start; }
+  /* one thing at a time: name, one line about me, buttons, then the card with the ribbon behind it */
+  .hero { padding-top:76px; padding-bottom:364px; justify-content:flex-start; }
   .hero-h1 { font-size:min(calc((100vw - 40px) / 3.12), 190px); }
-  .hero-h1-sub { width:auto; max-width:calc(100% - 166px); font-size:clamp(19px,5.6vw,30px); line-height:1.22; min-height:242px; margin:34px 0 0; }
-  .hero-h1-sub br { display:none; }
-  .hero .idc-canvas { z-index:0; }
-  .hero-info { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:20px; }
-  .hero-info a { font-size:11px; letter-spacing:.06em; color:#5b5346; }
+  .hero-h1-sub { width:auto; font-size:clamp(23px,6.7vw,36px); line-height:1.2; margin:14px 0 16px; text-wrap:balance; }
+  .hero-h1-sub br, .hero-desc:first-child { display:none; }
+  .idc { touch-action:pan-y; } /* swiping over the card still scrolls the page */
 }
 /* project tiers inside the Projects folder */
 .tier { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 22px; }
@@ -1147,13 +1130,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
         <a class="btn-step" href="#projects" onclick="open_folder(2);return false;">See my projects</a>
         <a class="btn-step" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
       </div>
-    </div>
-    <div class="hero-info">
-      <a href="javascript:void(0)" onclick="open_folder(4)">About Me ↗</a>
-      <a href="javascript:void(0)" onclick="open_folder(5)">Contact ↗</a>
-      <a href="https://linkedin.com/in/sufia-47bb39228" target="_blank">LinkedIn ↗</a>
-      <a href="https://github.com/sufiaaa07" target="_blank">GitHub ↗</a>
-      <a href="https://medium.com/@sufiaaa07" target="_blank">Medium ↗</a>
     </div>
   </div>
   <!-- ID CARD on a lanyard: drag to swing, click to flip -->
@@ -2155,11 +2131,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     const h = hero.getBoundingClientRect(), W = h.width, phone = innerWidth <= 768;
     // waypoints are measured in letter heights, so the weave keeps its shape at every size
     const n = hero.querySelector('.hero-h1').getBoundingClientRect(), em = n.height, nx = n.left - h.left, ny = n.top - h.top;
-    const size = Math.max(13, Math.min(27, em * .093));
-    const pts = [[.13, 1.08], [.49, .86], [.8, .52], [1.21, .436], [1.56, .757], [1.94, .99], [2.32, .8], [2.64, .48]].map(([x, y]) => [nx + em * x, ny + em * y]);
-    pts.unshift([-60, ny + em * 1.19]);
-    if (phone) pts.push([nx + em * 3.08, ny + em * .36], [W + 50, ny + em * .1]);
-    else {
+    const size = phone ? 18 : Math.max(13, Math.min(27, em * .093));
+    let pts;
+    if (phone){
+      // behind the ID card, clear of all the text
+      const y = hero.querySelector('.hero-row').getBoundingClientRect().bottom - h.top + 222;
+      pts = [[-50, y + 62], [W * .14, y + 62], [W * .36, y + 4], [W * .64, y - 4], [W * .86, y - 62], [W + 50, y - 62]];
+    } else {
+      pts = [[.13, 1.08], [.49, .86], [.8, .52], [1.21, .436], [1.56, .757], [1.94, .99], [2.32, .8], [2.64, .48]].map(([x, y]) => [nx + em * x, ny + em * y]);
+      pts.unshift([-60, ny + em * 1.19]);
       const c = document.getElementById('lanyard').getBoundingClientRect();
       const cL = c.left - h.left, cR = c.right - h.left, gap = W - cR;
       pts.push([nx + em * 3.08, ny + em * .39], [cL - 6, ny + em * .64], [(cL + cR) / 2, ny + em * 1.06], [cR + 8, ny + em * .93], [cR + Math.min(68, gap * .32), ny + em * .25], [cR + gap * .82, ny - em * .085], [W + 80, ny]);
@@ -2235,28 +2215,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     wrap.classList.remove('pinned');
     let pinned = false, left = null;
     if (mobile){
-      k = 0.62; AY = -40;
-      // the card starts just below the name
-      const n = hero.querySelector('.hero-h1').getBoundingClientRect();
-      L = n.bottom - hero.getBoundingClientRect().top - AY + 2;
+      k = 0.68; L = 44; pinned = true;
+      // the card hangs from a pin in the clear space under the buttons
+      AY = hero.querySelector('.hero-row').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 34;
+      left = (hero.clientWidth - 236 * k) / 2;
     } else {
       const hdr = document.querySelector('header');
       const zoneL = textRight() + 48;
-      const info = document.querySelector('.hero-info');
-      const ir = info && info.offsetParent ? info.getBoundingClientRect() : null;
-      const infoL = ir && ir.left > textRight() ? ir.left - 24 : innerWidth; // only matters when the list sits on the right
-      // centre the card in the empty space you can see: from the end of the hero text to the start of the side links
-      let linksL = innerWidth - 48;
-      if (ir && ir.left > textRight()) info.querySelectorAll('a').forEach(a => {
-        if (!a.offsetParent) return; const rg = document.createRange(); rg.selectNodeContents(a);
-        for (const b of rg.getClientRects()) linksL = Math.min(linksL, b.left);
-      });
+      // centre the card in the empty space you can see: from the end of the hero text to the page margin
       let textR = 0; // where the visible text ends
       hero.querySelectorAll('.hero-tag,.hero-h1,.hero-desc').forEach(el => {
         const rg = document.createRange(); rg.selectNodeContents(el);
         for (const b of rg.getClientRects()) textR = Math.max(textR, b.right);
       });
-      const gapMid = (textR + linksL) / 2;
+      const gapMid = (textR + innerWidth - 48) / 2;
       const zoneR = innerWidth - 48;
       k = Math.max(0.62, Math.min(1.35, innerHeight / 700, innerWidth / 1050));
       // the top of the card lines up with the name
@@ -2265,7 +2237,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       // 1) hang from the top of the page, left of the nav links, clear of the text
       let found = false;
       for (let kk = k; kk >= 0.62; kk -= 0.04){
-        const w = 236 * kk, lo = zoneL + w / 2, hi = Math.min(zoneR - w / 2, infoL - w / 2); // keep the card clear of the side links
+        const w = 236 * kk, lo = zoneL + w / 2, hi = zoneR - w / 2;
         if (hi >= lo){ k = kk; left = Math.min(hi, Math.max(lo, gapMid)) - w / 2; found = true; break; }
       }
       // 2) not enough room left of the nav: pin it just under the header instead
