@@ -170,26 +170,6 @@ header.scrolled .logo span { max-width:80px; opacity:1; margin-left:10px; transf
 }
 .hero-info a:hover { color: var(--ink); }
 
-.hero-scroll {
-  position: absolute;
-  bottom: 32px;
-  left: 48px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: rgba(26,23,20,.28);
-}
-.hero-scroll::before {
-  content:'';
-  display:block;
-  width:32px;
-  height:1px;
-  background:rgba(26,23,20,.2);
-}
 
 /* ────────────────────────────────────────────
    STACK   the physical folder pile
@@ -623,7 +603,6 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   .hero { padding: 80px 20px 52px; }
   .hero-row { flex-direction: column; gap: 20px; }
   .hero-info { text-align: left; }
-  .hero-scroll { left: 20px; }
 
   /* ── FOLDER STACK ── */
   .folder { margin: 0 8px; border-radius: 16px 16px 0 0; }
@@ -772,19 +751,8 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 @media(max-width:420px){
   .skill-grid { grid-template-columns: 1fr; }
   .f-big-title { font-size: 36px; }
-  .hero-h1 { font-size: 52px; }
   .ov-card { padding: 0; }
   .f-overlay-scroll { padding: 48px 12px 56px; }
-}
-/* hero: fit on one screen on laptops/desktops */
-@media(min-width:769px){
-  .hero { padding-top: 96px; padding-bottom: 64px; }
-  .hero-h1 { font-size: clamp(64px, min(11vw, 17vh), 148px); }
-  .hero .hero-desc { max-width: none; }
-  /* paragraph block never wider than the italic subheading line */
-  .hero-row > div:first-child { max-width: min(560px, 42vw); }
-  /* subheading stays on two lines; sized so it leaves room for the ID card on the right */
-  .hero-h1-sub { white-space: nowrap; width: max-content; font-size: clamp(22px, min(2.5vw, 4.2vh), 40px) !important; }
 }
 /* About Me scrapbook layout */
 @media(max-width:1024px){
@@ -1043,29 +1011,18 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 .idc:focus-visible .idc-face { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--f1); }
 
 
-.hero-info .hi-desk { display:none; }
-/* desktop: the links sit in the hero's side list at first, then fade into a sticky header once you scroll */
+/* desktop: the links sit beside the logo and stay there as you scroll */
 @media(min-width:769px){
-  .hero-info .hi-desk { display:block; }
+  .hero-info { display:none; }
   header { transition: background .3s, box-shadow .3s, padding .3s; }
-  header .hd-links { opacity:0; visibility:hidden; transform:translateY(-6px); transition: opacity .3s, transform .3s, visibility .3s; }
+  header { justify-content:flex-start; gap:36px; }
+  .hd-links { gap:26px; }
+  .hd-links a { font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--ink); }
+  .hd-links a:hover { color:#5b5346; }
   header.scrolled { padding-top:16px; padding-bottom:16px; background:rgba(237,229,212,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 rgba(26,23,20,.06); pointer-events:all; }
-  header.scrolled .hd-links { opacity:1; visibility:visible; transform:none; }
-}
-/* narrower laptops: the side list moves under the intro as one row, so the card keeps its spot */
-@media(min-width:769px) and (max-width:1180px){
-  .hero-row { flex-direction:column; align-items:flex-start; gap:22px; }
-  .hero-info { display:flex; flex-wrap:wrap; gap:4px 22px; max-width:560px; }
-  .hero-info a { text-align:left; line-height:1.8; }
 }
 @media(max-width:768px){
-  .lanyard { right: 20px; --k: .5; }
-  /* "Hi, I'm SUFIA." and the subheading sit beside the card near the top */
-  .hero { padding-top: 76px; justify-content: flex-start; }
-  .hero-tag, .hero-h1, .hero-h1-sub { max-width: calc(100% - 150px); }
-  .hero-h1 { font-size: min(clamp(52px, 11vw, 148px), calc((100vw - 178px) / 3.1)); }
-  /* the subheading wraps beside the card; its fixed height keeps the text below clear of the card */
-  .hero-h1-sub { font-size: clamp(17px, 5vw, 24px) !important; line-height: 1.2; min-height: 6em; margin-bottom: 20px !important; }
+  .lanyard { right: 20px; --k: .62; z-index: 0; }
   .idc-hint { font-size:8px; left:auto; right:0; transform:none; }
 }
 /* ── hover feedback (taste-skill: linked cards lift 2px, buttons step on hover and press on click) ── */
@@ -1081,13 +1038,36 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
   /* the Live badge sits above the project tags instead of on top of them */
   .live-badge { position: static !important; margin-bottom: 10px; }
 }
-@media(min-width:769px) and (max-width:1000px){ .idc-hint { margin-left:84px; } }
 /* text ribbon that comes up out of the files and passes behind the ID card */
 .hero-ribbon { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .hero-ribbon path { fill:none; stroke:#F2C4D2; stroke-linecap:round; stroke-linejoin:round; }
 .hero-ribbon text { font-family:'DM Sans',sans-serif; font-weight:500; fill:var(--ink); }
-.hero-h1-sub { line-height:1.18; }
-@media(max-width:768px){ .hero-h1-sub br { display:none; } }
+/* hero text: the ribbon weaves through the name, over S F A and under U I */
+.hero-tag { font-family:'DM Sans',sans-serif; font-size:clamp(16px,min(1.4vw,2.5vh),20px); font-weight:500; letter-spacing:0; text-transform:none; color:var(--ink); margin:0; }
+.hero-h1 { position:relative; width:max-content; margin:0 0 0 -.04em; line-height:1; font-size:clamp(96px,min(16.4vw,29vh),300px); white-space:nowrap; }
+.hero-h1 i { font-style:normal; }
+.h1-back { position:relative; z-index:1; }
+.h1-front { position:absolute; left:0; top:0; z-index:3; pointer-events:none; }
+.h1-front i:not(:nth-child(2)):not(:nth-child(4)) { visibility:hidden; }
+.hero-ribbon { z-index:2; }
+.hero-h1-sub { position:relative; z-index:3; width:max-content; color:var(--ink); line-height:1.18; font-size:clamp(22px,min(2.64vw,4.7vh),46px); margin:clamp(30px,.28em + 4.4vh,64px) 0 clamp(14px,2.8vh,28px); }
+.hero-row { position:relative; z-index:3; display:block; max-width:500px; }
+.hero-desc { max-width:none; font-size:15px; font-weight:400; line-height:1.65; color:#5b5346; margin-bottom:10px; }
+.hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(16px,2.8vh,26px); }
+.hero-cta a { font-size:15px; font-weight:500; line-height:1.3; padding:14px 24px; border-radius:99px; text-decoration:none; background:var(--ink); color:#F8F4EA; border:1.5px solid var(--ink); }
+.hero-cta a + a { background:none; color:var(--ink); }
+.hero-cta a:focus-visible { outline:2px solid var(--f1); outline-offset:3px; }
+@media(min-width:769px){ .hero { padding-top:96px; padding-bottom:52px; } }
+@media(max-width:768px){
+  /* the name fills the width; the card hangs from behind it, beside the subheading */
+  .hero { padding-top:72px; justify-content:flex-start; }
+  .hero-h1 { font-size:min(calc((100vw - 40px) / 3.12), 190px); }
+  .hero-h1-sub { width:auto; max-width:calc(100% - 166px); font-size:clamp(19px,5.6vw,30px); line-height:1.22; min-height:242px; margin:34px 0 0; }
+  .hero-h1-sub br { display:none; }
+  .hero .idc-canvas { z-index:0; }
+  .hero-info { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:20px; }
+  .hero-info a { font-size:11px; letter-spacing:.06em; color:#5b5346; }
+}
 /* project tiers inside the Projects folder */
 .tier { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 22px; }
 .tier-t { font-family:'Playfair Display',serif; font-size:24px; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
@@ -1156,25 +1136,26 @@ footer { padding:32px 48px; display:flex; justify-content:space-between; align-i
 <!-- HERO -->
 <section class="hero">
   <svg class="hero-ribbon" id="heroRibbon" aria-hidden="true"><path id="heroRibbonPath"/><text><textPath href="#heroRibbonPath"></textPath></text></svg>
-  <p class="hero-tag" style="margin-bottom:6px;">Hi, I'm</p>
-  <h1 class="hero-h1">SUFIA.</h1>
-  <p class="hero-h1-sub" style="font-size:clamp(22px,min(3.4vw,5.6vh),46px);margin-top:14px;margin-bottom:clamp(24px,5vh,52px);">I build products at the intersection <br>of AI, technology and human behaviour.</p>
+  <p class="hero-tag">Hi, I'm</p>
+  <h1 class="hero-h1" aria-label="Sufia"><span class="h1-back" aria-hidden="true"><i>S</i><i>U</i><i>F</i><i>I</i><i>A</i><i>.</i></span><span class="h1-front" aria-hidden="true"><i>S</i><i>U</i><i>F</i><i>I</i><i>A</i><i>.</i></span></h1>
+  <p class="hero-h1-sub">I build products at the intersection <br>of AI, technology and human behaviour.</p>
   <div class="hero-row">
     <div>
-      <p class="hero-desc" style="margin-bottom:12px;">I'm a product manager who prototypes, builds and ships. I take early-stage products from zero to one and turn messy problems into things people can actually use.</p>
-      <p class="hero-desc" style="margin-bottom:12px;">Product strategy · AI building · Zero to one</p>
+      <p class="hero-desc">I'm a product manager who prototypes, builds and ships. I take early-stage products from zero to one and turn messy problems into things people can actually use.</p>
       <p class="hero-desc"><strong style="font-weight:500;color:var(--ink);">Open to:</strong> Product Management, AI Product and Technical Product roles.</p>
+      <div class="hero-cta">
+        <a class="btn-step" href="#projects" onclick="open_folder(2);return false;">See my projects</a>
+        <a class="btn-step" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
     </div>
     <div class="hero-info">
-      <a href="javascript:void(0)" onclick="open_folder(4)" class="hi-desk">About Me ↗</a>
+      <a href="javascript:void(0)" onclick="open_folder(4)">About Me ↗</a>
       <a href="javascript:void(0)" onclick="open_folder(5)">Contact ↗</a>
       <a href="https://linkedin.com/in/sufia-47bb39228" target="_blank">LinkedIn ↗</a>
       <a href="https://github.com/sufiaaa07" target="_blank">GitHub ↗</a>
       <a href="https://medium.com/@sufiaaa07" target="_blank">Medium ↗</a>
-      <a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
   </div>
-  <div class="hero-scroll">Scroll to open files</div>
   <!-- ID CARD on a lanyard: drag to swing, click to flip -->
   <div class="lanyard" id="lanyard">
     <svg class="lanyard-strap" aria-hidden="true">
@@ -2171,24 +2152,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     return d;
   }
   function draw(){
-    const h = hero.getBoundingClientRect(), W = h.width, H = h.height, phone = innerWidth <= 768;
-    const last = hero.querySelector('.hero-row').getBoundingClientRect().bottom - h.top;
-    const hide = phone && H - last < 150; // short phones have no free space for it
-    svg.style.display = hide ? 'none' : '';
-    if (hide) return;
-    const size = phone ? 17 : Math.max(20, Math.min(27, W * .0185));
-    let pts;
-    if (phone){
-      const y = (last + H) / 2 - 12;
-      pts = [[-40, y + 22], [W * .2, y - 20], [W * .5, y + 4], [W * .8, y + 26], [W + 40, y - 14]];
-    } else {
+    const h = hero.getBoundingClientRect(), W = h.width, phone = innerWidth <= 768;
+    // waypoints are measured in letter heights, so the weave keeps its shape at every size
+    const n = hero.querySelector('.hero-h1').getBoundingClientRect(), em = n.height, nx = n.left - h.left, ny = n.top - h.top;
+    const size = Math.max(13, Math.min(27, em * .093));
+    const pts = [[.13, 1.08], [.49, .86], [.8, .52], [1.21, .436], [1.56, .757], [1.94, .99], [2.32, .8], [2.64, .48]].map(([x, y]) => [nx + em * x, ny + em * y]);
+    pts.unshift([-60, ny + em * 1.19]);
+    if (phone) pts.push([nx + em * 3.08, ny + em * .36], [W + 50, ny + em * .1]);
+    else {
       const c = document.getElementById('lanyard').getBoundingClientRect();
-      const textR = hero.querySelector('.hero-h1-sub').getBoundingClientRect().right - h.left;
-      const cL = c.left - h.left, cR = c.right - h.left, mid = (cL + cR) / 2, cy = H * .53, top = H * .15;
-      // when the links sit in a row under the text, bend further right and lower to stay clear of them
-      const linkR = Math.max(...[...hero.querySelectorAll('.hero-info a')].map(x => x.getBoundingClientRect().right)) - h.left;
-      const under = linkR < cR, bend = Math.max(cL - 60, under ? linkR + size * 1.05 + 28 : 0);
-      pts = [[textR - 190, H + 80], [textR - 40, H - (under ? 62 : 78)], [bend, H - (under ? 112 : 150)], [Math.max(cL - 10, bend + 14), cy + 40], [mid, cy - 60], [cR + 50, cy - 90], [cR + 70, top + 60], [(cR + W) / 2 + 40, top - 30], [W + 80, top + 70]];
+      const cL = c.left - h.left, cR = c.right - h.left, gap = W - cR;
+      pts.push([nx + em * 3.08, ny + em * .39], [cL - 6, ny + em * .64], [(cL + cR) / 2, ny + em * 1.06], [cR + 8, ny + em * .93], [cR + Math.min(68, gap * .32), ny + em * .25], [cR + gap * .82, ny - em * .085], [W + 80, ny]);
     }
     path.setAttribute('d', curve(pts));
     path.style.strokeWidth = size * 2.1;
@@ -2261,7 +2235,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
     wrap.classList.remove('pinned');
     let pinned = false, left = null;
     if (mobile){
-      k = 0.5; L = 72; AY = -40;
+      k = 0.62; AY = -40;
+      // the card starts just below the name
+      const n = hero.querySelector('.hero-h1').getBoundingClientRect();
+      L = n.bottom - hero.getBoundingClientRect().top - AY + 2;
     } else {
       const hdr = document.querySelector('header');
       const zoneL = textRight() + 48;
@@ -2282,7 +2259,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
       const gapMid = (textR + linksL) / 2;
       const zoneR = innerWidth - 48;
       k = Math.max(0.62, Math.min(1.35, innerHeight / 700, innerWidth / 1050));
-      L = Math.max(130, Math.min(280, innerHeight * 0.29));
+      // the top of the card lines up with the name
+      L = Math.max(130, hero.querySelector('.hero-h1').getBoundingClientRect().top - hero.getBoundingClientRect().top + 80);
       AY = -40;
       // 1) hang from the top of the page, left of the nav links, clear of the text
       let found = false;
@@ -2451,6 +2429,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close_folder
   let is3d = false; is3dObs.observe(wrap, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
   layout();
+  theta = Math.min(theta, 90 / L); // a longer strap opens with a smaller swing, so the card stays off the text
   addEventListener('resize', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   render();
